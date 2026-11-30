@@ -1,0 +1,171 @@
+{
+  "realm": "askbase",
+  "displayName": "AskBase",
+  "enabled": true,
+  "sslRequired": "all",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": false,
+  "editUsernameAllowed": false,
+  "bruteForceProtected": true,
+  "failureFactor": 10,
+  "permanentLockout": false,
+  "accessTokenLifespan": 300,
+  "ssoSessionIdleTimeout": 3600,
+  "ssoSessionMaxLifespan": 36000,
+  "passwordPolicy": "length(14) and notUsername and notEmail and passwordHistory(5)",
+  "internationalizationEnabled": true,
+  "supportedLocales": [
+    "en",
+    "km"
+  ],
+  "defaultLocale": "en",
+  "roles": {
+    "realm": [
+      {
+        "name": "platform_admin",
+        "description": "Platform Administrator"
+      },
+      {
+        "name": "knowledge_manager",
+        "description": "Knowledge Manager"
+      },
+      {
+        "name": "support_engineer",
+        "description": "Support Engineer"
+      },
+      {
+        "name": "noc_engineer",
+        "description": "NOC Engineer"
+      },
+      {
+        "name": "system_engineer",
+        "description": "System Engineer"
+      },
+      {
+        "name": "network_engineer",
+        "description": "Network Engineer"
+      },
+      {
+        "name": "security_engineer",
+        "description": "Security Engineer"
+      },
+      {
+        "name": "knowledge_reviewer",
+        "description": "Knowledge Reviewer"
+      },
+      {
+        "name": "read_only_user",
+        "description": "Read-only User"
+      },
+      {
+        "name": "auditor",
+        "description": "Auditor"
+      },
+      {
+        "name": "clearance_public",
+        "description": "Data clearance: public"
+      },
+      {
+        "name": "clearance_internal",
+        "description": "Data clearance: internal"
+      },
+      {
+        "name": "clearance_confidential",
+        "description": "Data clearance: confidential"
+      },
+      {
+        "name": "clearance_restricted",
+        "description": "Data clearance: restricted"
+      }
+    ]
+  },
+  "groups": [
+    {
+      "name": "orgs",
+      "subGroups": [
+        {
+          "name": "main"
+        },
+        {
+          "name": "acme-test"
+        }
+      ]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "rag-api",
+      "name": "AskBase API (audience)",
+      "enabled": true,
+      "bearerOnly": true,
+      "publicClient": false,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "protocol": "openid-connect"
+    },
+    {
+      "clientId": "rag-web",
+      "name": "AskBase",
+      "enabled": true,
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "${RAG_OIDC_CLIENT_SECRET}",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "frontchannelLogout": true,
+      "protocol": "openid-connect",
+      "redirectUris": [
+        "${RAG_PUBLIC_BASE_URL}/api/v1/auth/callback"
+      ],
+      "webOrigins": [
+        "${RAG_PUBLIC_BASE_URL}"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "${RAG_PUBLIC_BASE_URL}/login"
+      },
+      "protocolMappers": [
+        {
+          "name": "rag-api-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.client.audience": "rag-api",
+            "id.token.claim": "false",
+            "access.token.claim": "true",
+            "introspection.token.claim": "true"
+          }
+        },
+        {
+          "name": "groups",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-group-membership-mapper",
+          "consentRequired": false,
+          "config": {
+            "full.path": "true",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "groups",
+            "userinfo.token.claim": "true",
+            "introspection.token.claim": "true"
+          }
+        }
+      ],
+      "defaultClientScopes": [
+        "web-origins",
+        "acr",
+        "profile",
+        "roles",
+        "email",
+        "basic"
+      ],
+      "optionalClientScopes": []
+    }
+  ],
+  "users": []
+}

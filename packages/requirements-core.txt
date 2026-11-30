@@ -1,0 +1,24 @@
+# Shared runtime dependencies for rag-api and rag-worker (top-level pins).
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+pydantic==2.14.4
+pydantic-settings==2.16.3
+SQLAlchemy==2.1.9
+alembic==1.20.1
+psycopg[binary]==3.3.9
+pgvector==0.5.1
+celery[redis]==5.7.0
+redis==8.2.0
+boto3==1.44.13
+python-multipart==0.0.34
+httpx==0.29.0
+PyJWT[crypto]==2.15.1
+langchain-core==1.8.5
+langchain-text-splitters==1.2.0
+tokenizers==0.23.3
+regex==2026.11.25
+prometheus-client==0.26.0
+structlog==26.1.0
+opentelemetry-sdk==1.45.2
+opentelemetry-exporter-otlp-proto-http==1.45.2
+opentelemetry-instrumentation-fastapi==0.66b2

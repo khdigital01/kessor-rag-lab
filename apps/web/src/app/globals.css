@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --fg: #111827;
+  --muted: #5b6472;
+  --border: #e3e6eb;
+  --subtle: #f1f3f6;
+  --primary: #1f6fd1;
+  --primary-fg: #ffffff;
+  --success: #2f8f46;
+  --warning: #b86e00;
+  --danger: #c93a3a;
+  --overlap: #f59e0b;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0d1117;
+  --surface: #151b23;
+  --fg: #e6e9ee;
+  --muted: #9aa4b2;
+  --border: #283040;
+  --subtle: #1d2430;
+  --primary: #4c93ea;
+  --primary-fg: #ffffff;
+  --success: #4cbb68;
+  --warning: #e5a03a;
+  --danger: #ef6b6b;
+  --overlap: #fbbf24;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-subtle: var(--subtle);
+  --color-primary: var(--primary);
+  --color-primary-fg: var(--primary-fg);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-overlap: var(--overlap);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Khmer", "Khmer OS System", "Khmer UI",
+    "Leelawadee UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Noto Sans Khmer", monospace;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:lang(km) body {
+  line-height: 1.7;
+}
+
+.doc-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+.hl-chunk {
+  background: color-mix(in srgb, var(--primary) 18%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--primary) 45%, transparent);
+  border-radius: 2px;
+}
+
+.hl-match {
+  background: color-mix(in srgb, var(--overlap) 45%, transparent);
+  border-radius: 2px;
+}
+
+.overlap-stripes {
+  background-image: repeating-linear-gradient(45deg, var(--overlap) 0 3px, transparent 3px 6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

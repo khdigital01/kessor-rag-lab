@@ -1,0 +1,123 @@
+# Production overrides: Docker secrets instead of environment secrets, TLS on the public
+# listener, no source mounts, no development users, Keycloak admin console blocked.
+#   docker compose -f compose.yml -f compose.prod.yml up -d
+# Requires ./secrets/* (see `make secrets` and docs/deployment.md) and ./secrets/tls/{tls.crt,tls.key}.
+x-secret-env: &secret-env
+  REDIS_PASSWORD: ""
+  REDIS_PASSWORD_FILE: /run/secrets/redis_password
+  S3_ACCESS_KEY: ""
+  S3_ACCESS_KEY_FILE: /run/secrets/s3_access_key
+  S3_SECRET_KEY: ""
+  S3_SECRET_KEY_FILE: /run/secrets/s3_secret_key
+  OIDC_CLIENT_SECRET: ""
+  OIDC_CLIENT_SECRET_FILE: /run/secrets/oidc_client_secret
+  APP_ENV: production
+  DOCUMENT_PURGE_AFTER_DAYS: ${RAG_DOCUMENT_PURGE_AFTER_DAYS:-30}
+
+services:
+  rag-postgres:
+    environment:
+      POSTGRES_PASSWORD: ""
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      RAG_MIGRATOR_PASSWORD: ""
+      RAG_MIGRATOR_PASSWORD_FILE: /run/secrets/db_migrator_password
+      RAG_APP_PASSWORD: ""
+      RAG_APP_PASSWORD_FILE: /run/secrets/db_app_password
+      RAG_WORKER_PASSWORD: ""
+      RAG_WORKER_PASSWORD_FILE: /run/secrets/db_worker_password
+      KEYCLOAK_DB_PASSWORD: ""
+      KEYCLOAK_DB_PASSWORD_FILE: /run/secrets/keycloak_db_password
+    secrets: [postgres_password, db_migrator_password, db_app_password, db_worker_password, keycloak_db_password]
+
+  rag-redis:
+    environment:
+      REDIS_PASSWORD: ""
+    command: ["sh", "-c", "exec docker-entrypoint.sh redis-server --requirepass \"$$(cat /run/secrets/redis_password)\" --appendonly yes --maxmemory 512mb --maxmemory-policy noeviction"]
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=\"$$(cat /run/secrets/redis_password)\" redis-cli ping | grep -q PONG"]
+    secrets: [redis_password]
+
+  # Production normally points S3_ENDPOINT_URL at external S3; this local service can be removed then.
+  rag-storage:
+    environment:
+      S3_ACCESS_KEY: ""
+      S3_ACCESS_KEY_FILE: /run/secrets/s3_access_key
+      S3_SECRET_KEY: ""
+      S3_SECRET_KEY_FILE: /run/secrets/s3_secret_key
+    secrets: [s3_access_key, s3_secret_key]
+
+  rag-certs-init:
+    command: ["sh", "-c", "test -f /certs/tls.crt && test -f /certs/tls.key || (echo 'mount production certificates' >&2; exit 1)"]
+    volumes:
+      - ./secrets/tls:/certs:ro
+
+  rag-migrate:
+    environment:
+      <<: *secret-env
+      DB_PASSWORD: ""
+      DB_PASSWORD_FILE: /run/secrets/db_migrator_password
+      DEV_EXTRA_ORGS: ""
+      BOOTSTRAP_ADMIN_PASSWORD: ""
+      BOOTSTRAP_ADMIN_PASSWORD_FILE: /run/secrets/bootstrap_admin_password
+    secrets: [db_migrator_password, redis_password, s3_access_key, s3_secret_key, oidc_client_secret, bootstrap_admin_password]
+
+  rag-storage-init:
+    environment:
+      <<: *secret-env
+    secrets: [redis_password, s3_access_key, s3_secret_key, oidc_client_secret]
+
+  rag-keycloak:
+    command: ["start", "--import-realm"]
+    environment:
+      KC_DB_PASSWORD: ""
+      KC_DB_PASSWORD_FILE: /run/secrets/keycloak_db_password
+      KC_HOSTNAME: ${RAG_PUBLIC_BASE_URL:?set RAG_PUBLIC_BASE_URL to the https URL}/auth
+      KC_HTTP_ENABLED: "true"
+      RAG_DEV_USER_PASSWORD: ""
+    volumes:
+      - ./infra/keycloak/askbase-realm.prod.json:/opt/keycloak/data/import/askbase-realm.json:ro
+    secrets: [keycloak_db_password]
+
+  rag-api:
+    environment:
+      <<: *secret-env
+      DB_PASSWORD: ""
+      DB_PASSWORD_FILE: /run/secrets/db_app_password
+      AUTH_SYNC_ROLES_FROM_IDP: ${RAG_AUTH_SYNC_ROLES_FROM_IDP:-false}
+    secrets: [db_app_password, redis_password, s3_access_key, s3_secret_key, oidc_client_secret]
+    cpus: 2
+
+  rag-worker:
+    environment:
+      <<: *secret-env
+      DB_PASSWORD: ""
+      DB_PASSWORD_FILE: /run/secrets/db_worker_password
+    secrets: [db_worker_password, redis_password, s3_access_key, s3_secret_key, oidc_client_secret]
+
+  rag-scheduler:
+    environment:
+      <<: *secret-env
+      DB_PASSWORD: ""
+      DB_PASSWORD_FILE: /run/secrets/db_worker_password
+    secrets: [db_worker_password, redis_password, s3_access_key, s3_secret_key, oidc_client_secret]
+
+  rag-proxy:
+    ports:
+      - "${RAG_PUBLIC_HTTP_BIND:-0.0.0.0:80}:8080"
+      - "${RAG_PUBLIC_HTTPS_BIND:-0.0.0.0:443}:8443"
+    volumes:
+      - ./infra/nginx/keycloak-admin.prod.conf:/etc/nginx/rag/keycloak-admin.conf:ro
+      - ./infra/nginx/http-extra.prod.conf:/etc/nginx/rag/http-extra.conf:ro
+      - ./secrets/tls:/etc/nginx/certs:ro
+
+secrets:
+  postgres_password: { file: ./secrets/postgres_password }
+  db_migrator_password: { file: ./secrets/db_migrator_password }
+  db_app_password: { file: ./secrets/db_app_password }
+  db_worker_password: { file: ./secrets/db_worker_password }
+  keycloak_db_password: { file: ./secrets/keycloak_db_password }
+  redis_password: { file: ./secrets/redis_password }
+  s3_access_key: { file: ./secrets/s3_access_key }
+  s3_secret_key: { file: ./secrets/s3_secret_key }
+  oidc_client_secret: { file: ./secrets/oidc_client_secret }
+  bootstrap_admin_password: { file: ./secrets/bootstrap_admin_password }

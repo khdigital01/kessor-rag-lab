@@ -1,0 +1,59 @@
+# Optional monitoring profile (Prometheus, Grafana, OpenTelemetry collector).
+#   docker compose -f compose.yml -f compose.dev.yml -f compose.monitoring.yml --profile monitoring up -d
+# Nothing here is required for the application to run. No data leaves the host: the collector
+# only logs span summaries locally.
+services:
+  rag-api:
+    networks: [monitoring_network]
+    environment:
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://rag-otel:4318
+  rag-embedding:
+    networks: [monitoring_network]
+
+  rag-prometheus:
+    image: prom/prometheus:v3.15.1
+    profiles: ["monitoring"]
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=15d", "--web.enable-lifecycle=false"]
+    volumes:
+      - ./infra/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    networks: [monitoring_network]
+    mem_limit: 512m
+    restart: unless-stopped
+
+  rag-grafana:
+    image: grafana/grafana:12.4.16
+    profiles: ["monitoring"]
+    environment:
+      GF_SECURITY_ADMIN_USER: ${RAG_GRAFANA_ADMIN:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${RAG_GRAFANA_ADMIN_PASSWORD:?set RAG_GRAFANA_ADMIN_PASSWORD}
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_NEWS_NEWS_FEED_ENABLED: "false"
+    volumes:
+      - ./infra/monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./infra/monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana_data:/var/lib/grafana
+    ports: ["127.0.0.1:${RAG_GRAFANA_PORT:-13000}:3000"]
+    networks: [monitoring_network, grafana_ui]
+    mem_limit: 384m
+    restart: unless-stopped
+
+  rag-otel:
+    image: otel/opentelemetry-collector-contrib:0.165.0
+    profiles: ["monitoring"]
+    command: ["--config=/etc/otel/config.yaml"]
+    volumes: [./infra/monitoring/otel-collector.yaml:/etc/otel/config.yaml:ro]
+    networks: [monitoring_network]
+    mem_limit: 256m
+    restart: unless-stopped
+
+networks:
+  grafana_ui:
+    ipam: { config: [{ subnet: "${RAG_SUBNET_PREFIX:-10.231}.9.0/24" }] }
+
+volumes:
+  prometheus_data: {}
+  grafana_data: {}

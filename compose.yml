@@ -1,0 +1,383 @@
+# AskBase - base Compose definition (all services, networks, volumes).
+# Development: `docker compose up -d --build` (COMPOSE_FILE in .env adds compose.dev.yml).
+# Production:  `docker compose -f compose.yml -f compose.prod.yml up -d` (see docs/deployment.md).
+name: askbase
+
+x-hardening: &hardening
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: ["ALL"]
+
+x-logging: &logging
+  logging:
+    driver: json-file
+    options: { max-size: "20m", max-file: "5" }
+
+x-python-env: &python-env
+  APP_ENV: ${APP_ENV:-development}
+  LOG_LEVEL: ${LOG_LEVEL:-INFO}
+  PUBLIC_BASE_URL: ${RAG_PUBLIC_BASE_URL:-http://localhost:18080}
+  DB_HOST: rag-postgres
+  DB_NAME: rag
+  REDIS_HOST: rag-redis
+  REDIS_PASSWORD: ${RAG_REDIS_PASSWORD:?run make init to create .env}
+  S3_ENDPOINT_URL: ${RAG_S3_ENDPOINT_URL:-http://rag-storage:8333}
+  S3_REGION: ${RAG_S3_REGION:-us-east-1}
+  S3_BUCKET: ${RAG_S3_BUCKET:-askbase-documents}
+  S3_ACCESS_KEY: ${RAG_S3_ACCESS_KEY:?missing RAG_S3_ACCESS_KEY}
+  S3_SECRET_KEY: ${RAG_S3_SECRET_KEY:?missing RAG_S3_SECRET_KEY}
+  OIDC_ISSUER: ${RAG_OIDC_ISSUER:-http://localhost:18080/auth/realms/askbase}
+  OIDC_INTERNAL_BASE: ${RAG_OIDC_INTERNAL_BASE:-http://rag-keycloak:8080/auth/realms/askbase}
+  OIDC_CLIENT_ID: rag-web
+  OIDC_CLIENT_SECRET: ${RAG_OIDC_CLIENT_SECRET:?missing RAG_OIDC_CLIENT_SECRET}
+  OIDC_AUDIENCE: rag-api
+  AUTH_SYNC_ROLES_FROM_IDP: ${RAG_AUTH_SYNC_ROLES_FROM_IDP:-true}
+  AUTH_LOCAL_ENABLED: ${RAG_AUTH_LOCAL_ENABLED:-true}
+  AUTH_SSO_ENABLED: ${RAG_AUTH_SSO_ENABLED:-false}
+  SSO_LABEL: ${RAG_SSO_LABEL:-Company SSO}
+  DEFAULT_ORG_SLUG: ${RAG_DEFAULT_ORG_SLUG:-main}
+  EMBEDDING_URL: http://rag-embedding:8001
+  EMBED_MODEL_KEY: bge-m3
+  TOKENIZER_DIR: /models/tokenizers/bge-m3
+  CLAMAV_HOST: rag-clamav
+  MALWARE_SCAN_REQUIRED: ${RAG_MALWARE_SCAN_REQUIRED:-true}
+  MAX_UPLOAD_MB: ${RAG_MAX_UPLOAD_MB:-25}
+  PARSER_MEMORY_MB: ${RAG_PARSER_MEMORY_MB:-1024}
+  DOCUMENT_PURGE_AFTER_DAYS: ${RAG_DOCUMENT_PURGE_AFTER_DAYS:-30}
+  CONNECTOR_ALLOWED_HOSTS: ${RAG_CONNECTOR_ALLOWED_HOSTS:-}
+  OTEL_EXPORTER_OTLP_ENDPOINT: ${RAG_OTEL_ENDPOINT:-}
+  LANGCHAIN_TRACING_V2: "false"
+  LANGSMITH_TRACING: "false"
+
+services:
+  # ------------------------------------------------------------------ data tier (private)
+  rag-postgres:
+    image: pgvector/pgvector:0.8.7-pg17-bookworm
+    <<: *logging
+    command: ["postgres", "-c", "config_file=/etc/postgresql/postgresql.conf"]
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${RAG_POSTGRES_PASSWORD:?missing RAG_POSTGRES_PASSWORD}
+      POSTGRES_DB: postgres
+      PGDATA: /var/lib/postgresql/data/pgdata
+      RAG_MIGRATOR_PASSWORD: ${RAG_MIGRATOR_PASSWORD:?missing RAG_MIGRATOR_PASSWORD}
+      RAG_APP_PASSWORD: ${RAG_APP_DB_PASSWORD:?missing RAG_APP_DB_PASSWORD}
+      RAG_WORKER_PASSWORD: ${RAG_WORKER_DB_PASSWORD:?missing RAG_WORKER_DB_PASSWORD}
+      KEYCLOAK_DB_PASSWORD: ${RAG_KEYCLOAK_DB_PASSWORD:?missing RAG_KEYCLOAK_DB_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infra/postgres/init:/docker-entrypoint-initdb.d:ro
+      - ./infra/postgres/postgresql.conf:/etc/postgresql/postgresql.conf:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d rag || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+    networks: [data_network]
+    mem_limit: 640m
+    restart: unless-stopped
+
+  rag-redis:
+    image: redis:7.4.12-alpine
+    <<: [*logging, *hardening]
+    user: "999:1000"   # the image's redis user; no root entrypoint step, no capabilities needed
+    environment:
+      REDIS_PASSWORD: ${RAG_REDIS_PASSWORD}
+    command: ["sh", "-c", "exec docker-entrypoint.sh redis-server --requirepass \"$$REDIS_PASSWORD\" --appendonly yes --maxmemory 256mb --maxmemory-policy noeviction --save 60 1000 --protected-mode yes"]
+    volumes: [redis_data:/data]
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=\"$$REDIS_PASSWORD\" redis-cli ping | grep -q PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [data_network]
+    mem_limit: 320m
+    restart: unless-stopped
+
+  rag-storage:
+    image: chrislusf/seaweedfs:4.55
+    <<: *logging
+    entrypoint: ["/bin/sh", "/opt/rag/start-seaweedfs.sh"]
+    environment:
+      S3_ACCESS_KEY: ${RAG_S3_ACCESS_KEY}
+      S3_SECRET_KEY: ${RAG_S3_SECRET_KEY}
+    volumes:
+      - storage_data:/data
+      - ./infra/storage/start-seaweedfs.sh:/opt/rag/start-seaweedfs.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 8333 && wget -q -O /dev/null http://127.0.0.1:9333/cluster/status || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+    networks: [data_network]
+    mem_limit: 512m
+    restart: unless-stopped
+
+  rag-clamav:
+    image: clamav/clamav:1.4.7-debian
+    <<: *logging
+    environment:
+      CLAMAV_NO_MILTERD: "true"
+    volumes: [clamav_db:/var/lib/clamav]
+    healthcheck:
+      test: ["CMD-SHELL", "clamdcheck.sh"]
+      interval: 30s
+      timeout: 20s
+      retries: 5
+      start_period: 360s
+    # worker_network: scans from rag-worker; clamav_update: signature updates (freshclam) only.
+    networks: [worker_network, clamav_update]
+    mem_limit: 2g
+    restart: unless-stopped
+
+  # ------------------------------------------------------------------ one-shot initialization
+  rag-certs-init:
+    build: { context: ., dockerfile: apps/api/Dockerfile, target: runtime }
+    image: askbase/api:${RAG_IMAGE_TAG:-dev}
+    <<: [*logging, *hardening]
+    user: "10001:10001"
+    command: ["python", "/app/scripts/init/gen_dev_cert.py", "/certs"]
+    volumes: [proxy_certs:/certs]
+    network_mode: none
+    restart: "no"
+
+  rag-model-init:
+    build: { context: ., dockerfile: apps/embedding/Dockerfile }
+    image: askbase/embedding:${RAG_IMAGE_TAG:-dev}
+    <<: [*logging, *hardening]
+    command: ["python", "/app/scripts/models/prepare_model.py"]
+    environment:
+      HF_HUB_OFFLINE: "0"
+      TRANSFORMERS_OFFLINE: "0"
+      MODEL_ROOT: /models
+    volumes: [model_cache:/models]
+    # The only container allowed to reach the model hub, and only to fetch pinned, hashed files.
+    networks: [model_download]
+    mem_limit: 5g
+    restart: "no"
+
+  rag-migrate:
+    image: askbase/api:${RAG_IMAGE_TAG:-dev}
+    <<: [*logging, *hardening]
+    command: ["sh", "/app/scripts/init/migrate.sh"]
+    environment:
+      <<: *python-env
+      SERVICE_NAME: rag-migrate
+      DB_USER: rag_migrator
+      DB_PASSWORD: ${RAG_MIGRATOR_PASSWORD}
+      DEV_EXTRA_ORGS: ${RAG_DEV_EXTRA_ORGS:-}
+      BOOTSTRAP_ADMIN_USERNAME: ${RAG_BOOTSTRAP_ADMIN_USERNAME:-admin}
+      BOOTSTRAP_ADMIN_PASSWORD: ${RAG_BOOTSTRAP_ADMIN_PASSWORD:-}
+      BOOTSTRAP_ADMIN_MUST_CHANGE: ${RAG_BOOTSTRAP_ADMIN_MUST_CHANGE:-true}
+    depends_on:
+      rag-postgres: { condition: service_healthy }
+      rag-certs-init: { condition: service_completed_successfully }
+    networks: [data_network]
+    restart: "no"
+
+  rag-storage-init:
+    image: askbase/api:${RAG_IMAGE_TAG:-dev}
+    <<: [*logging, *hardening]
+    command: ["python", "/app/scripts/init/init_storage.py"]
+    environment:
+      <<: *python-env
+      SERVICE_NAME: rag-storage-init
+    depends_on:
+      rag-storage: { condition: service_healthy }
+      rag-certs-init: { condition: service_completed_successfully }
+    networks: [data_network]
+    restart: "no"
+
+  # ------------------------------------------------------------------ identity
+  rag-keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2
+    <<: *logging
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://rag-postgres:5432/keycloak
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: ${RAG_KEYCLOAK_DB_PASSWORD}
+      KC_HOSTNAME: ${RAG_PUBLIC_BASE_URL:-http://localhost:18080}/auth
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
+      KC_HTTP_ENABLED: "true"
+      KC_HTTP_RELATIVE_PATH: /auth
+      KC_PROXY_HEADERS: xforwarded
+      KC_HEALTH_ENABLED: "true"
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${RAG_KEYCLOAK_ADMIN:-kcadmin}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${RAG_KEYCLOAK_ADMIN_PASSWORD:?missing RAG_KEYCLOAK_ADMIN_PASSWORD}
+      JAVA_OPTS_KC_HEAP: "-XX:InitialRAMPercentage=10 -XX:MaxRAMPercentage=55"
+      # Realm import placeholders
+      RAG_PUBLIC_BASE_URL: ${RAG_PUBLIC_BASE_URL:-http://localhost:18080}
+      RAG_OIDC_CLIENT_SECRET: ${RAG_OIDC_CLIENT_SECRET}
+      RAG_DEV_USER_PASSWORD: ${RAG_DEV_USER_PASSWORD:-}
+    volumes:
+      - ./infra/keycloak/${RAG_KEYCLOAK_REALM_FILE:-askbase-realm.json}:/opt/keycloak/data/import/askbase-realm.json:ro
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/9000 && printf 'GET /auth/health/ready HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n' >&3 && grep -q '\"UP\"' <&3"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+    depends_on:
+      rag-postgres: { condition: service_healthy }
+    networks: [edge_network, data_network]
+    mem_limit: 900m
+    restart: unless-stopped
+
+  # ------------------------------------------------------------------ AI tier (no internet)
+  rag-embedding:
+    image: askbase/embedding:${RAG_IMAGE_TAG:-dev}
+    <<: [*logging, *hardening]
+    environment:
+      MODEL_ROOT: /models
+      EMBED_TORCH_THREADS: ${RAG_EMBED_THREADS:-6}
+      EMBED_MAX_CONCURRENCY: "1"
+      EMBED_ENCODE_BATCH_SIZE: "8"
+      EMBED_VERIFY_ON_START: "true"
+    volumes: [model_cache:/models:ro]
+    read_only: true
+    tmpfs: [/tmp:size=256m]
+    depends_on:
+      rag-model-init: { condition: service_completed_successfully }
+    networks: [ai_network]
+    mem_limit: 4g
+    restart: unless-stopped
+
+  # ------------------------------------------------------------------ application tier
+  rag-api:
+    build: { context: ., dockerfile: apps/api/Dockerfile, target: runtime }
+    image: askbase/api:${RAG_IMAGE_TAG:-dev}
+    <<: [*logging, *hardening]
+    environment:
+      <<: *python-env
+      SERVICE_NAME: rag-api
+      DB_USER: rag_app
+      DB_PASSWORD: ${RAG_APP_DB_PASSWORD}
+    volumes: [model_cache:/models:ro]
+    read_only: true
+    tmpfs: [/tmp:size=512m]
+    depends_on:
+      rag-migrate: { condition: service_completed_successfully }
+      rag-storage-init: { condition: service_completed_successfully }
+      rag-redis: { condition: service_healthy }
+      rag-keycloak: { condition: service_started }
+    networks: [edge_network, application_network, data_network, ai_network, worker_network]
+    mem_limit: 900m
+    restart: unless-stopped
+
+  rag-worker:
+    build: { context: ., dockerfile: apps/worker/Dockerfile, target: runtime }
+    image: askbase/worker:${RAG_IMAGE_TAG:-dev}
+    <<: [*logging, *hardening]
+    environment:
+      <<: *python-env
+      SERVICE_NAME: rag-worker
+      DB_USER: rag_worker
+      DB_PASSWORD: ${RAG_WORKER_DB_PASSWORD}
+    volumes: [model_cache:/models:ro]
+    read_only: true
+    tmpfs: [/tmp:size=1g]
+    depends_on:
+      rag-migrate: { condition: service_completed_successfully }
+      rag-storage-init: { condition: service_completed_successfully }
+      rag-redis: { condition: service_healthy }
+    # application_network gives connectors controlled egress (allow-list + SSRF guard + host firewall).
+    networks: [data_network, worker_network, ai_network, application_network]
+    mem_limit: 2g
+    restart: unless-stopped
+
+  rag-scheduler:
+    image: askbase/worker:${RAG_IMAGE_TAG:-dev}
+    <<: [*logging, *hardening]
+    command: ["celery", "-A", "app.celery_app", "beat", "--loglevel=INFO"]
+    environment:
+      <<: *python-env
+      SERVICE_NAME: rag-scheduler
+      DB_USER: rag_worker
+      DB_PASSWORD: ${RAG_WORKER_DB_PASSWORD}
+    read_only: true
+    tmpfs: [/tmp:size=32m]
+    healthcheck:
+      test: ["CMD-SHELL", "test -f /tmp/celerybeat-schedule || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    depends_on:
+      rag-redis: { condition: service_healthy }
+      rag-migrate: { condition: service_completed_successfully }
+    networks: [data_network]
+    mem_limit: 256m
+    restart: unless-stopped
+
+  rag-web:
+    build: { context: ., dockerfile: apps/web/Dockerfile, target: runtime }
+    image: askbase/web:${RAG_IMAGE_TAG:-dev}
+    <<: [*logging, *hardening]
+    environment:
+      NEXT_TELEMETRY_DISABLED: "1"
+      HOSTNAME: 0.0.0.0
+      PORT: "3000"
+    read_only: true
+    tmpfs: [/tmp:size=64m]
+    networks: [edge_network]
+    mem_limit: 512m
+    restart: unless-stopped
+
+  rag-proxy:
+    image: nginx:1.30.8-alpine
+    <<: *logging
+    environment:
+      NGINX_ENTRYPOINT_QUIET_LOGS: "1"
+    volumes:
+      - ./infra/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./infra/nginx/server.conf:/etc/nginx/rag/server.conf:ro
+      - ./infra/nginx/keycloak-admin.dev.conf:/etc/nginx/rag/keycloak-admin.conf:ro
+      - ./infra/nginx/http-extra.dev.conf:/etc/nginx/rag/http-extra.conf:ro
+      - proxy_certs:/etc/nginx/certs:ro
+    read_only: true
+    tmpfs: [/tmp, /var/cache/nginx, /var/run]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8080/healthz || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+    depends_on:
+      rag-certs-init: { condition: service_completed_successfully }
+    networks: [edge_network]
+    mem_limit: 96m
+    restart: unless-stopped
+
+networks:
+  # Explicit subnets (prefix configurable with RAG_SUBNET_PREFIX) so the stack does not depend on
+  # Docker's default address pools, which are often exhausted on shared hosts.
+  edge_network:          # reverse proxy <-> web, api, keycloak (only the proxy publishes ports)
+    ipam: { config: [{ subnet: "${RAG_SUBNET_PREFIX:-10.231}.1.0/24" }] }
+  application_network:   # application egress (connectors); host firewall restricts destinations
+    ipam: { config: [{ subnet: "${RAG_SUBNET_PREFIX:-10.231}.2.0/24" }] }
+  data_network:          # postgres, redis, object storage: no internet, no published ports
+    internal: true
+    ipam: { config: [{ subnet: "${RAG_SUBNET_PREFIX:-10.231}.3.0/24" }] }
+  worker_network:        # worker <-> clamav
+    internal: true
+    ipam: { config: [{ subnet: "${RAG_SUBNET_PREFIX:-10.231}.4.0/24" }] }
+  ai_network:            # embedding service: offline inference
+    internal: true
+    ipam: { config: [{ subnet: "${RAG_SUBNET_PREFIX:-10.231}.5.0/24" }] }
+  monitoring_network:
+    internal: true
+    ipam: { config: [{ subnet: "${RAG_SUBNET_PREFIX:-10.231}.6.0/24" }] }
+  clamav_update:         # freshclam signature downloads only
+    ipam: { config: [{ subnet: "${RAG_SUBNET_PREFIX:-10.231}.7.0/24" }] }
+  model_download:        # rag-model-init only
+    ipam: { config: [{ subnet: "${RAG_SUBNET_PREFIX:-10.231}.8.0/24" }] }
+
+volumes:
+  postgres_data: {}
+  redis_data: {}
+  storage_data: {}
+  clamav_db: {}
+  model_cache: {}
+  proxy_certs: {}

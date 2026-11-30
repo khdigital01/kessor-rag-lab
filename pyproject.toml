@@ -1,0 +1,22 @@
+[tool.ruff]
+line-length = 140
+target-version = "py312"
+src = ["packages", "apps/api", "apps/worker", "apps/embedding"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "BLE"]
+# S108: /tmp is a per-container tmpfs. B905: zip() over equal-length sequences by construction.
+# S110: best-effort cleanup/metrics paths. UP046: Generic[T] kept for the Page model's clarity.
+ignore = ["E501", "S101", "S608", "B008", "S105", "S106", "S311", "UP040", "S603", "S607", "S108", "B905", "S110", "UP046"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["B017", "S", "E402"]
+"scripts/healthcheck.py" = ["S310"]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+markers = [
+  "integration: needs the running Docker stack",
+  "security: security regression tests against the running stack",
+  "evaluation: retrieval evaluation against the running stack",
+]

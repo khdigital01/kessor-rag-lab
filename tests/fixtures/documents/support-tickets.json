@@ -1,0 +1,100 @@
+{
+  "tickets": [
+    {
+      "ticket_id": "SYN-1001",
+      "subject": "Cannot SSH into VPS after reboot",
+      "product": "VPS",
+      "problem": "Customer cannot connect to the VPS through SSH after a scheduled reboot.",
+      "symptoms": "ssh: connect to host port 22: Connection timed out",
+      "error_codes": [
+        "ETIMEDOUT"
+      ],
+      "troubleshooting": [
+        "Confirmed VPS running in portal",
+        "Security group allowed port 22",
+        "Console showed sshd failed to start"
+      ],
+      "root_cause": "sshd_config contained an invalid directive added by the customer before the reboot.",
+      "resolution": "Fixed sshd_config from the web console and restarted sshd. Customer connected successfully.",
+      "customer_email": "synthetic.customer1@example.test"
+    },
+    {
+      "ticket_id": "SYN-1002",
+      "subject": "Website returns 403 after enabling WAF",
+      "product": "WAF",
+      "problem": "Checkout page returns HTTP 403 after the WAF managed rule set was enabled.",
+      "symptoms": "403 Forbidden with block reference ID",
+      "error_codes": [
+        "WAF-403-942100"
+      ],
+      "troubleshooting": [
+        "Found block reference in WAF log",
+        "Rule 942100 (SQL injection) matched a JSON field"
+      ],
+      "root_cause": "False positive on a JSON payload containing SQL-like keywords.",
+      "resolution": "Added a WAF exception for rule 942100 on /api/checkout only."
+    },
+    {
+      "ticket_id": "SYN-1003",
+      "subject": "VPC peering route conflict",
+      "product": "VPC",
+      "problem": "Cannot add a route for the peered VPC.",
+      "symptoms": "Portal shows ERR-VPC-1042",
+      "error_codes": [
+        "ERR-VPC-1042"
+      ],
+      "troubleshooting": [
+        "Compared CIDR blocks of both VPCs"
+      ],
+      "root_cause": "Both VPCs used 10.20.0.0/16.",
+      "resolution": "Customer re-created the second VPC with 10.30.0.0/16 and re-peered."
+    },
+    {
+      "ticket_id": "SYN-1004",
+      "subject": "Disk full on database VPS",
+      "product": "VPS",
+      "problem": "MySQL stopped accepting writes.",
+      "symptoms": "No space left on device in MySQL error log",
+      "error_codes": [
+        "ENOSPC"
+      ],
+      "troubleshooting": [
+        "df -h showed / at 100%",
+        "du found 40 GB of binary logs in /var/lib/mysql"
+      ],
+      "root_cause": "Binary log retention was not configured.",
+      "resolution": "Purged old binary logs, set binlog_expire_logs_seconds to 7 days and resized the disk."
+    },
+    {
+      "ticket_id": "SYN-1005",
+      "subject": "Kubernetes pods CrashLoopBackOff after deploy",
+      "product": "Kubernetes",
+      "problem": "All pods of a deployment restart continuously after a new release.",
+      "symptoms": "CrashLoopBackOff, exit code 1",
+      "error_codes": [
+        "CrashLoopBackOff"
+      ],
+      "troubleshooting": [
+        "kubectl logs --previous showed missing DATABASE_URL"
+      ],
+      "root_cause": "The new release referenced a Secret that did not exist in the namespace.",
+      "resolution": "Created the Secret and rolled out the deployment again."
+    },
+    {
+      "ticket_id": "SYN-1006",
+      "subject": "DNS not resolving on new VPS",
+      "product": "VPS",
+      "problem": "apt update fails on a new VPS.",
+      "symptoms": "Temporary failure in name resolution",
+      "error_codes": [
+        "EAI_AGAIN"
+      ],
+      "troubleshooting": [
+        "Ping to 1.1.1.1 works",
+        "/etc/resolv.conf was empty"
+      ],
+      "root_cause": "Custom image overwrote resolv.conf.",
+      "resolution": "Configured the ExampleCloud resolvers in netplan and applied the configuration."
+    }
+  ]
+}

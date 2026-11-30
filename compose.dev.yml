@@ -1,0 +1,94 @@
+# Development overrides: hot reload, source bind mounts, dev/test image targets, ports bound to
+# 127.0.0.1 only, synthetic second organization for cross-organization tests.
+services:
+  rag-proxy:
+    ports:
+      - "127.0.0.1:${RAG_HTTP_PORT:-18080}:8080"
+      - "127.0.0.1:${RAG_HTTPS_PORT:-18443}:8443"
+
+  rag-migrate:
+    environment:
+      DEV_EXTRA_ORGS: ${RAG_DEV_EXTRA_ORGS:-acme-test:ACME Test Organization (synthetic)}
+      DEV_LOCAL_USERS_PASSWORD: ${RAG_DEV_USER_PASSWORD:-}
+    volumes:
+      - ./packages:/app/packages:ro
+      - ./scripts:/app/scripts:ro
+      - ./infra/migrations:/app/infra/migrations:ro
+
+  rag-api:
+    build: { target: dev }
+    image: askbase/api-dev:${RAG_IMAGE_TAG:-dev}
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload",
+              "--reload-dir", "/app/app", "--reload-dir", "/app/packages", "--proxy-headers", "--forwarded-allow-ips", "*"]
+    environment:
+      DOCUMENT_PURGE_AFTER_DAYS: ${RAG_DOCUMENT_PURGE_AFTER_DAYS:-0}
+      RATE_LIMIT_LOGIN_PER_MIN: ${RAG_RATE_LIMIT_LOGIN_PER_MIN:-120}   # test suites sign in often; production default is 30
+    volumes:
+      - ./apps/api/app:/app/app:ro
+      - ./apps/api/tests:/app/tests:ro
+      - ./packages:/app/packages:ro
+      - ./scripts:/app/scripts:ro
+      - ./infra/migrations:/app/infra/migrations:ro
+      - ./tests:/app/repo-tests:ro
+      - ./tests/evaluation/results:/app/reports
+      - ./backups:/backups
+      - ./pyproject.toml:/app/pyproject.toml:ro
+
+  rag-worker:
+    build: { target: dev }
+    image: askbase/worker-dev:${RAG_IMAGE_TAG:-dev}
+    environment:
+      DOCUMENT_PURGE_AFTER_DAYS: ${RAG_DOCUMENT_PURGE_AFTER_DAYS:-0}
+    volumes:
+      - ./apps/worker/app:/app/app:ro
+      - ./packages:/app/packages:ro
+      - ./scripts:/app/scripts:ro
+      - ./tests:/app/repo-tests:ro
+      - ./tests/fixtures/connectors:/app/fixtures/connectors:ro
+      - ./pyproject.toml:/app/pyproject.toml:ro
+
+  rag-scheduler:
+    image: askbase/worker-dev:${RAG_IMAGE_TAG:-dev}
+    volumes:
+      - ./apps/worker/app:/app/app:ro
+      - ./packages:/app/packages:ro
+
+  rag-web:
+    build: { target: dev }
+    image: askbase/web-dev:${RAG_IMAGE_TAG:-dev}
+    command: ["npm", "run", "dev"]
+    environment:
+      NODE_ENV: development
+      WATCHPACK_POLLING: "true"
+      CHOKIDAR_USEPOLLING: "true"
+    read_only: false
+    volumes:
+      - ./apps/web/src:/app/src
+      - ./apps/web/public:/app/public
+      - ./apps/web/tests:/app/tests
+      - web_next_cache:/app/.next
+    mem_limit: 1500m
+
+  # End-to-end browser tests (Playwright). Run with `make test-e2e`.
+  rag-e2e:
+    build: { context: ., dockerfile: tests/e2e/Dockerfile }
+    image: askbase/e2e:${RAG_IMAGE_TAG:-dev}
+    profiles: ["e2e"]
+    working_dir: /e2e
+    environment:
+      E2E_BASE_URL: ${RAG_PUBLIC_BASE_URL:-http://localhost:18080}
+      E2E_PROXY_TARGET: rag-proxy:8080
+      E2E_USER: manager.dev
+      E2E_PASSWORD: ${RAG_DEV_USER_PASSWORD:-}
+      CI: "1"
+    command: ["sh", "-c", "npm ci --no-audit --no-fund && npx playwright test"]
+    volumes:
+      - ./tests/e2e:/e2e
+      - ./tests/fixtures:/fixtures:ro
+      - e2e_node_modules:/e2e/node_modules
+    ipc: host
+    networks: [edge_network]
+
+volumes:
+  web_next_cache: {}
+  e2e_node_modules: {}

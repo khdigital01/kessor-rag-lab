@@ -1,0 +1,4 @@
+# Test and tooling dependencies (dev/test image targets only, never production).
+pytest==9.2.0
+ruff==0.17.6
+reportlab==5.1.2

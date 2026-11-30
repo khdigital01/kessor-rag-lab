@@ -1,0 +1,19 @@
+EXAMPLECLOUD S3 OBJECT STORAGE FAQ
+
+SYNTHETIC DEVELOPMENT DATA - not an official ExampleCloud procedure.
+
+1. Creating a bucket
+
+Buckets are created in the ExampleCloud portal under Storage > Object Storage. Bucket names must be globally unique and use lowercase letters, numbers and hyphens.
+
+2. Access denied errors
+
+Uploads that fail with AccessDenied or HTTP 403 usually mean the access key does not have write permission on the bucket, the bucket policy denies the action, or the request is signed for the wrong region. Check the key permissions and use the endpoint https://s3.examplecloud.example with path-style addressing.
+
+3. Lifecycle rules
+
+Lifecycle rules expire old objects or old versions after a number of days to control storage cost.
+
+4. Large uploads
+
+Use multipart upload for objects larger than 100 MB. Most S3 clients do this automatically.

@@ -1,0 +1,418 @@
+{
+  "realm": "askbase",
+  "displayName": "AskBase (development)",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": false,
+  "editUsernameAllowed": false,
+  "bruteForceProtected": true,
+  "failureFactor": 10,
+  "permanentLockout": false,
+  "accessTokenLifespan": 300,
+  "ssoSessionIdleTimeout": 3600,
+  "ssoSessionMaxLifespan": 36000,
+  "passwordPolicy": "length(12)",
+  "internationalizationEnabled": true,
+  "supportedLocales": [
+    "en",
+    "km"
+  ],
+  "defaultLocale": "en",
+  "roles": {
+    "realm": [
+      {
+        "name": "platform_admin",
+        "description": "Platform Administrator"
+      },
+      {
+        "name": "knowledge_manager",
+        "description": "Knowledge Manager"
+      },
+      {
+        "name": "support_engineer",
+        "description": "Support Engineer"
+      },
+      {
+        "name": "noc_engineer",
+        "description": "NOC Engineer"
+      },
+      {
+        "name": "system_engineer",
+        "description": "System Engineer"
+      },
+      {
+        "name": "network_engineer",
+        "description": "Network Engineer"
+      },
+      {
+        "name": "security_engineer",
+        "description": "Security Engineer"
+      },
+      {
+        "name": "knowledge_reviewer",
+        "description": "Knowledge Reviewer"
+      },
+      {
+        "name": "read_only_user",
+        "description": "Read-only User"
+      },
+      {
+        "name": "auditor",
+        "description": "Auditor"
+      },
+      {
+        "name": "clearance_public",
+        "description": "Data clearance: public"
+      },
+      {
+        "name": "clearance_internal",
+        "description": "Data clearance: internal"
+      },
+      {
+        "name": "clearance_confidential",
+        "description": "Data clearance: confidential"
+      },
+      {
+        "name": "clearance_restricted",
+        "description": "Data clearance: restricted"
+      }
+    ]
+  },
+  "groups": [
+    {
+      "name": "orgs",
+      "subGroups": [
+        {
+          "name": "main"
+        },
+        {
+          "name": "acme-test"
+        }
+      ]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "rag-api",
+      "name": "AskBase API (audience)",
+      "enabled": true,
+      "bearerOnly": true,
+      "publicClient": false,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "protocol": "openid-connect"
+    },
+    {
+      "clientId": "rag-web",
+      "name": "AskBase",
+      "enabled": true,
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "${RAG_OIDC_CLIENT_SECRET}",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "frontchannelLogout": true,
+      "protocol": "openid-connect",
+      "redirectUris": [
+        "${RAG_PUBLIC_BASE_URL}/api/v1/auth/callback"
+      ],
+      "webOrigins": [
+        "${RAG_PUBLIC_BASE_URL}"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "${RAG_PUBLIC_BASE_URL}/login"
+      },
+      "protocolMappers": [
+        {
+          "name": "rag-api-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.client.audience": "rag-api",
+            "id.token.claim": "false",
+            "access.token.claim": "true",
+            "introspection.token.claim": "true"
+          }
+        },
+        {
+          "name": "groups",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-group-membership-mapper",
+          "consentRequired": false,
+          "config": {
+            "full.path": "true",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "groups",
+            "userinfo.token.claim": "true",
+            "introspection.token.claim": "true"
+          }
+        }
+      ],
+      "defaultClientScopes": [
+        "web-origins",
+        "acr",
+        "profile",
+        "roles",
+        "email",
+        "basic"
+      ],
+      "optionalClientScopes": []
+    },
+    {
+      "clientId": "rag-cli",
+      "name": "AskBase test client (development only)",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "protocol": "openid-connect",
+      "protocolMappers": [
+        {
+          "name": "rag-api-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.client.audience": "rag-api",
+            "id.token.claim": "false",
+            "access.token.claim": "true",
+            "introspection.token.claim": "true"
+          }
+        },
+        {
+          "name": "groups",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-group-membership-mapper",
+          "consentRequired": false,
+          "config": {
+            "full.path": "true",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "groups",
+            "userinfo.token.claim": "true",
+            "introspection.token.claim": "true"
+          }
+        }
+      ],
+      "defaultClientScopes": [
+        "web-origins",
+        "acr",
+        "profile",
+        "roles",
+        "email",
+        "basic"
+      ],
+      "optionalClientScopes": []
+    }
+  ],
+  "users": [
+    {
+      "username": "admin.dev",
+      "email": "admin@askbase.test",
+      "emailVerified": true,
+      "firstName": "Dana",
+      "lastName": "Admin",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${RAG_DEV_USER_PASSWORD}",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "platform_admin",
+        "clearance_internal"
+      ],
+      "groups": [
+        "/orgs/main"
+      ]
+    },
+    {
+      "username": "manager.dev",
+      "email": "manager@askbase.test",
+      "emailVerified": true,
+      "firstName": "Mony",
+      "lastName": "Manager",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${RAG_DEV_USER_PASSWORD}",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "knowledge_manager",
+        "knowledge_reviewer",
+        "clearance_confidential"
+      ],
+      "groups": [
+        "/orgs/main"
+      ]
+    },
+    {
+      "username": "reviewer.dev",
+      "email": "reviewer@askbase.test",
+      "emailVerified": true,
+      "firstName": "Rith",
+      "lastName": "Reviewer",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${RAG_DEV_USER_PASSWORD}",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "knowledge_reviewer",
+        "clearance_internal"
+      ],
+      "groups": [
+        "/orgs/main"
+      ]
+    },
+    {
+      "username": "support.dev",
+      "email": "support@askbase.test",
+      "emailVerified": true,
+      "firstName": "Sokha",
+      "lastName": "Support",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${RAG_DEV_USER_PASSWORD}",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "support_engineer",
+        "clearance_internal"
+      ],
+      "groups": [
+        "/orgs/main"
+      ]
+    },
+    {
+      "username": "noc.dev",
+      "email": "noc@askbase.test",
+      "emailVerified": true,
+      "firstName": "Nimol",
+      "lastName": "NOC",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${RAG_DEV_USER_PASSWORD}",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "noc_engineer",
+        "clearance_internal"
+      ],
+      "groups": [
+        "/orgs/main"
+      ]
+    },
+    {
+      "username": "security.dev",
+      "email": "security@askbase.test",
+      "emailVerified": true,
+      "firstName": "Seyha",
+      "lastName": "Security",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${RAG_DEV_USER_PASSWORD}",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "security_engineer",
+        "clearance_restricted"
+      ],
+      "groups": [
+        "/orgs/main"
+      ]
+    },
+    {
+      "username": "auditor.dev",
+      "email": "auditor@askbase.test",
+      "emailVerified": true,
+      "firstName": "Ary",
+      "lastName": "Auditor",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${RAG_DEV_USER_PASSWORD}",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "auditor",
+        "clearance_internal"
+      ],
+      "groups": [
+        "/orgs/main"
+      ]
+    },
+    {
+      "username": "readonly.dev",
+      "email": "readonly@askbase.test",
+      "emailVerified": true,
+      "firstName": "Rotha",
+      "lastName": "Reader",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${RAG_DEV_USER_PASSWORD}",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "read_only_user",
+        "clearance_public"
+      ],
+      "groups": [
+        "/orgs/main"
+      ]
+    },
+    {
+      "username": "outsider.dev",
+      "email": "outsider@acme.test",
+      "emailVerified": true,
+      "firstName": "Oscar",
+      "lastName": "Outsider",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${RAG_DEV_USER_PASSWORD}",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "knowledge_manager",
+        "knowledge_reviewer",
+        "clearance_restricted"
+      ],
+      "groups": [
+        "/orgs/acme-test"
+      ]
+    }
+  ]
+}

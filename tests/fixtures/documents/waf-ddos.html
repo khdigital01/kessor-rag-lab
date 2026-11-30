@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><title>ExampleCloud WAF and DDoS Protection</title>
+<script>trackVisitor();</script><style>.ad{color:red}</style></head>
+<body>
+<nav class="menu"><a href="/">Home</a> | <a href="/products">Products</a> | <a href="/pricing">Pricing</a></nav>
+<div class="ad-banner advertisement">Buy more bandwidth today! Limited offer!</div>
+<main>
+<article>
+<h1>ExampleCloud WAF and DDoS Protection</h1>
+<p><em>SYNTHETIC DEVELOPMENT DATA - not an official ExampleCloud procedure.</em></p>
+<h2>Web Application Firewall (WAF)</h2>
+<p>The ExampleCloud WAF inspects HTTP and HTTPS traffic before it reaches the customer's web server. It blocks SQL injection,
+cross-site scripting and known bad bots using managed rule sets.</p>
+<h3>Configuring WAF rules</h3>
+<ol><li>Open Security &gt; WAF in the ExampleCloud portal.</li><li>Select the protected domain.</li>
+<li>Enable the managed rule sets and set the mode to Detect for one week before switching to Block.</li></ol>
+<h3>False positives (legitimate requests blocked with 403)</h3>
+<p>When the WAF blocks legitimate requests, the client receives HTTP 403 with a block reference ID. Search the WAF log for the
+reference ID, identify the rule, and add an exception for the specific URL path instead of disabling the rule set.</p>
+<h3>Rate limiting</h3>
+<p>Create a rate limiting rule for sensitive paths such as /login, for example 20 requests per minute per IP address.</p>
+<h2>DDoS mitigation</h2>
+<p>ExampleCloud DDoS protection detects volumetric attacks (UDP floods, SYN floods) and scrubs traffic upstream.
+During an attack the customer may see increased latency. Layer 7 HTTP floods are mitigated by the WAF with challenge pages and rate limits.</p>
+<table><tr><th>Attack type</th><th>Layer</th><th>Mitigation</th></tr>
+<tr><td>SYN flood</td><td>L4</td><td>SYN cookies and upstream scrubbing</td></tr>
+<tr><td>UDP amplification</td><td>L3/L4</td><td>Upstream filtering</td></tr>
+<tr><td>HTTP flood</td><td>L7</td><td>WAF rate limiting and challenge</td></tr></table>
+</article>
+</main>
+<aside class="sidebar">Related: <a href="/blog">Blog</a></aside>
+<footer>Copyright ExampleCloud (synthetic)</footer>
+<script>document.write('ignored')</script>
+</body></html>

@@ -1,0 +1,4296 @@
+{
+  "5": {
+    "dataset_id": "b7b94cfe-a94f-478c-816e-a3b9c3054011",
+    "index_coverage": {
+      "documents": 11,
+      "indexed_documents": 11,
+      "document_coverage_pct": 100.0,
+      "published_set_chunks": 46,
+      "searchable_chunks": 46,
+      "chunk_coverage_pct": 100.0
+    },
+    "runs": [
+      {
+        "id": "d3e3d858-d83a-464b-b33f-56bf1309366a",
+        "dataset_id": "b7b94cfe-a94f-478c-816e-a3b9c3054011",
+        "method": "vector",
+        "k": 5,
+        "status": "succeeded",
+        "metrics": {
+          "queries": 19,
+          "precision_at_k": 0.3474,
+          "recall_at_k": 0.9737,
+          "mrr": 1.0,
+          "ndcg_at_k": 0.9442,
+          "latency_ms_mean": 249.8,
+          "latency_ms_p95": 408.9,
+          "queries_without_judgments": 0,
+          "by_language": {
+            "en": {
+              "queries": 13,
+              "precision_at_k": 0.3385,
+              "recall_at_k": 1.0,
+              "mrr": 1.0,
+              "ndcg_at_k": 0.9617,
+              "latency_ms_mean": 256.2,
+              "latency_ms_p95": 408.9,
+              "queries_without_judgments": 0
+            },
+            "km": {
+              "queries": 3,
+              "precision_at_k": 0.3333,
+              "recall_at_k": 0.8333,
+              "mrr": 1.0,
+              "ndcg_at_k": 0.9291,
+              "latency_ms_mean": 247.0,
+              "latency_ms_p95": 300.8,
+              "queries_without_judgments": 0
+            },
+            "mixed": {
+              "queries": 3,
+              "precision_at_k": 0.4,
+              "recall_at_k": 1.0,
+              "mrr": 1.0,
+              "ndcg_at_k": 0.8835,
+              "latency_ms_mean": 225.2,
+              "latency_ms_p95": 255.1,
+              "queries_without_judgments": 0
+            }
+          }
+        },
+        "index_coverage": {
+          "documents": 11,
+          "indexed_documents": 11,
+          "document_coverage_pct": 100.0,
+          "published_set_chunks": 46,
+          "searchable_chunks": 46,
+          "chunk_coverage_pct": 100.0
+        },
+        "params": {
+          "kb_ids": [
+            "3a79f052-cce8-4376-9aa6-6958cdd8099b"
+          ],
+          "chunk_set_ids": [],
+          "vector_candidates": 30,
+          "keyword_candidates": 30
+        },
+        "started_at": "2026-11-30T14:46:19.684473+00:00",
+        "finished_at": "2026-11-30T14:46:24.639515+00:00",
+        "per_query": [
+          {
+            "query_id": "89f3270b-85ba-4413-9c6c-7c55c6a58749",
+            "query": "Customer cannot connect to VPS through SSH.",
+            "language": "en",
+            "category": "ssh",
+            "latency_ms": 300.3,
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 0.834,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > មិនអាចភ្ជាប់ទៅ VPS តាមរយៈ SSH បាន",
+                "chunk_id": "f86a95fe-d5e4-43db-9789-ae5992dca261"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "2. SSH Connection Failure",
+                "chunk_id": "565190a6-8062-4adc-9060-58b9681d8c53"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1001",
+                "chunk_id": "0bd38934-49e2-470b-8c75-a49f46d9063c"
+              }
+            ]
+          },
+          {
+            "query_id": "c89f4724-f46e-4e53-8bb3-c65dc3754dc6",
+            "query": "ssh connection refused on port 22",
+            "language": "en",
+            "category": "ssh",
+            "latency_ms": 287.9,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 1,
+            "relevant_targets": 1,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "2. SSH Connection Failure",
+                "chunk_id": "565190a6-8062-4adc-9060-58b9681d8c53"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1001",
+                "chunk_id": "0bd38934-49e2-470b-8c75-a49f46d9063c"
+              },
+              {
+                "rank": 3,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > មិនអាចភ្ជាប់ទៅ VPS តាមរយៈ SSH បាន",
+                "chunk_id": "f86a95fe-d5e4-43db-9789-ae5992dca261"
+              }
+            ]
+          },
+          {
+            "query_id": "3cb02704-30bd-493b-a0b7-423de84407ec",
+            "query": "VPS has no internet access, cannot reach the gateway",
+            "language": "en",
+            "category": "vps-network",
+            "latency_ms": 225.9,
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "1. VPS Internet Connectivity",
+                "chunk_id": "b48ab4f5-f6d5-4585-b360-2dea9d3325a5"
+              },
+              {
+                "rank": 2,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > VPS មិនអាចភ្ជាប់អ៊ីនធឺណិតបាន",
+                "chunk_id": "b8c2be56-4a59-4e76-9700-82d6fe145982"
+              },
+              {
+                "rank": 3,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > មិនអាចភ្ជាប់ទៅ VPS តាមរយៈ SSH បាន",
+                "chunk_id": "f86a95fe-d5e4-43db-9789-ae5992dca261"
+              }
+            ]
+          },
+          {
+            "query_id": "e79b7ff9-df47-488d-8793-1c985f3f3dc8",
+            "query": "No space left on device",
+            "language": "en",
+            "category": "disk",
+            "latency_ms": 245.0,
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "4. Disk Space Issues",
+                "chunk_id": "3164681f-d8d0-40e3-8be2-6f4dd01c008a"
+              },
+              {
+                "rank": 2,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > ទំហំថាសពេញ",
+                "chunk_id": "964d2e81-4b24-4935-872e-a190db0ef2e0"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1004",
+                "chunk_id": "e2d1a9dc-d4f5-4f1c-9ee9-e6b20d9a25bd"
+              }
+            ]
+          },
+          {
+            "query_id": "2f2b20d5-736e-439c-a36f-bb9402992894",
+            "query": "server CPU is at 100 percent and very slow",
+            "language": "en",
+            "category": "cpu",
+            "latency_ms": 287.8,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 1,
+            "relevant_targets": 1,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "3. High CPU Utilization",
+                "chunk_id": "541b2791-6450-4699-8a7d-72c99159045a"
+              },
+              {
+                "rank": 2,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > ការប្រើប្រាស់ CPU ខ្ពស់",
+                "chunk_id": "ef368ea4-4c4d-4af6-aa12-788d1df628d6"
+              },
+              {
+                "rank": 3,
+                "document_title": "S3 Object Storage Quota Exceeded (synthetic)",
+                "heading": "S3 Object Storage Quota Exceeded (SYNTHETIC) > Symptoms",
+                "chunk_id": "f437a734-9e2c-478c-a907-44f714e5721b"
+              }
+            ]
+          },
+          {
+            "query_id": "7d78dbb7-767b-4f2e-b58e-957ceef37072",
+            "query": "domain names do not resolve but ping to an IP works",
+            "language": "en",
+            "category": "dns",
+            "latency_ms": 250.0,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 1,
+            "relevant_targets": 1,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "5. DNS Resolution Failure",
+                "chunk_id": "3293450d-b27c-4a7d-88e2-1d09d198fef5"
+              },
+              {
+                "rank": 2,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > បញ្ហាការដោះស្រាយឈ្មោះ DNS",
+                "chunk_id": "7caf4432-3130-48c5-8f3d-c89a6db3e1b0"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1006",
+                "chunk_id": "422a3a60-0e43-44fd-bc9a-c4c52e061fc7"
+              }
+            ]
+          },
+          {
+            "query_id": "4d1fdbce-bdfe-43e4-9cdc-50e821982076",
+            "query": "How do I create a private subnet in my VPC?",
+            "language": "en",
+            "category": "vpc",
+            "latency_ms": 220.9,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 1,
+            "relevant_targets": 1,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud VPC Configuration Guide (synthetic)",
+                "heading": "Subnets",
+                "chunk_id": "f495b304-f87b-434f-b0e1-266ec4b9afb6"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud VPC Configuration Guide (synthetic)",
+                "heading": "Creating a VPC",
+                "chunk_id": "61ed31e7-0d00-4a4d-b31a-cf12c3398232"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud VPC Configuration Guide (synthetic)",
+                "heading": "Overview",
+                "chunk_id": "f2d07226-6634-429b-a517-1178ed666e01"
+              }
+            ]
+          },
+          {
+            "query_id": "b0f83991-dad6-4751-8def-0a9c499db0c7",
+            "query": "ERR-VPC-1042",
+            "language": "en",
+            "category": "vpc",
+            "latency_ms": 408.9,
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 0.834,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1003",
+                "chunk_id": "29e36b5d-9403-497c-a999-044b9e1b112b"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud VPC Configuration Guide (synthetic)",
+                "heading": "Subnets",
+                "chunk_id": "f495b304-f87b-434f-b0e1-266ec4b9afb6"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud VPC Configuration Guide (synthetic)",
+                "heading": "Creating a VPC",
+                "chunk_id": "61ed31e7-0d00-4a4d-b31a-cf12c3398232"
+              }
+            ]
+          },
+          {
+            "query_id": "d8076021-be77-4c84-b813-b0b7ea02f2de",
+            "query": "pod stuck in CrashLoopBackOff",
+            "language": "en",
+            "category": "kubernetes",
+            "latency_ms": 218.7,
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud Kubernetes Troubleshooting (synthetic)",
+                "heading": "ExampleCloud Kubernetes Troubleshooting > Pod stuck in CrashLoopBackOff",
+                "chunk_id": "1d0f7fea-d08d-4c67-a857-f403cb394bb7"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1005",
+                "chunk_id": "1b726f67-fd56-478f-aa92-29d1f5f4c0d0"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud Kubernetes Troubleshooting (synthetic)",
+                "heading": "ExampleCloud Kubernetes Troubleshooting > ImagePullBackOff",
+                "chunk_id": "fdcd2e5c-fe6a-466c-8a03-2a5f1dc35652"
+              }
+            ]
+          },
+          {
+            "query_id": "ebc592bc-16c6-478a-b43e-e02c40c85dbd",
+            "query": "Kubernetes node NotReady",
+            "language": "en",
+            "category": "kubernetes",
+            "latency_ms": 208.7,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 1,
+            "relevant_targets": 1,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud Kubernetes Troubleshooting (synthetic)",
+                "heading": "ExampleCloud Kubernetes Troubleshooting > Node NotReady",
+                "chunk_id": "4464a102-02e4-4a5b-a6ee-2b2316f8da05"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1005",
+                "chunk_id": "1b726f67-fd56-478f-aa92-29d1f5f4c0d0"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud Kubernetes Troubleshooting (synthetic)",
+                "heading": "ExampleCloud Kubernetes Troubleshooting > Service not reachable",
+                "chunk_id": "1cfc30f9-a71d-4787-b61d-415b5d7cc34d"
+              }
+            ]
+          },
+          {
+            "query_id": "9fd88f3f-79a8-4686-82b1-263837c35bff",
+            "query": "WAF blocks legitimate requests with 403",
+            "language": "en",
+            "category": "waf",
+            "latency_ms": 230.1,
+            "precision_at_k": 0.6,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 0.834,
+            "relevant_retrieved": 3,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1002",
+                "chunk_id": "3c8bbf4a-cf5f-4269-9f02-e0074d12ebf4"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud WAF and DDoS Protection (synthetic)",
+                "heading": "ExampleCloud WAF and DDoS Protection > Web Application Firewall (WAF)",
+                "chunk_id": "759db286-3847-4f19-9e3c-c985aa188625"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud S3 Object Storage FAQ (synthetic)",
+                "heading": "2. Access denied errors",
+                "chunk_id": "e31a9620-e7cd-4bee-b469-dfc713d751c6"
+              }
+            ]
+          },
+          {
+            "query_id": "ded84f09-721a-4967-9683-304ac0f28a12",
+            "query": "How is a DDoS attack on my website mitigated?",
+            "language": "en",
+            "category": "ddos",
+            "latency_ms": 243.2,
+            "precision_at_k": 0.6,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 3,
+            "relevant_targets": 1,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud WAF and DDoS Protection (synthetic)",
+                "heading": "ExampleCloud WAF and DDoS Protection > DDoS mitigation",
+                "chunk_id": "d0461373-7526-4b6d-99b4-36a360413c80"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud WAF and DDoS Protection (synthetic)",
+                "heading": "ExampleCloud WAF and DDoS Protection > Web Application Firewall (WAF)",
+                "chunk_id": "759db286-3847-4f19-9e3c-c985aa188625"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud WAF and DDoS Protection (synthetic)",
+                "heading": "ExampleCloud WAF and DDoS Protection",
+                "chunk_id": "2eb7fdd3-249d-4cbc-bf99-76d2b8b3db8f"
+              }
+            ]
+          },
+          {
+            "query_id": "018d8cff-89fc-412a-a5f3-6ce81ef7987b",
+            "query": "S3 upload fails with AccessDenied 403",
+            "language": "en",
+            "category": "s3",
+            "latency_ms": 203.3,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 1,
+            "relevant_targets": 1,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud S3 Object Storage FAQ (synthetic)",
+                "heading": "2. Access denied errors",
+                "chunk_id": "e31a9620-e7cd-4bee-b469-dfc713d751c6"
+              },
+              {
+                "rank": 2,
+                "document_title": "S3 Object Storage Quota Exceeded (synthetic)",
+                "heading": "S3 Object Storage Quota Exceeded (SYNTHETIC) > Symptoms",
+                "chunk_id": "f437a734-9e2c-478c-a907-44f714e5721b"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud S3 Object Storage FAQ (synthetic)",
+                "heading": "4. Large uploads",
+                "chunk_id": "999487f7-ec2e-4b29-a49d-8186dbc9d2e6"
+              }
+            ]
+          },
+          {
+            "query_id": "5db1e41e-9845-4ac4-bf8e-63031108e598",
+            "query": "មិនអាចភ្ជាប់ទៅ VPS តាម SSH បានទេ",
+            "language": "km",
+            "category": "ssh",
+            "latency_ms": 216.9,
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > មិនអាចភ្ជាប់ទៅ VPS តាមរយៈ SSH បាន",
+                "chunk_id": "f86a95fe-d5e4-43db-9789-ae5992dca261"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "2. SSH Connection Failure",
+                "chunk_id": "565190a6-8062-4adc-9060-58b9681d8c53"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1001",
+                "chunk_id": "0bd38934-49e2-470b-8c75-a49f46d9063c"
+              }
+            ]
+          },
+          {
+            "query_id": "2b846d04-e1bf-4ab1-afec-4e0dc1273451",
+            "query": "ទំហំថាសពេញ",
+            "language": "km",
+            "category": "disk",
+            "latency_ms": 223.2,
+            "precision_at_k": 0.2,
+            "recall_at_k": 0.5,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 0.7872,
+            "relevant_retrieved": 1,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > ទំហំថាសពេញ",
+                "chunk_id": "964d2e81-4b24-4935-872e-a190db0ef2e0"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud Firewall Port Reference (synthetic)",
+                "heading": "Sheet: Totals",
+                "chunk_id": "cab00e6b-db81-4d50-b9bc-f729c04abef2"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud S3 Object Storage FAQ (synthetic)",
+                "heading": "4. Large uploads",
+                "chunk_id": "999487f7-ec2e-4b29-a49d-8186dbc9d2e6"
+              }
+            ]
+          },
+          {
+            "query_id": "61f68cc8-c6e8-4870-acef-f18bd9fe241c",
+            "query": "ការប្រើប្រាស់ CPU ខ្ពស់",
+            "language": "km",
+            "category": "cpu",
+            "latency_ms": 300.8,
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > ការប្រើប្រាស់ CPU ខ្ពស់",
+                "chunk_id": "ef368ea4-4c4d-4af6-aa12-788d1df628d6"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "3. High CPU Utilization",
+                "chunk_id": "541b2791-6450-4699-8a7d-72c99159045a"
+              },
+              {
+                "rank": 3,
+                "document_title": "S3 Object Storage Quota Exceeded (synthetic)",
+                "heading": "S3 Object Storage Quota Exceeded (SYNTHETIC) > Symptoms",
+                "chunk_id": "f437a734-9e2c-478c-a907-44f714e5721b"
+              }
+            ]
+          },
+          {
+            "query_id": "6b5cf704-7072-48ea-8192-39549ccc8c53",
+            "query": "VPS មិនអាចភ្ជាប់ internet បាន",
+            "language": "mixed",
+            "category": "vps-network",
+            "latency_ms": 255.1,
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > VPS មិនអាចភ្ជាប់អ៊ីនធឺណិតបាន",
+                "chunk_id": "b8c2be56-4a59-4e76-9700-82d6fe145982"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "1. VPS Internet Connectivity",
+                "chunk_id": "b48ab4f5-f6d5-4585-b360-2dea9d3325a5"
+              },
+              {
+                "rank": 3,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > មិនអាចភ្ជាប់ទៅ VPS តាមរយៈ SSH បាន",
+                "chunk_id": "f86a95fe-d5e4-43db-9789-ae5992dca261"
+              }
+            ]
+          },
+          {
+            "query_id": "f45c6ff4-eab2-4947-993d-cae5d34f120c",
+            "query": "SSH timeout នៅលើ VPS",
+            "language": "mixed",
+            "category": "ssh",
+            "latency_ms": 216.5,
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 0.9197,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > មិនអាចភ្ជាប់ទៅ VPS តាមរយៈ SSH បាន",
+                "chunk_id": "f86a95fe-d5e4-43db-9789-ae5992dca261"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1001",
+                "chunk_id": "0bd38934-49e2-470b-8c75-a49f46d9063c"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "2. SSH Connection Failure",
+                "chunk_id": "565190a6-8062-4adc-9060-58b9681d8c53"
+              }
+            ]
+          },
+          {
+            "query_id": "10672295-183b-4a70-a866-d0994c3b801b",
+            "query": "DNS មិនដំណើរការ",
+            "language": "mixed",
+            "category": "dns",
+            "latency_ms": 203.9,
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 0.7309,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "5. DNS Resolution Failure",
+                "chunk_id": "3293450d-b27c-4a7d-88e2-1d09d198fef5"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1006",
+                "chunk_id": "422a3a60-0e43-44fd-bc9a-c4c52e061fc7"
+              },
+              {
+                "rank": 3,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > បញ្ហាការដោះស្រាយឈ្មោះ DNS",
+                "chunk_id": "7caf4432-3130-48c5-8f3d-c89a6db3e1b0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "d688eed5-f2bf-45d9-876d-f9cad32431f9",
+        "dataset_id": "b7b94cfe-a94f-478c-816e-a3b9c3054011",
+        "method": "keyword",
+        "k": 5,
+        "status": "succeeded",
+        "metrics": {
+          "queries": 19,
+          "precision_at_k": 0.3368,
+          "recall_at_k": 0.9474,
+          "mrr": 0.9474,
+          "ndcg_at_k": 0.9257,
+          "latency_ms_mean": 38.6,
+          "latency_ms_p95": 43.8,
+          "queries_without_judgments": 0,
+          "by_language": {
+            "en": {
+              "queries": 13,
+              "precision_at_k": 0.3231,
+              "recall_at_k": 0.9615,
+              "mrr": 0.9615,
+              "ndcg_at_k": 0.9457,
+              "latency_ms_mean": 39.5,
+              "latency_ms_p95": 43.8,
+              "queries_without_judgments": 0
+            },
+            "km": {
+              "queries": 3,
+              "precision_at_k": 0.3333,
+              "recall_at_k": 0.8333,
+              "mrr": 1.0,
+              "ndcg_at_k": 0.9291,
+              "latency_ms_mean": 36.8,
+              "latency_ms_p95": 42.4,
+              "queries_without_judgments": 0
+            },
+            "mixed": {
+              "queries": 3,
+              "precision_at_k": 0.4,
+              "recall_at_k": 1.0,
+              "mrr": 0.8333,
+              "ndcg_at_k": 0.8359,
+              "latency_ms_mean": 36.3,
+              "latency_ms_p95": 37.6,
+              "queries_without_judgments": 0
+            }
+          }
+        },
+        "index_coverage": {
+          "documents": 11,
+          "indexed_documents": 11,
+          "document_coverage_pct": 100.0,
+          "published_set_chunks": 46,
+          "searchable_chunks": 46,
+          "chunk_coverage_pct": 100.0
+        },
+        "params": {
+          "kb_ids": [
+            "3a79f052-cce8-4376-9aa6-6958cdd8099b"
+          ],
+          "chunk_set_ids": [],
+          "vector_candidates": 30,
+          "keyword_candidates": 30
+        },
+        "started_at": "2026-11-30T14:46:24.645602+00:00",
+        "finished_at": "2026-11-30T14:46:25.509498+00:00",
+        "per_query": [
+          {
+            "query_id": "89f3270b-85ba-4413-9c6c-7c55c6a58749",
+            "query": "Customer cannot connect to VPS through SSH.",
+            "language": "en",
+            "category": "ssh",
+            "latency_ms": 39.3,
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 0.9558,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "2. SSH Connection Failure",
+                "chunk_id": "565190a6-8062-4adc-9060-58b9681d8c53"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1001",
+                "chunk_id": "0bd38934-49e2-470b-8c75-a49f46d9063c"
+              },
+              {
+                "rank": 3,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > មិនអាចភ្ជាប់ទៅ VPS តាមរយៈ SSH បាន",
+                "chunk_id": "f86a95fe-d5e4-43db-9789-ae5992dca261"
+              }
+            ]
+          },
+          {
+            "query_id": "c89f4724-f46e-4e53-8bb3-c65dc3754dc6",
+            "query": "ssh connection refused on port 22",
+            "language": "en",
+            "category": "ssh",
+            "latency_ms": 38.7,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 1,
+            "relevant_targets": 1,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "2. SSH Connection Failure",
+                "chunk_id": "565190a6-8062-4adc-9060-58b9681d8c53"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1001",
+                "chunk_id": "0bd38934-49e2-470b-8c75-a49f46d9063c"
+              },
+              {
+                "rank": 3,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > មិនអាចភ្ជាប់ទៅ VPS តាមរយៈ SSH បាន",
+                "chunk_id": "f86a95fe-d5e4-43db-9789-ae5992dca261"
+              }
+            ]
+          },
+          {
+            "query_id": "3cb02704-30bd-493b-a0b7-423de84407ec",
+            "query": "VPS has no internet access, cannot reach the gateway",
+            "language": "en",
+            "category": "vps-network",
+            "latency_ms": 40.3,
+            "precision_at_k": 0.2,
+            "recall_at_k": 0.5,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 0.9173,
+            "relevant_retrieved": 1,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "1. VPS Internet Connectivity",
+                "chunk_id": "b48ab4f5-f6d5-4585-b360-2dea9d3325a5"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud VPS Plans (synthetic)",
+                "heading": "Table: ExampleCloud VPS Plans (synthetic)",
+                "chunk_id": "d64dfa2d-2c33-435d-b5e3-705a2a2fcdd1"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1001",
+                "chunk_id": "0bd38934-49e2-470b-8c75-a49f46d9063c"
+              }
+            ]
+          },
+          {
+            "query_id": "e79b7ff9-df47-488d-8793-1c985f3f3dc8",
+            "query": "No space left on device",
+            "language": "en",
+            "category": "disk",
+            "latency_ms": 38.3,
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 0.9558,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "4. Disk Space Issues",
+                "chunk_id": "3164681f-d8d0-40e3-8be2-6f4dd01c008a"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1004",
+                "chunk_id": "e2d1a9dc-d4f5-4f1c-9ee9-e6b20d9a25bd"
+              },
+              {
+                "rank": 3,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > ទំហំថាសពេញ",
+                "chunk_id": "964d2e81-4b24-4935-872e-a190db0ef2e0"
+              }
+            ]
+          },
+          {
+            "query_id": "2f2b20d5-736e-439c-a36f-bb9402992894",
+            "query": "server CPU is at 100 percent and very slow",
+            "language": "en",
+            "category": "cpu",
+            "latency_ms": 39.9,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 1,
+            "relevant_targets": 1,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "3. High CPU Utilization",
+                "chunk_id": "541b2791-6450-4699-8a7d-72c99159045a"
+              },
+              {
+                "rank": 2,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > ការប្រើប្រាស់ CPU ខ្ពស់",
+                "chunk_id": "ef368ea4-4c4d-4af6-aa12-788d1df628d6"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "4. Disk Space Issues",
+                "chunk_id": "3164681f-d8d0-40e3-8be2-6f4dd01c008a"
+              }
+            ]
+          },
+          {
+            "query_id": "7d78dbb7-767b-4f2e-b58e-957ceef37072",
+            "query": "domain names do not resolve but ping to an IP works",
+            "language": "en",
+            "category": "dns",
+            "latency_ms": 41.2,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 1,
+            "relevant_targets": 1,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "5. DNS Resolution Failure",
+                "chunk_id": "3293450d-b27c-4a7d-88e2-1d09d198fef5"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "1. VPS Internet Connectivity",
+                "chunk_id": "b48ab4f5-f6d5-4585-b360-2dea9d3325a5"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1006",
+                "chunk_id": "422a3a60-0e43-44fd-bc9a-c4c52e061fc7"
+              }
+            ]
+          },
+          {
+            "query_id": "4d1fdbce-bdfe-43e4-9cdc-50e821982076",
+            "query": "How do I create a private subnet in my VPC?",
+            "language": "en",
+            "category": "vpc",
+            "latency_ms": 40.0,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 1,
+            "relevant_targets": 1,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud VPC Configuration Guide (synthetic)",
+                "heading": "Subnets",
+                "chunk_id": "f495b304-f87b-434f-b0e1-266ec4b9afb6"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud VPC Configuration Guide (synthetic)",
+                "heading": "Creating a VPC",
+                "chunk_id": "61ed31e7-0d00-4a4d-b31a-cf12c3398232"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1003",
+                "chunk_id": "29e36b5d-9403-497c-a999-044b9e1b112b"
+              }
+            ]
+          },
+          {
+            "query_id": "b0f83991-dad6-4751-8def-0a9c499db0c7",
+            "query": "ERR-VPC-1042",
+            "language": "en",
+            "category": "vpc",
+            "latency_ms": 39.1,
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 0.834,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1003",
+                "chunk_id": "29e36b5d-9403-497c-a999-044b9e1b112b"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud VPC Configuration Guide (synthetic)",
+                "heading": "Subnets",
+                "chunk_id": "f495b304-f87b-434f-b0e1-266ec4b9afb6"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud VPC Configuration Guide (synthetic)",
+                "heading": "Creating a VPC",
+                "chunk_id": "61ed31e7-0d00-4a4d-b31a-cf12c3398232"
+              }
+            ]
+          },
+          {
+            "query_id": "d8076021-be77-4c84-b813-b0b7ea02f2de",
+            "query": "pod stuck in CrashLoopBackOff",
+            "language": "en",
+            "category": "kubernetes",
+            "latency_ms": 39.3,
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud Kubernetes Troubleshooting (synthetic)",
+                "heading": "ExampleCloud Kubernetes Troubleshooting > Pod stuck in CrashLoopBackOff",
+                "chunk_id": "1d0f7fea-d08d-4c67-a857-f403cb394bb7"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1005",
+                "chunk_id": "1b726f67-fd56-478f-aa92-29d1f5f4c0d0"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud Kubernetes Troubleshooting (synthetic)",
+                "heading": "ExampleCloud Kubernetes Troubleshooting > Node NotReady",
+                "chunk_id": "4464a102-02e4-4a5b-a6ee-2b2316f8da05"
+              }
+            ]
+          },
+          {
+            "query_id": "ebc592bc-16c6-478a-b43e-e02c40c85dbd",
+            "query": "Kubernetes node NotReady",
+            "language": "en",
+            "category": "kubernetes",
+            "latency_ms": 38.2,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 1,
+            "relevant_targets": 1,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud Kubernetes Troubleshooting (synthetic)",
+                "heading": "ExampleCloud Kubernetes Troubleshooting > Node NotReady",
+                "chunk_id": "4464a102-02e4-4a5b-a6ee-2b2316f8da05"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud Kubernetes Troubleshooting (synthetic)",
+                "heading": "ExampleCloud Kubernetes Troubleshooting",
+                "chunk_id": "8c84993f-1002-4b6e-82b4-1e6150f853ab"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1005",
+                "chunk_id": "1b726f67-fd56-478f-aa92-29d1f5f4c0d0"
+              }
+            ]
+          },
+          {
+            "query_id": "9fd88f3f-79a8-4686-82b1-263837c35bff",
+            "query": "WAF blocks legitimate requests with 403",
+            "language": "en",
+            "category": "waf",
+            "latency_ms": 38.1,
+            "precision_at_k": 0.8,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 4,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud WAF and DDoS Protection (synthetic)",
+                "heading": "ExampleCloud WAF and DDoS Protection > Web Application Firewall (WAF)",
+                "chunk_id": "759db286-3847-4f19-9e3c-c985aa188625"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1002",
+                "chunk_id": "3c8bbf4a-cf5f-4269-9f02-e0074d12ebf4"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud WAF and DDoS Protection (synthetic)",
+                "heading": "ExampleCloud WAF and DDoS Protection",
+                "chunk_id": "2eb7fdd3-249d-4cbc-bf99-76d2b8b3db8f"
+              }
+            ]
+          },
+          {
+            "query_id": "ded84f09-721a-4967-9683-304ac0f28a12",
+            "query": "How is a DDoS attack on my website mitigated?",
+            "language": "en",
+            "category": "ddos",
+            "latency_ms": 37.8,
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 2,
+            "relevant_targets": 1,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud WAF and DDoS Protection (synthetic)",
+                "heading": "ExampleCloud WAF and DDoS Protection > DDoS mitigation",
+                "chunk_id": "d0461373-7526-4b6d-99b4-36a360413c80"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud WAF and DDoS Protection (synthetic)",
+                "heading": "ExampleCloud WAF and DDoS Protection",
+                "chunk_id": "2eb7fdd3-249d-4cbc-bf99-76d2b8b3db8f"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "3. High CPU Utilization",
+                "chunk_id": "541b2791-6450-4699-8a7d-72c99159045a"
+              }
+            ]
+          },
+          {
+            "query_id": "018d8cff-89fc-412a-a5f3-6ce81ef7987b",
+            "query": "S3 upload fails with AccessDenied 403",
+            "language": "en",
+            "category": "s3",
+            "latency_ms": 43.8,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 0.5,
+            "ndcg_at_k": 0.6309,
+            "relevant_retrieved": 1,
+            "relevant_targets": 1,
+            "first_relevant_rank": 2,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud S3 Object Storage FAQ (synthetic)",
+                "heading": "4. Large uploads",
+                "chunk_id": "999487f7-ec2e-4b29-a49d-8186dbc9d2e6"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud S3 Object Storage FAQ (synthetic)",
+                "heading": "2. Access denied errors",
+                "chunk_id": "e31a9620-e7cd-4bee-b469-dfc713d751c6"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud S3 Object Storage FAQ (synthetic)",
+                "heading": "EXAMPLECLOUD S3 OBJECT STORAGE FAQ",
+                "chunk_id": "efb66638-0a27-493f-af3c-be5c32615e5e"
+              }
+            ]
+          },
+          {
+            "query_id": "5db1e41e-9845-4ac4-bf8e-63031108e598",
+            "query": "មិនអាចភ្ជាប់ទៅ VPS តាម SSH បានទេ",
+            "language": "km",
+            "category": "ssh",
+            "latency_ms": 42.4,
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > មិនអាចភ្ជាប់ទៅ VPS តាមរយៈ SSH បាន",
+                "chunk_id": "f86a95fe-d5e4-43db-9789-ae5992dca261"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "2. SSH Connection Failure",
+                "chunk_id": "565190a6-8062-4adc-9060-58b9681d8c53"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud VPS Plans (synthetic)",
+                "heading": "Table: ExampleCloud VPS Plans (synthetic)",
+                "chunk_id": "d64dfa2d-2c33-435d-b5e3-705a2a2fcdd1"
+              }
+            ]
+          },
+          {
+            "query_id": "2b846d04-e1bf-4ab1-afec-4e0dc1273451",
+            "query": "ទំហំថាសពេញ",
+            "language": "km",
+            "category": "disk",
+            "latency_ms": 32.8,
+            "precision_at_k": 0.2,
+            "recall_at_k": 0.5,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 0.7872,
+            "relevant_retrieved": 1,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > ទំហំថាសពេញ",
+                "chunk_id": "964d2e81-4b24-4935-872e-a190db0ef2e0"
+              }
+            ]
+          },
+          {
+            "query_id": "61f68cc8-c6e8-4870-acef-f18bd9fe241c",
+            "query": "ការប្រើប្រាស់ CPU ខ្ពស់",
+            "language": "km",
+            "category": "cpu",
+            "latency_ms": 35.1,
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > ការប្រើប្រាស់ CPU ខ្ពស់",
+                "chunk_id": "ef368ea4-4c4d-4af6-aa12-788d1df628d6"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "3. High CPU Utilization",
+                "chunk_id": "541b2791-6450-4699-8a7d-72c99159045a"
+              },
+              {
+                "rank": 3,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > មិនអាចភ្ជាប់ទៅ VPS តាមរយៈ SSH បាន",
+                "chunk_id": "f86a95fe-d5e4-43db-9789-ae5992dca261"
+              }
+            ]
+          },
+          {
+            "query_id": "6b5cf704-7072-48ea-8192-39549ccc8c53",
+            "query": "VPS មិនអាចភ្ជាប់ internet បាន",
+            "language": "mixed",
+            "category": "vps-network",
+            "latency_ms": 37.6,
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 0.5,
+            "ndcg_at_k": 0.5519,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 2,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > មិនអាចភ្ជាប់ទៅ VPS តាមរយៈ SSH បាន",
+                "chunk_id": "f86a95fe-d5e4-43db-9789-ae5992dca261"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "1. VPS Internet Connectivity",
+                "chunk_id": "b48ab4f5-f6d5-4585-b360-2dea9d3325a5"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud VPS Plans (synthetic)",
+                "heading": "Table: ExampleCloud VPS Plans (synthetic)",
+                "chunk_id": "d64dfa2d-2c33-435d-b5e3-705a2a2fcdd1"
+              }
+            ]
+          },
+          {
+            "query_id": "f45c6ff4-eab2-4947-993d-cae5d34f120c",
+            "query": "SSH timeout នៅលើ VPS",
+            "language": "mixed",
+            "category": "ssh",
+            "latency_ms": 35.3,
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "2. SSH Connection Failure",
+                "chunk_id": "565190a6-8062-4adc-9060-58b9681d8c53"
+              },
+              {
+                "rank": 2,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > មិនអាចភ្ជាប់ទៅ VPS តាមរយៈ SSH បាន",
+                "chunk_id": "f86a95fe-d5e4-43db-9789-ae5992dca261"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud VPS Plans (synthetic)",
+                "heading": "Table: ExampleCloud VPS Plans (synthetic)",
+                "chunk_id": "d64dfa2d-2c33-435d-b5e3-705a2a2fcdd1"
+              }
+            ]
+          },
+          {
+            "query_id": "10672295-183b-4a70-a866-d0994c3b801b",
+            "query": "DNS មិនដំណើរការ",
+            "language": "mixed",
+            "category": "dns",
+            "latency_ms": 36.0,
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 0.9558,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > បញ្ហាការដោះស្រាយឈ្មោះ DNS",
+                "chunk_id": "7caf4432-3130-48c5-8f3d-c89a6db3e1b0"
+              },
+              {
+                "rank": 2,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > ការប្រើប្រាស់ CPU ខ្ពស់",
+                "chunk_id": "ef368ea4-4c4d-4af6-aa12-788d1df628d6"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "5. DNS Resolution Failure",
+                "chunk_id": "3293450d-b27c-4a7d-88e2-1d09d198fef5"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "2a58de3b-ecce-4c2e-8e7b-232ceeb6473d",
+        "dataset_id": "b7b94cfe-a94f-478c-816e-a3b9c3054011",
+        "method": "hybrid",
+        "k": 5,
+        "status": "succeeded",
+        "metrics": {
+          "queries": 19,
+          "precision_at_k": 0.3579,
+          "recall_at_k": 0.9737,
+          "mrr": 0.9737,
+          "ndcg_at_k": 0.9402,
+          "latency_ms_mean": 256.0,
+          "latency_ms_p95": 332.0,
+          "queries_without_judgments": 0,
+          "by_language": {
+            "en": {
+              "queries": 13,
+              "precision_at_k": 0.3538,
+              "recall_at_k": 1.0,
+              "mrr": 1.0,
+              "ndcg_at_k": 0.972,
+              "latency_ms_mean": 253.0,
+              "latency_ms_p95": 273.7,
+              "queries_without_judgments": 0
+            },
+            "km": {
+              "queries": 3,
+              "precision_at_k": 0.3333,
+              "recall_at_k": 0.8333,
+              "mrr": 1.0,
+              "ndcg_at_k": 0.9291,
+              "latency_ms_mean": 283.0,
+              "latency_ms_p95": 332.0,
+              "queries_without_judgments": 0
+            },
+            "mixed": {
+              "queries": 3,
+              "precision_at_k": 0.4,
+              "recall_at_k": 1.0,
+              "mrr": 0.8333,
+              "ndcg_at_k": 0.8135,
+              "latency_ms_mean": 241.7,
+              "latency_ms_p95": 245.1,
+              "queries_without_judgments": 0
+            }
+          }
+        },
+        "index_coverage": {
+          "documents": 11,
+          "indexed_documents": 11,
+          "document_coverage_pct": 100.0,
+          "published_set_chunks": 46,
+          "searchable_chunks": 46,
+          "chunk_coverage_pct": 100.0
+        },
+        "params": {
+          "kb_ids": [
+            "3a79f052-cce8-4376-9aa6-6958cdd8099b"
+          ],
+          "chunk_set_ids": [],
+          "vector_candidates": 30,
+          "keyword_candidates": 30
+        },
+        "started_at": "2026-11-30T14:46:25.513150+00:00",
+        "finished_at": "2026-11-30T14:46:30.519499+00:00",
+        "per_query": [
+          {
+            "query_id": "89f3270b-85ba-4413-9c6c-7c55c6a58749",
+            "query": "Customer cannot connect to VPS through SSH.",
+            "language": "en",
+            "category": "ssh",
+            "latency_ms": 266.0,
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "2. SSH Connection Failure",
+                "chunk_id": "565190a6-8062-4adc-9060-58b9681d8c53"
+              },
+              {
+                "rank": 2,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > មិនអាចភ្ជាប់ទៅ VPS តាមរយៈ SSH បាន",
+                "chunk_id": "f86a95fe-d5e4-43db-9789-ae5992dca261"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1001",
+                "chunk_id": "0bd38934-49e2-470b-8c75-a49f46d9063c"
+              }
+            ]
+          },
+          {
+            "query_id": "c89f4724-f46e-4e53-8bb3-c65dc3754dc6",
+            "query": "ssh connection refused on port 22",
+            "language": "en",
+            "category": "ssh",
+            "latency_ms": 244.9,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 1,
+            "relevant_targets": 1,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "2. SSH Connection Failure",
+                "chunk_id": "565190a6-8062-4adc-9060-58b9681d8c53"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1001",
+                "chunk_id": "0bd38934-49e2-470b-8c75-a49f46d9063c"
+              },
+              {
+                "rank": 3,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > មិនអាចភ្ជាប់ទៅ VPS តាមរយៈ SSH បាន",
+                "chunk_id": "f86a95fe-d5e4-43db-9789-ae5992dca261"
+              }
+            ]
+          },
+          {
+            "query_id": "3cb02704-30bd-493b-a0b7-423de84407ec",
+            "query": "VPS has no internet access, cannot reach the gateway",
+            "language": "en",
+            "category": "vps-network",
+            "latency_ms": 259.1,
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 0.968,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "1. VPS Internet Connectivity",
+                "chunk_id": "b48ab4f5-f6d5-4585-b360-2dea9d3325a5"
+              },
+              {
+                "rank": 2,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > មិនអាចភ្ជាប់ទៅ VPS តាមរយៈ SSH បាន",
+                "chunk_id": "f86a95fe-d5e4-43db-9789-ae5992dca261"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1001",
+                "chunk_id": "0bd38934-49e2-470b-8c75-a49f46d9063c"
+              }
+            ]
+          },
+          {
+            "query_id": "e79b7ff9-df47-488d-8793-1c985f3f3dc8",
+            "query": "No space left on device",
+            "language": "en",
+            "category": "disk",
+            "latency_ms": 247.9,
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "4. Disk Space Issues",
+                "chunk_id": "3164681f-d8d0-40e3-8be2-6f4dd01c008a"
+              },
+              {
+                "rank": 2,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > ទំហំថាសពេញ",
+                "chunk_id": "964d2e81-4b24-4935-872e-a190db0ef2e0"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1004",
+                "chunk_id": "e2d1a9dc-d4f5-4f1c-9ee9-e6b20d9a25bd"
+              }
+            ]
+          },
+          {
+            "query_id": "2f2b20d5-736e-439c-a36f-bb9402992894",
+            "query": "server CPU is at 100 percent and very slow",
+            "language": "en",
+            "category": "cpu",
+            "latency_ms": 246.3,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 1,
+            "relevant_targets": 1,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "3. High CPU Utilization",
+                "chunk_id": "541b2791-6450-4699-8a7d-72c99159045a"
+              },
+              {
+                "rank": 2,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > ការប្រើប្រាស់ CPU ខ្ពស់",
+                "chunk_id": "ef368ea4-4c4d-4af6-aa12-788d1df628d6"
+              },
+              {
+                "rank": 3,
+                "document_title": "S3 Object Storage Quota Exceeded (synthetic)",
+                "heading": "S3 Object Storage Quota Exceeded (SYNTHETIC) > Symptoms",
+                "chunk_id": "f437a734-9e2c-478c-a907-44f714e5721b"
+              }
+            ]
+          },
+          {
+            "query_id": "7d78dbb7-767b-4f2e-b58e-957ceef37072",
+            "query": "domain names do not resolve but ping to an IP works",
+            "language": "en",
+            "category": "dns",
+            "latency_ms": 251.9,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 1,
+            "relevant_targets": 1,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "5. DNS Resolution Failure",
+                "chunk_id": "3293450d-b27c-4a7d-88e2-1d09d198fef5"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "1. VPS Internet Connectivity",
+                "chunk_id": "b48ab4f5-f6d5-4585-b360-2dea9d3325a5"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1006",
+                "chunk_id": "422a3a60-0e43-44fd-bc9a-c4c52e061fc7"
+              }
+            ]
+          },
+          {
+            "query_id": "4d1fdbce-bdfe-43e4-9cdc-50e821982076",
+            "query": "How do I create a private subnet in my VPC?",
+            "language": "en",
+            "category": "vpc",
+            "latency_ms": 248.4,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 1,
+            "relevant_targets": 1,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud VPC Configuration Guide (synthetic)",
+                "heading": "Subnets",
+                "chunk_id": "f495b304-f87b-434f-b0e1-266ec4b9afb6"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud VPC Configuration Guide (synthetic)",
+                "heading": "Creating a VPC",
+                "chunk_id": "61ed31e7-0d00-4a4d-b31a-cf12c3398232"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud VPC Configuration Guide (synthetic)",
+                "heading": "Overview",
+                "chunk_id": "f2d07226-6634-429b-a517-1178ed666e01"
+              }
+            ]
+          },
+          {
+            "query_id": "b0f83991-dad6-4751-8def-0a9c499db0c7",
+            "query": "ERR-VPC-1042",
+            "language": "en",
+            "category": "vpc",
+            "latency_ms": 246.3,
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 0.834,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1003",
+                "chunk_id": "29e36b5d-9403-497c-a999-044b9e1b112b"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud VPC Configuration Guide (synthetic)",
+                "heading": "Subnets",
+                "chunk_id": "f495b304-f87b-434f-b0e1-266ec4b9afb6"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud VPC Configuration Guide (synthetic)",
+                "heading": "Creating a VPC",
+                "chunk_id": "61ed31e7-0d00-4a4d-b31a-cf12c3398232"
+              }
+            ]
+          },
+          {
+            "query_id": "d8076021-be77-4c84-b813-b0b7ea02f2de",
+            "query": "pod stuck in CrashLoopBackOff",
+            "language": "en",
+            "category": "kubernetes",
+            "latency_ms": 247.3,
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud Kubernetes Troubleshooting (synthetic)",
+                "heading": "ExampleCloud Kubernetes Troubleshooting > Pod stuck in CrashLoopBackOff",
+                "chunk_id": "1d0f7fea-d08d-4c67-a857-f403cb394bb7"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1005",
+                "chunk_id": "1b726f67-fd56-478f-aa92-29d1f5f4c0d0"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud Kubernetes Troubleshooting (synthetic)",
+                "heading": "ExampleCloud Kubernetes Troubleshooting > ImagePullBackOff",
+                "chunk_id": "fdcd2e5c-fe6a-466c-8a03-2a5f1dc35652"
+              }
+            ]
+          },
+          {
+            "query_id": "ebc592bc-16c6-478a-b43e-e02c40c85dbd",
+            "query": "Kubernetes node NotReady",
+            "language": "en",
+            "category": "kubernetes",
+            "latency_ms": 245.7,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 1,
+            "relevant_targets": 1,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud Kubernetes Troubleshooting (synthetic)",
+                "heading": "ExampleCloud Kubernetes Troubleshooting > Node NotReady",
+                "chunk_id": "4464a102-02e4-4a5b-a6ee-2b2316f8da05"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1005",
+                "chunk_id": "1b726f67-fd56-478f-aa92-29d1f5f4c0d0"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud Kubernetes Troubleshooting (synthetic)",
+                "heading": "ExampleCloud Kubernetes Troubleshooting",
+                "chunk_id": "8c84993f-1002-4b6e-82b4-1e6150f853ab"
+              }
+            ]
+          },
+          {
+            "query_id": "9fd88f3f-79a8-4686-82b1-263837c35bff",
+            "query": "WAF blocks legitimate requests with 403",
+            "language": "en",
+            "category": "waf",
+            "latency_ms": 260.6,
+            "precision_at_k": 0.8,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 0.834,
+            "relevant_retrieved": 4,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1002",
+                "chunk_id": "3c8bbf4a-cf5f-4269-9f02-e0074d12ebf4"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud WAF and DDoS Protection (synthetic)",
+                "heading": "ExampleCloud WAF and DDoS Protection > Web Application Firewall (WAF)",
+                "chunk_id": "759db286-3847-4f19-9e3c-c985aa188625"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud S3 Object Storage FAQ (synthetic)",
+                "heading": "2. Access denied errors",
+                "chunk_id": "e31a9620-e7cd-4bee-b469-dfc713d751c6"
+              }
+            ]
+          },
+          {
+            "query_id": "ded84f09-721a-4967-9683-304ac0f28a12",
+            "query": "How is a DDoS attack on my website mitigated?",
+            "language": "en",
+            "category": "ddos",
+            "latency_ms": 251.5,
+            "precision_at_k": 0.6,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 3,
+            "relevant_targets": 1,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud WAF and DDoS Protection (synthetic)",
+                "heading": "ExampleCloud WAF and DDoS Protection > DDoS mitigation",
+                "chunk_id": "d0461373-7526-4b6d-99b4-36a360413c80"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud WAF and DDoS Protection (synthetic)",
+                "heading": "ExampleCloud WAF and DDoS Protection",
+                "chunk_id": "2eb7fdd3-249d-4cbc-bf99-76d2b8b3db8f"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "3. High CPU Utilization",
+                "chunk_id": "541b2791-6450-4699-8a7d-72c99159045a"
+              }
+            ]
+          },
+          {
+            "query_id": "018d8cff-89fc-412a-a5f3-6ce81ef7987b",
+            "query": "S3 upload fails with AccessDenied 403",
+            "language": "en",
+            "category": "s3",
+            "latency_ms": 273.7,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 1,
+            "relevant_targets": 1,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud S3 Object Storage FAQ (synthetic)",
+                "heading": "2. Access denied errors",
+                "chunk_id": "e31a9620-e7cd-4bee-b469-dfc713d751c6"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud S3 Object Storage FAQ (synthetic)",
+                "heading": "4. Large uploads",
+                "chunk_id": "999487f7-ec2e-4b29-a49d-8186dbc9d2e6"
+              },
+              {
+                "rank": 3,
+                "document_title": "S3 Object Storage Quota Exceeded (synthetic)",
+                "heading": "S3 Object Storage Quota Exceeded (SYNTHETIC) > Symptoms",
+                "chunk_id": "f437a734-9e2c-478c-a907-44f714e5721b"
+              }
+            ]
+          },
+          {
+            "query_id": "5db1e41e-9845-4ac4-bf8e-63031108e598",
+            "query": "មិនអាចភ្ជាប់ទៅ VPS តាម SSH បានទេ",
+            "language": "km",
+            "category": "ssh",
+            "latency_ms": 274.1,
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > មិនអាចភ្ជាប់ទៅ VPS តាមរយៈ SSH បាន",
+                "chunk_id": "f86a95fe-d5e4-43db-9789-ae5992dca261"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "2. SSH Connection Failure",
+                "chunk_id": "565190a6-8062-4adc-9060-58b9681d8c53"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1001",
+                "chunk_id": "0bd38934-49e2-470b-8c75-a49f46d9063c"
+              }
+            ]
+          },
+          {
+            "query_id": "2b846d04-e1bf-4ab1-afec-4e0dc1273451",
+            "query": "ទំហំថាសពេញ",
+            "language": "km",
+            "category": "disk",
+            "latency_ms": 242.8,
+            "precision_at_k": 0.2,
+            "recall_at_k": 0.5,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 0.7872,
+            "relevant_retrieved": 1,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > ទំហំថាសពេញ",
+                "chunk_id": "964d2e81-4b24-4935-872e-a190db0ef2e0"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud Firewall Port Reference (synthetic)",
+                "heading": "Sheet: Totals",
+                "chunk_id": "cab00e6b-db81-4d50-b9bc-f729c04abef2"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud S3 Object Storage FAQ (synthetic)",
+                "heading": "4. Large uploads",
+                "chunk_id": "999487f7-ec2e-4b29-a49d-8186dbc9d2e6"
+              }
+            ]
+          },
+          {
+            "query_id": "61f68cc8-c6e8-4870-acef-f18bd9fe241c",
+            "query": "ការប្រើប្រាស់ CPU ខ្ពស់",
+            "language": "km",
+            "category": "cpu",
+            "latency_ms": 332.0,
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > ការប្រើប្រាស់ CPU ខ្ពស់",
+                "chunk_id": "ef368ea4-4c4d-4af6-aa12-788d1df628d6"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "3. High CPU Utilization",
+                "chunk_id": "541b2791-6450-4699-8a7d-72c99159045a"
+              },
+              {
+                "rank": 3,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > ទំហំថាសពេញ",
+                "chunk_id": "964d2e81-4b24-4935-872e-a190db0ef2e0"
+              }
+            ]
+          },
+          {
+            "query_id": "6b5cf704-7072-48ea-8192-39549ccc8c53",
+            "query": "VPS មិនអាចភ្ជាប់ internet បាន",
+            "language": "mixed",
+            "category": "vps-network",
+            "latency_ms": 245.1,
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 0.5,
+            "ndcg_at_k": 0.6064,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 2,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > មិនអាចភ្ជាប់ទៅ VPS តាមរយៈ SSH បាន",
+                "chunk_id": "f86a95fe-d5e4-43db-9789-ae5992dca261"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "1. VPS Internet Connectivity",
+                "chunk_id": "b48ab4f5-f6d5-4585-b360-2dea9d3325a5"
+              },
+              {
+                "rank": 3,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > VPS មិនអាចភ្ជាប់អ៊ីនធឺណិតបាន",
+                "chunk_id": "b8c2be56-4a59-4e76-9700-82d6fe145982"
+              }
+            ]
+          },
+          {
+            "query_id": "f45c6ff4-eab2-4947-993d-cae5d34f120c",
+            "query": "SSH timeout នៅលើ VPS",
+            "language": "mixed",
+            "category": "ssh",
+            "latency_ms": 242.9,
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > មិនអាចភ្ជាប់ទៅ VPS តាមរយៈ SSH បាន",
+                "chunk_id": "f86a95fe-d5e4-43db-9789-ae5992dca261"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "2. SSH Connection Failure",
+                "chunk_id": "565190a6-8062-4adc-9060-58b9681d8c53"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1001",
+                "chunk_id": "0bd38934-49e2-470b-8c75-a49f46d9063c"
+              }
+            ]
+          },
+          {
+            "query_id": "10672295-183b-4a70-a866-d0994c3b801b",
+            "query": "DNS មិនដំណើរការ",
+            "language": "mixed",
+            "category": "dns",
+            "latency_ms": 237.0,
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 0.834,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "5. DNS Resolution Failure",
+                "chunk_id": "3293450d-b27c-4a7d-88e2-1d09d198fef5"
+              },
+              {
+                "rank": 2,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > បញ្ហាការដោះស្រាយឈ្មោះ DNS",
+                "chunk_id": "7caf4432-3130-48c5-8f3d-c89a6db3e1b0"
+              },
+              {
+                "rank": 3,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > VPS មិនអាចភ្ជាប់អ៊ីនធឺណិតបាន",
+                "chunk_id": "b8c2be56-4a59-4e76-9700-82d6fe145982"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "note": "Metrics are measured on this dataset only. Synthetic data does not represent production quality."
+  },
+  "10": {
+    "dataset_id": "b7b94cfe-a94f-478c-816e-a3b9c3054011",
+    "index_coverage": {
+      "documents": 11,
+      "indexed_documents": 11,
+      "document_coverage_pct": 100.0,
+      "published_set_chunks": 46,
+      "searchable_chunks": 46,
+      "chunk_coverage_pct": 100.0
+    },
+    "runs": [
+      {
+        "id": "861671b0-9cfe-46af-b2a0-b31ff155f0aa",
+        "dataset_id": "b7b94cfe-a94f-478c-816e-a3b9c3054011",
+        "method": "vector",
+        "k": 10,
+        "status": "succeeded",
+        "metrics": {
+          "queries": 19,
+          "precision_at_k": 0.1842,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 0.9501,
+          "latency_ms_mean": 255.1,
+          "latency_ms_p95": 547.5,
+          "queries_without_judgments": 0,
+          "by_language": {
+            "en": {
+              "queries": 13,
+              "precision_at_k": 0.1769,
+              "recall_at_k": 1.0,
+              "mrr": 1.0,
+              "ndcg_at_k": 0.9617,
+              "latency_ms_mean": 282.1,
+              "latency_ms_p95": 547.5,
+              "queries_without_judgments": 0
+            },
+            "km": {
+              "queries": 3,
+              "precision_at_k": 0.2,
+              "recall_at_k": 1.0,
+              "mrr": 1.0,
+              "ndcg_at_k": 0.9665,
+              "latency_ms_mean": 201.6,
+              "latency_ms_p95": 210.1,
+              "queries_without_judgments": 0
+            },
+            "mixed": {
+              "queries": 3,
+              "precision_at_k": 0.2,
+              "recall_at_k": 1.0,
+              "mrr": 1.0,
+              "ndcg_at_k": 0.8835,
+              "latency_ms_mean": 191.5,
+              "latency_ms_p95": 192.4,
+              "queries_without_judgments": 0
+            }
+          }
+        },
+        "index_coverage": {
+          "documents": 11,
+          "indexed_documents": 11,
+          "document_coverage_pct": 100.0,
+          "published_set_chunks": 46,
+          "searchable_chunks": 46,
+          "chunk_coverage_pct": 100.0
+        },
+        "params": {
+          "kb_ids": [
+            "3a79f052-cce8-4376-9aa6-6958cdd8099b"
+          ],
+          "chunk_set_ids": [],
+          "vector_candidates": 30,
+          "keyword_candidates": 30
+        },
+        "started_at": "2026-11-30T14:46:30.568910+00:00",
+        "finished_at": "2026-11-30T14:46:35.687507+00:00",
+        "per_query": [
+          {
+            "query_id": "89f3270b-85ba-4413-9c6c-7c55c6a58749",
+            "query": "Customer cannot connect to VPS through SSH.",
+            "language": "en",
+            "category": "ssh",
+            "latency_ms": 227.6,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 0.834,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > មិនអាចភ្ជាប់ទៅ VPS តាមរយៈ SSH បាន",
+                "chunk_id": "f86a95fe-d5e4-43db-9789-ae5992dca261"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "2. SSH Connection Failure",
+                "chunk_id": "565190a6-8062-4adc-9060-58b9681d8c53"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1001",
+                "chunk_id": "0bd38934-49e2-470b-8c75-a49f46d9063c"
+              }
+            ]
+          },
+          {
+            "query_id": "c89f4724-f46e-4e53-8bb3-c65dc3754dc6",
+            "query": "ssh connection refused on port 22",
+            "language": "en",
+            "category": "ssh",
+            "latency_ms": 205.5,
+            "precision_at_k": 0.1,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 1,
+            "relevant_targets": 1,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "2. SSH Connection Failure",
+                "chunk_id": "565190a6-8062-4adc-9060-58b9681d8c53"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1001",
+                "chunk_id": "0bd38934-49e2-470b-8c75-a49f46d9063c"
+              },
+              {
+                "rank": 3,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > មិនអាចភ្ជាប់ទៅ VPS តាមរយៈ SSH បាន",
+                "chunk_id": "f86a95fe-d5e4-43db-9789-ae5992dca261"
+              }
+            ]
+          },
+          {
+            "query_id": "3cb02704-30bd-493b-a0b7-423de84407ec",
+            "query": "VPS has no internet access, cannot reach the gateway",
+            "language": "en",
+            "category": "vps-network",
+            "latency_ms": 230.4,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "1. VPS Internet Connectivity",
+                "chunk_id": "b48ab4f5-f6d5-4585-b360-2dea9d3325a5"
+              },
+              {
+                "rank": 2,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > VPS មិនអាចភ្ជាប់អ៊ីនធឺណិតបាន",
+                "chunk_id": "b8c2be56-4a59-4e76-9700-82d6fe145982"
+              },
+              {
+                "rank": 3,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > មិនអាចភ្ជាប់ទៅ VPS តាមរយៈ SSH បាន",
+                "chunk_id": "f86a95fe-d5e4-43db-9789-ae5992dca261"
+              }
+            ]
+          },
+          {
+            "query_id": "e79b7ff9-df47-488d-8793-1c985f3f3dc8",
+            "query": "No space left on device",
+            "language": "en",
+            "category": "disk",
+            "latency_ms": 262.8,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "4. Disk Space Issues",
+                "chunk_id": "3164681f-d8d0-40e3-8be2-6f4dd01c008a"
+              },
+              {
+                "rank": 2,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > ទំហំថាសពេញ",
+                "chunk_id": "964d2e81-4b24-4935-872e-a190db0ef2e0"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1004",
+                "chunk_id": "e2d1a9dc-d4f5-4f1c-9ee9-e6b20d9a25bd"
+              }
+            ]
+          },
+          {
+            "query_id": "2f2b20d5-736e-439c-a36f-bb9402992894",
+            "query": "server CPU is at 100 percent and very slow",
+            "language": "en",
+            "category": "cpu",
+            "latency_ms": 324.5,
+            "precision_at_k": 0.1,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 1,
+            "relevant_targets": 1,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "3. High CPU Utilization",
+                "chunk_id": "541b2791-6450-4699-8a7d-72c99159045a"
+              },
+              {
+                "rank": 2,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > ការប្រើប្រាស់ CPU ខ្ពស់",
+                "chunk_id": "ef368ea4-4c4d-4af6-aa12-788d1df628d6"
+              },
+              {
+                "rank": 3,
+                "document_title": "S3 Object Storage Quota Exceeded (synthetic)",
+                "heading": "S3 Object Storage Quota Exceeded (SYNTHETIC) > Symptoms",
+                "chunk_id": "f437a734-9e2c-478c-a907-44f714e5721b"
+              }
+            ]
+          },
+          {
+            "query_id": "7d78dbb7-767b-4f2e-b58e-957ceef37072",
+            "query": "domain names do not resolve but ping to an IP works",
+            "language": "en",
+            "category": "dns",
+            "latency_ms": 547.5,
+            "precision_at_k": 0.1,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 1,
+            "relevant_targets": 1,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "5. DNS Resolution Failure",
+                "chunk_id": "3293450d-b27c-4a7d-88e2-1d09d198fef5"
+              },
+              {
+                "rank": 2,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > បញ្ហាការដោះស្រាយឈ្មោះ DNS",
+                "chunk_id": "7caf4432-3130-48c5-8f3d-c89a6db3e1b0"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1006",
+                "chunk_id": "422a3a60-0e43-44fd-bc9a-c4c52e061fc7"
+              }
+            ]
+          },
+          {
+            "query_id": "4d1fdbce-bdfe-43e4-9cdc-50e821982076",
+            "query": "How do I create a private subnet in my VPC?",
+            "language": "en",
+            "category": "vpc",
+            "latency_ms": 366.4,
+            "precision_at_k": 0.1,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 1,
+            "relevant_targets": 1,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud VPC Configuration Guide (synthetic)",
+                "heading": "Subnets",
+                "chunk_id": "f495b304-f87b-434f-b0e1-266ec4b9afb6"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud VPC Configuration Guide (synthetic)",
+                "heading": "Creating a VPC",
+                "chunk_id": "61ed31e7-0d00-4a4d-b31a-cf12c3398232"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud VPC Configuration Guide (synthetic)",
+                "heading": "Overview",
+                "chunk_id": "f2d07226-6634-429b-a517-1178ed666e01"
+              }
+            ]
+          },
+          {
+            "query_id": "b0f83991-dad6-4751-8def-0a9c499db0c7",
+            "query": "ERR-VPC-1042",
+            "language": "en",
+            "category": "vpc",
+            "latency_ms": 218.5,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 0.834,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1003",
+                "chunk_id": "29e36b5d-9403-497c-a999-044b9e1b112b"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud VPC Configuration Guide (synthetic)",
+                "heading": "Subnets",
+                "chunk_id": "f495b304-f87b-434f-b0e1-266ec4b9afb6"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud VPC Configuration Guide (synthetic)",
+                "heading": "Creating a VPC",
+                "chunk_id": "61ed31e7-0d00-4a4d-b31a-cf12c3398232"
+              }
+            ]
+          },
+          {
+            "query_id": "d8076021-be77-4c84-b813-b0b7ea02f2de",
+            "query": "pod stuck in CrashLoopBackOff",
+            "language": "en",
+            "category": "kubernetes",
+            "latency_ms": 205.5,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud Kubernetes Troubleshooting (synthetic)",
+                "heading": "ExampleCloud Kubernetes Troubleshooting > Pod stuck in CrashLoopBackOff",
+                "chunk_id": "1d0f7fea-d08d-4c67-a857-f403cb394bb7"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1005",
+                "chunk_id": "1b726f67-fd56-478f-aa92-29d1f5f4c0d0"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud Kubernetes Troubleshooting (synthetic)",
+                "heading": "ExampleCloud Kubernetes Troubleshooting > ImagePullBackOff",
+                "chunk_id": "fdcd2e5c-fe6a-466c-8a03-2a5f1dc35652"
+              }
+            ]
+          },
+          {
+            "query_id": "ebc592bc-16c6-478a-b43e-e02c40c85dbd",
+            "query": "Kubernetes node NotReady",
+            "language": "en",
+            "category": "kubernetes",
+            "latency_ms": 237.3,
+            "precision_at_k": 0.1,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 1,
+            "relevant_targets": 1,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud Kubernetes Troubleshooting (synthetic)",
+                "heading": "ExampleCloud Kubernetes Troubleshooting > Node NotReady",
+                "chunk_id": "4464a102-02e4-4a5b-a6ee-2b2316f8da05"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1005",
+                "chunk_id": "1b726f67-fd56-478f-aa92-29d1f5f4c0d0"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud Kubernetes Troubleshooting (synthetic)",
+                "heading": "ExampleCloud Kubernetes Troubleshooting > Service not reachable",
+                "chunk_id": "1cfc30f9-a71d-4787-b61d-415b5d7cc34d"
+              }
+            ]
+          },
+          {
+            "query_id": "9fd88f3f-79a8-4686-82b1-263837c35bff",
+            "query": "WAF blocks legitimate requests with 403",
+            "language": "en",
+            "category": "waf",
+            "latency_ms": 255.4,
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 0.834,
+            "relevant_retrieved": 4,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1002",
+                "chunk_id": "3c8bbf4a-cf5f-4269-9f02-e0074d12ebf4"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud WAF and DDoS Protection (synthetic)",
+                "heading": "ExampleCloud WAF and DDoS Protection > Web Application Firewall (WAF)",
+                "chunk_id": "759db286-3847-4f19-9e3c-c985aa188625"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud S3 Object Storage FAQ (synthetic)",
+                "heading": "2. Access denied errors",
+                "chunk_id": "e31a9620-e7cd-4bee-b469-dfc713d751c6"
+              }
+            ]
+          },
+          {
+            "query_id": "ded84f09-721a-4967-9683-304ac0f28a12",
+            "query": "How is a DDoS attack on my website mitigated?",
+            "language": "en",
+            "category": "ddos",
+            "latency_ms": 350.5,
+            "precision_at_k": 0.3,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 3,
+            "relevant_targets": 1,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud WAF and DDoS Protection (synthetic)",
+                "heading": "ExampleCloud WAF and DDoS Protection > DDoS mitigation",
+                "chunk_id": "d0461373-7526-4b6d-99b4-36a360413c80"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud WAF and DDoS Protection (synthetic)",
+                "heading": "ExampleCloud WAF and DDoS Protection > Web Application Firewall (WAF)",
+                "chunk_id": "759db286-3847-4f19-9e3c-c985aa188625"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud WAF and DDoS Protection (synthetic)",
+                "heading": "ExampleCloud WAF and DDoS Protection",
+                "chunk_id": "2eb7fdd3-249d-4cbc-bf99-76d2b8b3db8f"
+              }
+            ]
+          },
+          {
+            "query_id": "018d8cff-89fc-412a-a5f3-6ce81ef7987b",
+            "query": "S3 upload fails with AccessDenied 403",
+            "language": "en",
+            "category": "s3",
+            "latency_ms": 235.7,
+            "precision_at_k": 0.1,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 1,
+            "relevant_targets": 1,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud S3 Object Storage FAQ (synthetic)",
+                "heading": "2. Access denied errors",
+                "chunk_id": "e31a9620-e7cd-4bee-b469-dfc713d751c6"
+              },
+              {
+                "rank": 2,
+                "document_title": "S3 Object Storage Quota Exceeded (synthetic)",
+                "heading": "S3 Object Storage Quota Exceeded (SYNTHETIC) > Symptoms",
+                "chunk_id": "f437a734-9e2c-478c-a907-44f714e5721b"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud S3 Object Storage FAQ (synthetic)",
+                "heading": "4. Large uploads",
+                "chunk_id": "999487f7-ec2e-4b29-a49d-8186dbc9d2e6"
+              }
+            ]
+          },
+          {
+            "query_id": "5db1e41e-9845-4ac4-bf8e-63031108e598",
+            "query": "មិនអាចភ្ជាប់ទៅ VPS តាម SSH បានទេ",
+            "language": "km",
+            "category": "ssh",
+            "latency_ms": 210.1,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > មិនអាចភ្ជាប់ទៅ VPS តាមរយៈ SSH បាន",
+                "chunk_id": "f86a95fe-d5e4-43db-9789-ae5992dca261"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "2. SSH Connection Failure",
+                "chunk_id": "565190a6-8062-4adc-9060-58b9681d8c53"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1001",
+                "chunk_id": "0bd38934-49e2-470b-8c75-a49f46d9063c"
+              }
+            ]
+          },
+          {
+            "query_id": "2b846d04-e1bf-4ab1-afec-4e0dc1273451",
+            "query": "ទំហំថាសពេញ",
+            "language": "km",
+            "category": "disk",
+            "latency_ms": 202.8,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 0.8996,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > ទំហំថាសពេញ",
+                "chunk_id": "964d2e81-4b24-4935-872e-a190db0ef2e0"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud Firewall Port Reference (synthetic)",
+                "heading": "Sheet: Totals",
+                "chunk_id": "cab00e6b-db81-4d50-b9bc-f729c04abef2"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud S3 Object Storage FAQ (synthetic)",
+                "heading": "4. Large uploads",
+                "chunk_id": "999487f7-ec2e-4b29-a49d-8186dbc9d2e6"
+              }
+            ]
+          },
+          {
+            "query_id": "61f68cc8-c6e8-4870-acef-f18bd9fe241c",
+            "query": "ការប្រើប្រាស់ CPU ខ្ពស់",
+            "language": "km",
+            "category": "cpu",
+            "latency_ms": 192.0,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > ការប្រើប្រាស់ CPU ខ្ពស់",
+                "chunk_id": "ef368ea4-4c4d-4af6-aa12-788d1df628d6"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "3. High CPU Utilization",
+                "chunk_id": "541b2791-6450-4699-8a7d-72c99159045a"
+              },
+              {
+                "rank": 3,
+                "document_title": "S3 Object Storage Quota Exceeded (synthetic)",
+                "heading": "S3 Object Storage Quota Exceeded (SYNTHETIC) > Symptoms",
+                "chunk_id": "f437a734-9e2c-478c-a907-44f714e5721b"
+              }
+            ]
+          },
+          {
+            "query_id": "6b5cf704-7072-48ea-8192-39549ccc8c53",
+            "query": "VPS មិនអាចភ្ជាប់ internet បាន",
+            "language": "mixed",
+            "category": "vps-network",
+            "latency_ms": 191.9,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > VPS មិនអាចភ្ជាប់អ៊ីនធឺណិតបាន",
+                "chunk_id": "b8c2be56-4a59-4e76-9700-82d6fe145982"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "1. VPS Internet Connectivity",
+                "chunk_id": "b48ab4f5-f6d5-4585-b360-2dea9d3325a5"
+              },
+              {
+                "rank": 3,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > មិនអាចភ្ជាប់ទៅ VPS តាមរយៈ SSH បាន",
+                "chunk_id": "f86a95fe-d5e4-43db-9789-ae5992dca261"
+              }
+            ]
+          },
+          {
+            "query_id": "f45c6ff4-eab2-4947-993d-cae5d34f120c",
+            "query": "SSH timeout នៅលើ VPS",
+            "language": "mixed",
+            "category": "ssh",
+            "latency_ms": 192.4,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 0.9197,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > មិនអាចភ្ជាប់ទៅ VPS តាមរយៈ SSH បាន",
+                "chunk_id": "f86a95fe-d5e4-43db-9789-ae5992dca261"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1001",
+                "chunk_id": "0bd38934-49e2-470b-8c75-a49f46d9063c"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "2. SSH Connection Failure",
+                "chunk_id": "565190a6-8062-4adc-9060-58b9681d8c53"
+              }
+            ]
+          },
+          {
+            "query_id": "10672295-183b-4a70-a866-d0994c3b801b",
+            "query": "DNS មិនដំណើរការ",
+            "language": "mixed",
+            "category": "dns",
+            "latency_ms": 190.1,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 0.7309,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "5. DNS Resolution Failure",
+                "chunk_id": "3293450d-b27c-4a7d-88e2-1d09d198fef5"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1006",
+                "chunk_id": "422a3a60-0e43-44fd-bc9a-c4c52e061fc7"
+              },
+              {
+                "rank": 3,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > បញ្ហាការដោះស្រាយឈ្មោះ DNS",
+                "chunk_id": "7caf4432-3130-48c5-8f3d-c89a6db3e1b0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "a7ebc7d8-7d1d-4a77-822c-de246d9421f8",
+        "dataset_id": "b7b94cfe-a94f-478c-816e-a3b9c3054011",
+        "method": "keyword",
+        "k": 10,
+        "status": "succeeded",
+        "metrics": {
+          "queries": 19,
+          "precision_at_k": 0.1737,
+          "recall_at_k": 0.9737,
+          "mrr": 0.9474,
+          "ndcg_at_k": 0.9279,
+          "latency_ms_mean": 38.7,
+          "latency_ms_p95": 45.7,
+          "queries_without_judgments": 0,
+          "by_language": {
+            "en": {
+              "queries": 13,
+              "precision_at_k": 0.1692,
+              "recall_at_k": 1.0,
+              "mrr": 0.9615,
+              "ndcg_at_k": 0.9489,
+              "latency_ms_mean": 39.1,
+              "latency_ms_p95": 45.7,
+              "queries_without_judgments": 0
+            },
+            "km": {
+              "queries": 3,
+              "precision_at_k": 0.1667,
+              "recall_at_k": 0.8333,
+              "mrr": 1.0,
+              "ndcg_at_k": 0.9291,
+              "latency_ms_mean": 37.4,
+              "latency_ms_p95": 39.5,
+              "queries_without_judgments": 0
+            },
+            "mixed": {
+              "queries": 3,
+              "precision_at_k": 0.2,
+              "recall_at_k": 1.0,
+              "mrr": 0.8333,
+              "ndcg_at_k": 0.8359,
+              "latency_ms_mean": 38.3,
+              "latency_ms_p95": 40.4,
+              "queries_without_judgments": 0
+            }
+          }
+        },
+        "index_coverage": {
+          "documents": 11,
+          "indexed_documents": 11,
+          "document_coverage_pct": 100.0,
+          "published_set_chunks": 46,
+          "searchable_chunks": 46,
+          "chunk_coverage_pct": 100.0
+        },
+        "params": {
+          "kb_ids": [
+            "3a79f052-cce8-4376-9aa6-6958cdd8099b"
+          ],
+          "chunk_set_ids": [],
+          "vector_candidates": 30,
+          "keyword_candidates": 30
+        },
+        "started_at": "2026-11-30T14:46:35.690160+00:00",
+        "finished_at": "2026-11-30T14:46:36.609228+00:00",
+        "per_query": [
+          {
+            "query_id": "89f3270b-85ba-4413-9c6c-7c55c6a58749",
+            "query": "Customer cannot connect to VPS through SSH.",
+            "language": "en",
+            "category": "ssh",
+            "latency_ms": 45.7,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 0.9558,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "2. SSH Connection Failure",
+                "chunk_id": "565190a6-8062-4adc-9060-58b9681d8c53"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1001",
+                "chunk_id": "0bd38934-49e2-470b-8c75-a49f46d9063c"
+              },
+              {
+                "rank": 3,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > មិនអាចភ្ជាប់ទៅ VPS តាមរយៈ SSH បាន",
+                "chunk_id": "f86a95fe-d5e4-43db-9789-ae5992dca261"
+              }
+            ]
+          },
+          {
+            "query_id": "c89f4724-f46e-4e53-8bb3-c65dc3754dc6",
+            "query": "ssh connection refused on port 22",
+            "language": "en",
+            "category": "ssh",
+            "latency_ms": 38.8,
+            "precision_at_k": 0.1,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 1,
+            "relevant_targets": 1,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "2. SSH Connection Failure",
+                "chunk_id": "565190a6-8062-4adc-9060-58b9681d8c53"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1001",
+                "chunk_id": "0bd38934-49e2-470b-8c75-a49f46d9063c"
+              },
+              {
+                "rank": 3,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > មិនអាចភ្ជាប់ទៅ VPS តាមរយៈ SSH បាន",
+                "chunk_id": "f86a95fe-d5e4-43db-9789-ae5992dca261"
+              }
+            ]
+          },
+          {
+            "query_id": "3cb02704-30bd-493b-a0b7-423de84407ec",
+            "query": "VPS has no internet access, cannot reach the gateway",
+            "language": "en",
+            "category": "vps-network",
+            "latency_ms": 41.1,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 0.9587,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "1. VPS Internet Connectivity",
+                "chunk_id": "b48ab4f5-f6d5-4585-b360-2dea9d3325a5"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud VPS Plans (synthetic)",
+                "heading": "Table: ExampleCloud VPS Plans (synthetic)",
+                "chunk_id": "d64dfa2d-2c33-435d-b5e3-705a2a2fcdd1"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1001",
+                "chunk_id": "0bd38934-49e2-470b-8c75-a49f46d9063c"
+              }
+            ]
+          },
+          {
+            "query_id": "e79b7ff9-df47-488d-8793-1c985f3f3dc8",
+            "query": "No space left on device",
+            "language": "en",
+            "category": "disk",
+            "latency_ms": 36.5,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 0.9558,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "4. Disk Space Issues",
+                "chunk_id": "3164681f-d8d0-40e3-8be2-6f4dd01c008a"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1004",
+                "chunk_id": "e2d1a9dc-d4f5-4f1c-9ee9-e6b20d9a25bd"
+              },
+              {
+                "rank": 3,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > ទំហំថាសពេញ",
+                "chunk_id": "964d2e81-4b24-4935-872e-a190db0ef2e0"
+              }
+            ]
+          },
+          {
+            "query_id": "2f2b20d5-736e-439c-a36f-bb9402992894",
+            "query": "server CPU is at 100 percent and very slow",
+            "language": "en",
+            "category": "cpu",
+            "latency_ms": 40.0,
+            "precision_at_k": 0.1,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 1,
+            "relevant_targets": 1,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "3. High CPU Utilization",
+                "chunk_id": "541b2791-6450-4699-8a7d-72c99159045a"
+              },
+              {
+                "rank": 2,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > ការប្រើប្រាស់ CPU ខ្ពស់",
+                "chunk_id": "ef368ea4-4c4d-4af6-aa12-788d1df628d6"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "4. Disk Space Issues",
+                "chunk_id": "3164681f-d8d0-40e3-8be2-6f4dd01c008a"
+              }
+            ]
+          },
+          {
+            "query_id": "7d78dbb7-767b-4f2e-b58e-957ceef37072",
+            "query": "domain names do not resolve but ping to an IP works",
+            "language": "en",
+            "category": "dns",
+            "latency_ms": 42.4,
+            "precision_at_k": 0.1,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 1,
+            "relevant_targets": 1,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "5. DNS Resolution Failure",
+                "chunk_id": "3293450d-b27c-4a7d-88e2-1d09d198fef5"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "1. VPS Internet Connectivity",
+                "chunk_id": "b48ab4f5-f6d5-4585-b360-2dea9d3325a5"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1006",
+                "chunk_id": "422a3a60-0e43-44fd-bc9a-c4c52e061fc7"
+              }
+            ]
+          },
+          {
+            "query_id": "4d1fdbce-bdfe-43e4-9cdc-50e821982076",
+            "query": "How do I create a private subnet in my VPC?",
+            "language": "en",
+            "category": "vpc",
+            "latency_ms": 39.5,
+            "precision_at_k": 0.1,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 1,
+            "relevant_targets": 1,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud VPC Configuration Guide (synthetic)",
+                "heading": "Subnets",
+                "chunk_id": "f495b304-f87b-434f-b0e1-266ec4b9afb6"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud VPC Configuration Guide (synthetic)",
+                "heading": "Creating a VPC",
+                "chunk_id": "61ed31e7-0d00-4a4d-b31a-cf12c3398232"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1003",
+                "chunk_id": "29e36b5d-9403-497c-a999-044b9e1b112b"
+              }
+            ]
+          },
+          {
+            "query_id": "b0f83991-dad6-4751-8def-0a9c499db0c7",
+            "query": "ERR-VPC-1042",
+            "language": "en",
+            "category": "vpc",
+            "latency_ms": 38.4,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 0.834,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1003",
+                "chunk_id": "29e36b5d-9403-497c-a999-044b9e1b112b"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud VPC Configuration Guide (synthetic)",
+                "heading": "Subnets",
+                "chunk_id": "f495b304-f87b-434f-b0e1-266ec4b9afb6"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud VPC Configuration Guide (synthetic)",
+                "heading": "Creating a VPC",
+                "chunk_id": "61ed31e7-0d00-4a4d-b31a-cf12c3398232"
+              }
+            ]
+          },
+          {
+            "query_id": "d8076021-be77-4c84-b813-b0b7ea02f2de",
+            "query": "pod stuck in CrashLoopBackOff",
+            "language": "en",
+            "category": "kubernetes",
+            "latency_ms": 36.0,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud Kubernetes Troubleshooting (synthetic)",
+                "heading": "ExampleCloud Kubernetes Troubleshooting > Pod stuck in CrashLoopBackOff",
+                "chunk_id": "1d0f7fea-d08d-4c67-a857-f403cb394bb7"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1005",
+                "chunk_id": "1b726f67-fd56-478f-aa92-29d1f5f4c0d0"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud Kubernetes Troubleshooting (synthetic)",
+                "heading": "ExampleCloud Kubernetes Troubleshooting > Node NotReady",
+                "chunk_id": "4464a102-02e4-4a5b-a6ee-2b2316f8da05"
+              }
+            ]
+          },
+          {
+            "query_id": "ebc592bc-16c6-478a-b43e-e02c40c85dbd",
+            "query": "Kubernetes node NotReady",
+            "language": "en",
+            "category": "kubernetes",
+            "latency_ms": 36.3,
+            "precision_at_k": 0.1,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 1,
+            "relevant_targets": 1,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud Kubernetes Troubleshooting (synthetic)",
+                "heading": "ExampleCloud Kubernetes Troubleshooting > Node NotReady",
+                "chunk_id": "4464a102-02e4-4a5b-a6ee-2b2316f8da05"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud Kubernetes Troubleshooting (synthetic)",
+                "heading": "ExampleCloud Kubernetes Troubleshooting",
+                "chunk_id": "8c84993f-1002-4b6e-82b4-1e6150f853ab"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1005",
+                "chunk_id": "1b726f67-fd56-478f-aa92-29d1f5f4c0d0"
+              }
+            ]
+          },
+          {
+            "query_id": "9fd88f3f-79a8-4686-82b1-263837c35bff",
+            "query": "WAF blocks legitimate requests with 403",
+            "language": "en",
+            "category": "waf",
+            "latency_ms": 37.4,
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 4,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud WAF and DDoS Protection (synthetic)",
+                "heading": "ExampleCloud WAF and DDoS Protection > Web Application Firewall (WAF)",
+                "chunk_id": "759db286-3847-4f19-9e3c-c985aa188625"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1002",
+                "chunk_id": "3c8bbf4a-cf5f-4269-9f02-e0074d12ebf4"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud WAF and DDoS Protection (synthetic)",
+                "heading": "ExampleCloud WAF and DDoS Protection",
+                "chunk_id": "2eb7fdd3-249d-4cbc-bf99-76d2b8b3db8f"
+              }
+            ]
+          },
+          {
+            "query_id": "ded84f09-721a-4967-9683-304ac0f28a12",
+            "query": "How is a DDoS attack on my website mitigated?",
+            "language": "en",
+            "category": "ddos",
+            "latency_ms": 36.7,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 2,
+            "relevant_targets": 1,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud WAF and DDoS Protection (synthetic)",
+                "heading": "ExampleCloud WAF and DDoS Protection > DDoS mitigation",
+                "chunk_id": "d0461373-7526-4b6d-99b4-36a360413c80"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud WAF and DDoS Protection (synthetic)",
+                "heading": "ExampleCloud WAF and DDoS Protection",
+                "chunk_id": "2eb7fdd3-249d-4cbc-bf99-76d2b8b3db8f"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "3. High CPU Utilization",
+                "chunk_id": "541b2791-6450-4699-8a7d-72c99159045a"
+              }
+            ]
+          },
+          {
+            "query_id": "018d8cff-89fc-412a-a5f3-6ce81ef7987b",
+            "query": "S3 upload fails with AccessDenied 403",
+            "language": "en",
+            "category": "s3",
+            "latency_ms": 39.8,
+            "precision_at_k": 0.1,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 0.5,
+            "ndcg_at_k": 0.6309,
+            "relevant_retrieved": 1,
+            "relevant_targets": 1,
+            "first_relevant_rank": 2,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud S3 Object Storage FAQ (synthetic)",
+                "heading": "4. Large uploads",
+                "chunk_id": "999487f7-ec2e-4b29-a49d-8186dbc9d2e6"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud S3 Object Storage FAQ (synthetic)",
+                "heading": "2. Access denied errors",
+                "chunk_id": "e31a9620-e7cd-4bee-b469-dfc713d751c6"
+              },
+              {
+                "rank": 3,
+                "document_title": "S3 Object Storage Quota Exceeded (synthetic)",
+                "heading": "S3 Object Storage Quota Exceeded (SYNTHETIC)",
+                "chunk_id": "670edb80-9d75-45f5-9ba5-aa30e8377b83"
+              }
+            ]
+          },
+          {
+            "query_id": "5db1e41e-9845-4ac4-bf8e-63031108e598",
+            "query": "មិនអាចភ្ជាប់ទៅ VPS តាម SSH បានទេ",
+            "language": "km",
+            "category": "ssh",
+            "latency_ms": 39.5,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > មិនអាចភ្ជាប់ទៅ VPS តាមរយៈ SSH បាន",
+                "chunk_id": "f86a95fe-d5e4-43db-9789-ae5992dca261"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "2. SSH Connection Failure",
+                "chunk_id": "565190a6-8062-4adc-9060-58b9681d8c53"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud VPS Plans (synthetic)",
+                "heading": "Table: ExampleCloud VPS Plans (synthetic)",
+                "chunk_id": "d64dfa2d-2c33-435d-b5e3-705a2a2fcdd1"
+              }
+            ]
+          },
+          {
+            "query_id": "2b846d04-e1bf-4ab1-afec-4e0dc1273451",
+            "query": "ទំហំថាសពេញ",
+            "language": "km",
+            "category": "disk",
+            "latency_ms": 36.1,
+            "precision_at_k": 0.1,
+            "recall_at_k": 0.5,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 0.7872,
+            "relevant_retrieved": 1,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > ទំហំថាសពេញ",
+                "chunk_id": "964d2e81-4b24-4935-872e-a190db0ef2e0"
+              }
+            ]
+          },
+          {
+            "query_id": "61f68cc8-c6e8-4870-acef-f18bd9fe241c",
+            "query": "ការប្រើប្រាស់ CPU ខ្ពស់",
+            "language": "km",
+            "category": "cpu",
+            "latency_ms": 36.7,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > ការប្រើប្រាស់ CPU ខ្ពស់",
+                "chunk_id": "ef368ea4-4c4d-4af6-aa12-788d1df628d6"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "3. High CPU Utilization",
+                "chunk_id": "541b2791-6450-4699-8a7d-72c99159045a"
+              },
+              {
+                "rank": 3,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > មិនអាចភ្ជាប់ទៅ VPS តាមរយៈ SSH បាន",
+                "chunk_id": "f86a95fe-d5e4-43db-9789-ae5992dca261"
+              }
+            ]
+          },
+          {
+            "query_id": "6b5cf704-7072-48ea-8192-39549ccc8c53",
+            "query": "VPS មិនអាចភ្ជាប់ internet បាន",
+            "language": "mixed",
+            "category": "vps-network",
+            "latency_ms": 40.4,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 0.5,
+            "ndcg_at_k": 0.5519,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 2,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > មិនអាចភ្ជាប់ទៅ VPS តាមរយៈ SSH បាន",
+                "chunk_id": "f86a95fe-d5e4-43db-9789-ae5992dca261"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "1. VPS Internet Connectivity",
+                "chunk_id": "b48ab4f5-f6d5-4585-b360-2dea9d3325a5"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud VPS Plans (synthetic)",
+                "heading": "Table: ExampleCloud VPS Plans (synthetic)",
+                "chunk_id": "d64dfa2d-2c33-435d-b5e3-705a2a2fcdd1"
+              }
+            ]
+          },
+          {
+            "query_id": "f45c6ff4-eab2-4947-993d-cae5d34f120c",
+            "query": "SSH timeout នៅលើ VPS",
+            "language": "mixed",
+            "category": "ssh",
+            "latency_ms": 36.2,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "2. SSH Connection Failure",
+                "chunk_id": "565190a6-8062-4adc-9060-58b9681d8c53"
+              },
+              {
+                "rank": 2,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > មិនអាចភ្ជាប់ទៅ VPS តាមរយៈ SSH បាន",
+                "chunk_id": "f86a95fe-d5e4-43db-9789-ae5992dca261"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud VPS Plans (synthetic)",
+                "heading": "Table: ExampleCloud VPS Plans (synthetic)",
+                "chunk_id": "d64dfa2d-2c33-435d-b5e3-705a2a2fcdd1"
+              }
+            ]
+          },
+          {
+            "query_id": "10672295-183b-4a70-a866-d0994c3b801b",
+            "query": "DNS មិនដំណើរការ",
+            "language": "mixed",
+            "category": "dns",
+            "latency_ms": 38.4,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 0.9558,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > បញ្ហាការដោះស្រាយឈ្មោះ DNS",
+                "chunk_id": "7caf4432-3130-48c5-8f3d-c89a6db3e1b0"
+              },
+              {
+                "rank": 2,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > ការប្រើប្រាស់ CPU ខ្ពស់",
+                "chunk_id": "ef368ea4-4c4d-4af6-aa12-788d1df628d6"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "5. DNS Resolution Failure",
+                "chunk_id": "3293450d-b27c-4a7d-88e2-1d09d198fef5"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "e929c9a1-f941-450e-a90d-d5eb62a7efae",
+        "dataset_id": "b7b94cfe-a94f-478c-816e-a3b9c3054011",
+        "method": "hybrid",
+        "k": 10,
+        "status": "succeeded",
+        "metrics": {
+          "queries": 19,
+          "precision_at_k": 0.1842,
+          "recall_at_k": 1.0,
+          "mrr": 0.9737,
+          "ndcg_at_k": 0.9461,
+          "latency_ms_mean": 267.4,
+          "latency_ms_p95": 366.0,
+          "queries_without_judgments": 0,
+          "by_language": {
+            "en": {
+              "queries": 13,
+              "precision_at_k": 0.1769,
+              "recall_at_k": 1.0,
+              "mrr": 1.0,
+              "ndcg_at_k": 0.972,
+              "latency_ms_mean": 266.4,
+              "latency_ms_p95": 352.0,
+              "queries_without_judgments": 0
+            },
+            "km": {
+              "queries": 3,
+              "precision_at_k": 0.2,
+              "recall_at_k": 1.0,
+              "mrr": 1.0,
+              "ndcg_at_k": 0.9665,
+              "latency_ms_mean": 253.5,
+              "latency_ms_p95": 259.9,
+              "queries_without_judgments": 0
+            },
+            "mixed": {
+              "queries": 3,
+              "precision_at_k": 0.2,
+              "recall_at_k": 1.0,
+              "mrr": 0.8333,
+              "ndcg_at_k": 0.8135,
+              "latency_ms_mean": 285.8,
+              "latency_ms_p95": 366.0,
+              "queries_without_judgments": 0
+            }
+          }
+        },
+        "index_coverage": {
+          "documents": 11,
+          "indexed_documents": 11,
+          "document_coverage_pct": 100.0,
+          "published_set_chunks": 46,
+          "searchable_chunks": 46,
+          "chunk_coverage_pct": 100.0
+        },
+        "params": {
+          "kb_ids": [
+            "3a79f052-cce8-4376-9aa6-6958cdd8099b"
+          ],
+          "chunk_set_ids": [],
+          "vector_candidates": 30,
+          "keyword_candidates": 30
+        },
+        "started_at": "2026-11-30T14:46:36.611543+00:00",
+        "finished_at": "2026-11-30T14:46:41.956405+00:00",
+        "per_query": [
+          {
+            "query_id": "89f3270b-85ba-4413-9c6c-7c55c6a58749",
+            "query": "Customer cannot connect to VPS through SSH.",
+            "language": "en",
+            "category": "ssh",
+            "latency_ms": 288.1,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "2. SSH Connection Failure",
+                "chunk_id": "565190a6-8062-4adc-9060-58b9681d8c53"
+              },
+              {
+                "rank": 2,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > មិនអាចភ្ជាប់ទៅ VPS តាមរយៈ SSH បាន",
+                "chunk_id": "f86a95fe-d5e4-43db-9789-ae5992dca261"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1001",
+                "chunk_id": "0bd38934-49e2-470b-8c75-a49f46d9063c"
+              }
+            ]
+          },
+          {
+            "query_id": "c89f4724-f46e-4e53-8bb3-c65dc3754dc6",
+            "query": "ssh connection refused on port 22",
+            "language": "en",
+            "category": "ssh",
+            "latency_ms": 247.3,
+            "precision_at_k": 0.1,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 1,
+            "relevant_targets": 1,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "2. SSH Connection Failure",
+                "chunk_id": "565190a6-8062-4adc-9060-58b9681d8c53"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1001",
+                "chunk_id": "0bd38934-49e2-470b-8c75-a49f46d9063c"
+              },
+              {
+                "rank": 3,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > មិនអាចភ្ជាប់ទៅ VPS តាមរយៈ SSH បាន",
+                "chunk_id": "f86a95fe-d5e4-43db-9789-ae5992dca261"
+              }
+            ]
+          },
+          {
+            "query_id": "3cb02704-30bd-493b-a0b7-423de84407ec",
+            "query": "VPS has no internet access, cannot reach the gateway",
+            "language": "en",
+            "category": "vps-network",
+            "latency_ms": 249.0,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 0.968,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "1. VPS Internet Connectivity",
+                "chunk_id": "b48ab4f5-f6d5-4585-b360-2dea9d3325a5"
+              },
+              {
+                "rank": 2,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > មិនអាចភ្ជាប់ទៅ VPS តាមរយៈ SSH បាន",
+                "chunk_id": "f86a95fe-d5e4-43db-9789-ae5992dca261"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1001",
+                "chunk_id": "0bd38934-49e2-470b-8c75-a49f46d9063c"
+              }
+            ]
+          },
+          {
+            "query_id": "e79b7ff9-df47-488d-8793-1c985f3f3dc8",
+            "query": "No space left on device",
+            "language": "en",
+            "category": "disk",
+            "latency_ms": 238.7,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "4. Disk Space Issues",
+                "chunk_id": "3164681f-d8d0-40e3-8be2-6f4dd01c008a"
+              },
+              {
+                "rank": 2,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > ទំហំថាសពេញ",
+                "chunk_id": "964d2e81-4b24-4935-872e-a190db0ef2e0"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1004",
+                "chunk_id": "e2d1a9dc-d4f5-4f1c-9ee9-e6b20d9a25bd"
+              }
+            ]
+          },
+          {
+            "query_id": "2f2b20d5-736e-439c-a36f-bb9402992894",
+            "query": "server CPU is at 100 percent and very slow",
+            "language": "en",
+            "category": "cpu",
+            "latency_ms": 264.8,
+            "precision_at_k": 0.1,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 1,
+            "relevant_targets": 1,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "3. High CPU Utilization",
+                "chunk_id": "541b2791-6450-4699-8a7d-72c99159045a"
+              },
+              {
+                "rank": 2,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > ការប្រើប្រាស់ CPU ខ្ពស់",
+                "chunk_id": "ef368ea4-4c4d-4af6-aa12-788d1df628d6"
+              },
+              {
+                "rank": 3,
+                "document_title": "S3 Object Storage Quota Exceeded (synthetic)",
+                "heading": "S3 Object Storage Quota Exceeded (SYNTHETIC) > Symptoms",
+                "chunk_id": "f437a734-9e2c-478c-a907-44f714e5721b"
+              }
+            ]
+          },
+          {
+            "query_id": "7d78dbb7-767b-4f2e-b58e-957ceef37072",
+            "query": "domain names do not resolve but ping to an IP works",
+            "language": "en",
+            "category": "dns",
+            "latency_ms": 260.7,
+            "precision_at_k": 0.1,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 1,
+            "relevant_targets": 1,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "5. DNS Resolution Failure",
+                "chunk_id": "3293450d-b27c-4a7d-88e2-1d09d198fef5"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "1. VPS Internet Connectivity",
+                "chunk_id": "b48ab4f5-f6d5-4585-b360-2dea9d3325a5"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1006",
+                "chunk_id": "422a3a60-0e43-44fd-bc9a-c4c52e061fc7"
+              }
+            ]
+          },
+          {
+            "query_id": "4d1fdbce-bdfe-43e4-9cdc-50e821982076",
+            "query": "How do I create a private subnet in my VPC?",
+            "language": "en",
+            "category": "vpc",
+            "latency_ms": 255.9,
+            "precision_at_k": 0.1,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 1,
+            "relevant_targets": 1,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud VPC Configuration Guide (synthetic)",
+                "heading": "Subnets",
+                "chunk_id": "f495b304-f87b-434f-b0e1-266ec4b9afb6"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud VPC Configuration Guide (synthetic)",
+                "heading": "Creating a VPC",
+                "chunk_id": "61ed31e7-0d00-4a4d-b31a-cf12c3398232"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud VPC Configuration Guide (synthetic)",
+                "heading": "Overview",
+                "chunk_id": "f2d07226-6634-429b-a517-1178ed666e01"
+              }
+            ]
+          },
+          {
+            "query_id": "b0f83991-dad6-4751-8def-0a9c499db0c7",
+            "query": "ERR-VPC-1042",
+            "language": "en",
+            "category": "vpc",
+            "latency_ms": 246.5,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 0.834,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1003",
+                "chunk_id": "29e36b5d-9403-497c-a999-044b9e1b112b"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud VPC Configuration Guide (synthetic)",
+                "heading": "Subnets",
+                "chunk_id": "f495b304-f87b-434f-b0e1-266ec4b9afb6"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud VPC Configuration Guide (synthetic)",
+                "heading": "Creating a VPC",
+                "chunk_id": "61ed31e7-0d00-4a4d-b31a-cf12c3398232"
+              }
+            ]
+          },
+          {
+            "query_id": "d8076021-be77-4c84-b813-b0b7ea02f2de",
+            "query": "pod stuck in CrashLoopBackOff",
+            "language": "en",
+            "category": "kubernetes",
+            "latency_ms": 250.1,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud Kubernetes Troubleshooting (synthetic)",
+                "heading": "ExampleCloud Kubernetes Troubleshooting > Pod stuck in CrashLoopBackOff",
+                "chunk_id": "1d0f7fea-d08d-4c67-a857-f403cb394bb7"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1005",
+                "chunk_id": "1b726f67-fd56-478f-aa92-29d1f5f4c0d0"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud Kubernetes Troubleshooting (synthetic)",
+                "heading": "ExampleCloud Kubernetes Troubleshooting > ImagePullBackOff",
+                "chunk_id": "fdcd2e5c-fe6a-466c-8a03-2a5f1dc35652"
+              }
+            ]
+          },
+          {
+            "query_id": "ebc592bc-16c6-478a-b43e-e02c40c85dbd",
+            "query": "Kubernetes node NotReady",
+            "language": "en",
+            "category": "kubernetes",
+            "latency_ms": 291.1,
+            "precision_at_k": 0.1,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 1,
+            "relevant_targets": 1,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud Kubernetes Troubleshooting (synthetic)",
+                "heading": "ExampleCloud Kubernetes Troubleshooting > Node NotReady",
+                "chunk_id": "4464a102-02e4-4a5b-a6ee-2b2316f8da05"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1005",
+                "chunk_id": "1b726f67-fd56-478f-aa92-29d1f5f4c0d0"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud Kubernetes Troubleshooting (synthetic)",
+                "heading": "ExampleCloud Kubernetes Troubleshooting",
+                "chunk_id": "8c84993f-1002-4b6e-82b4-1e6150f853ab"
+              }
+            ]
+          },
+          {
+            "query_id": "9fd88f3f-79a8-4686-82b1-263837c35bff",
+            "query": "WAF blocks legitimate requests with 403",
+            "language": "en",
+            "category": "waf",
+            "latency_ms": 258.1,
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 0.834,
+            "relevant_retrieved": 4,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1002",
+                "chunk_id": "3c8bbf4a-cf5f-4269-9f02-e0074d12ebf4"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud WAF and DDoS Protection (synthetic)",
+                "heading": "ExampleCloud WAF and DDoS Protection > Web Application Firewall (WAF)",
+                "chunk_id": "759db286-3847-4f19-9e3c-c985aa188625"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud S3 Object Storage FAQ (synthetic)",
+                "heading": "2. Access denied errors",
+                "chunk_id": "e31a9620-e7cd-4bee-b469-dfc713d751c6"
+              }
+            ]
+          },
+          {
+            "query_id": "ded84f09-721a-4967-9683-304ac0f28a12",
+            "query": "How is a DDoS attack on my website mitigated?",
+            "language": "en",
+            "category": "ddos",
+            "latency_ms": 352.0,
+            "precision_at_k": 0.3,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 3,
+            "relevant_targets": 1,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud WAF and DDoS Protection (synthetic)",
+                "heading": "ExampleCloud WAF and DDoS Protection > DDoS mitigation",
+                "chunk_id": "d0461373-7526-4b6d-99b4-36a360413c80"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud WAF and DDoS Protection (synthetic)",
+                "heading": "ExampleCloud WAF and DDoS Protection",
+                "chunk_id": "2eb7fdd3-249d-4cbc-bf99-76d2b8b3db8f"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "3. High CPU Utilization",
+                "chunk_id": "541b2791-6450-4699-8a7d-72c99159045a"
+              }
+            ]
+          },
+          {
+            "query_id": "018d8cff-89fc-412a-a5f3-6ce81ef7987b",
+            "query": "S3 upload fails with AccessDenied 403",
+            "language": "en",
+            "category": "s3",
+            "latency_ms": 260.3,
+            "precision_at_k": 0.1,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 1,
+            "relevant_targets": 1,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud S3 Object Storage FAQ (synthetic)",
+                "heading": "2. Access denied errors",
+                "chunk_id": "e31a9620-e7cd-4bee-b469-dfc713d751c6"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud S3 Object Storage FAQ (synthetic)",
+                "heading": "4. Large uploads",
+                "chunk_id": "999487f7-ec2e-4b29-a49d-8186dbc9d2e6"
+              },
+              {
+                "rank": 3,
+                "document_title": "S3 Object Storage Quota Exceeded (synthetic)",
+                "heading": "S3 Object Storage Quota Exceeded (SYNTHETIC) > Symptoms",
+                "chunk_id": "f437a734-9e2c-478c-a907-44f714e5721b"
+              }
+            ]
+          },
+          {
+            "query_id": "5db1e41e-9845-4ac4-bf8e-63031108e598",
+            "query": "មិនអាចភ្ជាប់ទៅ VPS តាម SSH បានទេ",
+            "language": "km",
+            "category": "ssh",
+            "latency_ms": 251.9,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > មិនអាចភ្ជាប់ទៅ VPS តាមរយៈ SSH បាន",
+                "chunk_id": "f86a95fe-d5e4-43db-9789-ae5992dca261"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "2. SSH Connection Failure",
+                "chunk_id": "565190a6-8062-4adc-9060-58b9681d8c53"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1001",
+                "chunk_id": "0bd38934-49e2-470b-8c75-a49f46d9063c"
+              }
+            ]
+          },
+          {
+            "query_id": "2b846d04-e1bf-4ab1-afec-4e0dc1273451",
+            "query": "ទំហំថាសពេញ",
+            "language": "km",
+            "category": "disk",
+            "latency_ms": 259.9,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 0.8996,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > ទំហំថាសពេញ",
+                "chunk_id": "964d2e81-4b24-4935-872e-a190db0ef2e0"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud Firewall Port Reference (synthetic)",
+                "heading": "Sheet: Totals",
+                "chunk_id": "cab00e6b-db81-4d50-b9bc-f729c04abef2"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud S3 Object Storage FAQ (synthetic)",
+                "heading": "4. Large uploads",
+                "chunk_id": "999487f7-ec2e-4b29-a49d-8186dbc9d2e6"
+              }
+            ]
+          },
+          {
+            "query_id": "61f68cc8-c6e8-4870-acef-f18bd9fe241c",
+            "query": "ការប្រើប្រាស់ CPU ខ្ពស់",
+            "language": "km",
+            "category": "cpu",
+            "latency_ms": 248.8,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > ការប្រើប្រាស់ CPU ខ្ពស់",
+                "chunk_id": "ef368ea4-4c4d-4af6-aa12-788d1df628d6"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "3. High CPU Utilization",
+                "chunk_id": "541b2791-6450-4699-8a7d-72c99159045a"
+              },
+              {
+                "rank": 3,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > ទំហំថាសពេញ",
+                "chunk_id": "964d2e81-4b24-4935-872e-a190db0ef2e0"
+              }
+            ]
+          },
+          {
+            "query_id": "6b5cf704-7072-48ea-8192-39549ccc8c53",
+            "query": "VPS មិនអាចភ្ជាប់ internet បាន",
+            "language": "mixed",
+            "category": "vps-network",
+            "latency_ms": 247.6,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 0.5,
+            "ndcg_at_k": 0.6064,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 2,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > មិនអាចភ្ជាប់ទៅ VPS តាមរយៈ SSH បាន",
+                "chunk_id": "f86a95fe-d5e4-43db-9789-ae5992dca261"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "1. VPS Internet Connectivity",
+                "chunk_id": "b48ab4f5-f6d5-4585-b360-2dea9d3325a5"
+              },
+              {
+                "rank": 3,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > VPS មិនអាចភ្ជាប់អ៊ីនធឺណិតបាន",
+                "chunk_id": "b8c2be56-4a59-4e76-9700-82d6fe145982"
+              }
+            ]
+          },
+          {
+            "query_id": "f45c6ff4-eab2-4947-993d-cae5d34f120c",
+            "query": "SSH timeout នៅលើ VPS",
+            "language": "mixed",
+            "category": "ssh",
+            "latency_ms": 243.9,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 1.0,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > មិនអាចភ្ជាប់ទៅ VPS តាមរយៈ SSH បាន",
+                "chunk_id": "f86a95fe-d5e4-43db-9789-ae5992dca261"
+              },
+              {
+                "rank": 2,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "2. SSH Connection Failure",
+                "chunk_id": "565190a6-8062-4adc-9060-58b9681d8c53"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1001",
+                "chunk_id": "0bd38934-49e2-470b-8c75-a49f46d9063c"
+              }
+            ]
+          },
+          {
+            "query_id": "10672295-183b-4a70-a866-d0994c3b801b",
+            "query": "DNS មិនដំណើរការ",
+            "language": "mixed",
+            "category": "dns",
+            "latency_ms": 366.0,
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg_at_k": 0.834,
+            "relevant_retrieved": 2,
+            "relevant_targets": 2,
+            "first_relevant_rank": 1,
+            "top_results": [
+              {
+                "rank": 1,
+                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
+                "heading": "5. DNS Resolution Failure",
+                "chunk_id": "3293450d-b27c-4a7d-88e2-1d09d198fef5"
+              },
+              {
+                "rank": 2,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > បញ្ហាការដោះស្រាយឈ្មោះ DNS",
+                "chunk_id": "7caf4432-3130-48c5-8f3d-c89a6db3e1b0"
+              },
+              {
+                "rank": 3,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > VPS មិនអាចភ្ជាប់អ៊ីនធឺណិតបាន",
+                "chunk_id": "b8c2be56-4a59-4e76-9700-82d6fe145982"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "note": "Metrics are measured on this dataset only. Synthetic data does not represent production quality."
+  }
+}

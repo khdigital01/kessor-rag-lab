@@ -1,0 +1,5 @@
+plan,vcpu,memory_gb,disk_gb,bandwidth_tb
+VPS-S (synthetic),1,2,40,1
+VPS-M (synthetic),2,4,80,2
+VPS-L (synthetic),4,8,160,4
+VPS-XL (synthetic),8,16,320,6

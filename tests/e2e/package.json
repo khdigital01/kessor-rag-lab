@@ -1,0 +1,12 @@
+{
+  "name": "askbase-e2e",
+  "private": true,
+  "description": "End-to-end acceptance tests (Playwright) for AskBase. Run with: docker compose --profile e2e run --rm rag-e2e",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/node": "22.20.7"
+  }
+}
