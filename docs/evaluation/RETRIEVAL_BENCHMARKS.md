@@ -1,6 +1,6 @@
 # Retrieval benchmarks
 
-This page compares **keyword**, **semantic** and **hybrid** retrieval in AskBase. Every number
+This page compares **keyword**, **semantic** and **hybrid** retrieval in KESSOR RAG Lab. Every number
 below was measured on 2026-12-13 by `make benchmark`. The run started at 14:45 UTC and took 362.6 s.
 The raw output is [tests/evaluation/results/benchmark-latest.md](../../tests/evaluation/results/benchmark-latest.md),
 and the per-query data is in `benchmark-latest.json` next to it.
@@ -191,7 +191,7 @@ the code:
 * After the benchmark, the Docker VM had **no free swap** (1 GiB, all used) and about 0.8 GiB
   of memory available out of 7.7 GiB. Linux memory pressure showed all tasks stalled on memory
   5.8 % of the time over 5 minutes.
-* AskBase itself uses about 4.9 GiB of the VM: embedding about 1.1–1.8 GiB, ClamAV about
+* KESSOR RAG Lab itself uses about 4.9 GiB of the VM: embedding about 1.1–1.8 GiB, ClamAV about
   0.9 GiB, worker about 0.8 GiB, Keycloak about 0.6 GiB (running although SSO is off), web and API
   about 0.5 GiB each. The other projects' containers share the remaining memory.
 

@@ -1,6 +1,6 @@
 # Privacy and AI governance
 
-AskBase is designed for local processing. This page lists what is stored, for how long, who can
+KESSOR RAG Lab is designed for local processing. This page lists what is stored, for how long, who can
 see it, and how to export or delete it. Values are the defaults in `packages/shared/config.py`;
 all are configurable.
 
@@ -53,10 +53,10 @@ would be sent.
 | Incident response | [../../security/policies/incident-response.md](../../security/policies/incident-response.md) |
 | Access reviews | quarterly review of roles, clearances, `llm.*` permissions (Admin → Users) |
 
-AskBase makes no compliance or certification claim. Controls are described with the tests that
+KESSOR RAG Lab makes no compliance or certification claim. Controls are described with the tests that
 verify them; a formal assessment is the operator's responsibility.
 
 ## Khmer (សេចក្ដីសង្ខេប)
 
-AskBase ដំណើរការទិន្នន័យនៅលើម៉ាស៊ីនរបស់អ្នកផ្ទាល់។ សំណួរមិនត្រូវបានរក្សាទុកជាអត្ថបទទេ
+KESSOR RAG Lab ដំណើរការទិន្នន័យនៅលើម៉ាស៊ីនរបស់អ្នកផ្ទាល់។ សំណួរមិនត្រូវបានរក្សាទុកជាអត្ថបទទេ
 (មានតែ SHA-256)។ ចម្លើយ និង prompt មិនត្រូវបានរក្សាទុកទេ។ ការលុបឯកសារ ដកវាចេញពីការស្វែងរកភ្លាមៗ។

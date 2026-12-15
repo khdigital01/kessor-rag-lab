@@ -1,9 +1,10 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { Database, Languages, LogIn, ShieldCheck } from "lucide-react";
+import { Languages, LogIn, ShieldCheck } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState, type FormEvent } from "react";
+import { BRAND, BrandFooter, BrandMark } from "@/components/brand";
 import { Button, Field, Input } from "@/components/ui";
 import { ApiError, apiGet, apiPost } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
@@ -65,16 +66,17 @@ function LoginInner() {
   };
 
   return (
-    <main className="flex min-h-screen items-center justify-center p-4">
+    <main className="flex min-h-screen flex-col items-center justify-center gap-4 p-4">
       <div className="w-full max-w-md rounded-2xl border border-border bg-surface p-8 shadow-sm">
         <div className="mb-6 flex items-center gap-3">
-          <Database className="size-9 text-primary" aria-hidden />
+          <BrandMark className="size-11 shrink-0" />
           <div>
-            <h1 className="text-xl font-semibold">AskBase</h1>
-            <p className="text-sm text-muted">Private knowledge search · Phase 1</p>
+            <h1 className="text-xl font-semibold tracking-tight">{BRAND.name}</h1>
+            <p className="text-sm text-muted" data-testid="brand-edition">{t(BRAND.edition)}</p>
           </div>
         </div>
-        <p className="mb-6 text-sm text-muted">{t("Private knowledge processing and retrieval for support teams.")}</p>
+        <p className="mb-1 text-sm text-muted">{t("A hands-on lab for learning Retrieval-Augmented Generation on your own infrastructure.")}</p>
+        <p className="mb-6 text-sm font-medium">{t(BRAND.tagline)}</p>
         {error && (
           <div role="alert" className="mb-4 rounded-md border border-danger/30 bg-danger/5 px-3 py-2 text-sm text-danger" data-testid="login-error">
             {t("Sign-in failed")}: {t(ERRORS[error] ?? error)}
@@ -160,6 +162,7 @@ function LoginInner() {
           </button>
         </div>
       </div>
+      <BrandFooter className="text-center text-xs text-muted" />
     </main>
   );
 }

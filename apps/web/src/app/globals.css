@@ -9,8 +9,11 @@
   --muted: #5b6472;
   --border: #e3e6eb;
   --subtle: #f1f3f6;
-  --primary: #1f6fd1;
+  /* KESSOR RAG Lab brand: navy #102B49, blue #2563EB, light blue #91CEFF, white */
+  --primary: #2563eb;
   --primary-fg: #ffffff;
+  --brand-navy: #102b49;
+  --brand-light: #91ceff;
   --success: #2f8f46;
   --warning: #b86e00;
   --danger: #c93a3a;
@@ -25,8 +28,10 @@
   --muted: #9aa4b2;
   --border: #283040;
   --subtle: #1d2430;
-  --primary: #4c93ea;
-  --primary-fg: #ffffff;
+  --primary: #91ceff;
+  --primary-fg: #102b49;
+  --brand-navy: #0b1f36;
+  --brand-light: #91ceff;
   --success: #4cbb68;
   --warning: #e5a03a;
   --danger: #ef6b6b;
@@ -43,6 +48,8 @@
   --color-subtle: var(--subtle);
   --color-primary: var(--primary);
   --color-primary-fg: var(--primary-fg);
+  --color-brand: var(--brand-navy);
+  --color-brand-light: var(--brand-light);
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-danger: var(--danger);

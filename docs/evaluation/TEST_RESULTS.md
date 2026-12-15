@@ -71,3 +71,24 @@ machine. `make env` does not do this: it leaves an existing `.env` unchanged.
 
 `tests/e2e/screenshots/`: `dashboard.png`, `search-lab.png`, `learning-lab-tokenizer.png`,
 `learning-lab-rrf.png`, `ask-retrieval-only.png`, `ask-prompt-preview.png`, `chunking-studio.png`, `login.png`.
+
+## Rename to KESSOR RAG Lab (2026-12-15)
+
+The visible branding was changed from AskBase to KESSOR RAG Lab
+([BRANDING.md](../BRANDING.md)). It was re-validated on the same stack:
+
+| Check | Result |
+|---|---|
+| `make lint` | All checks passed |
+| `make test-unit` | 118 + 5 passed |
+| `make test-web` and `tsc --noEmit` | 18 passed, 0 type errors |
+| `make test-integration` (run on the pre-rename commit the same day) | 23 passed |
+| `make test-security` | 53 passed, 2 skipped (SSO off), offline embedding check passed |
+| `make test-e2e` | 2 passed. The new step checks the welcome page, brand header, six tiles, the Planned tile and a tile deep link |
+| `make health` | healthy |
+| Routes `/`, `/login`, `/dashboard`, `/learning-lab`, `/search-lab`, `/ask`, `/chunking-studio`, `/admin/security` | HTTP 200; an unknown path returns 404 |
+| `/api/openapi.json` | title "KESSOR RAG Lab API", 97 operations (unchanged) |
+| Published ports | only `rag-proxy`, on `127.0.0.1:18080` and `127.0.0.1:18443` |
+| Data | same documents, chunks and embeddings (Docker project and volumes unchanged) |
+
+New screenshots: `tests/e2e/screenshots/welcome.png`; the others were regenerated.

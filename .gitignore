@@ -21,3 +21,6 @@ tests/evaluation/results/*.jsonl
 # CI uploads them as artifacts. Only the human-readable summary is versioned.
 security/sbom/*.json
 security/vulnerability-reports/*.json
+
+# macOS folder metadata
+.DS_Store

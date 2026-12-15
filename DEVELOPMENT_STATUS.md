@@ -1,5 +1,9 @@
 # Development status — AskBase, Phase 1
 
+> **Renamed on 2026-12-15:** AskBase is now **KESSOR RAG Lab**. This page records work done under the
+> old name and keeps it. Internal identifiers that still use `askbase` are listed in
+> [docs/BRANDING.md](docs/BRANDING.md).
+
 > **Renamed on 2026-11-30.** This project was previously called "DPcloud RAG Knowledge Engine". It
 > is not being built for DPcloud, so it is now **AskBase**: Docker project `askbase`, login realm
 > `askbase`, default organization `main`, bucket `askbase-documents`, and the synthetic sample

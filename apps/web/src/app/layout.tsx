@@ -5,8 +5,10 @@ import { Providers } from "./providers";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "AskBase", template: "%s · AskBase" },
-  description: "AskBase: private knowledge processing and retrieval (Phase 1, no generative AI).",
+  title: { default: "KESSOR RAG Lab", template: "%s · KESSOR RAG Lab" },
+  description:
+    "KESSOR RAG Lab (Education Edition): a self-hosted, Docker-based lab for learning Retrieval-Augmented Generation hands-on. Learn. Build. Secure. Share.",
+  applicationName: "KESSOR RAG Lab",
   icons: { icon: "/favicon.svg" },
   robots: { index: false, follow: false },
 };

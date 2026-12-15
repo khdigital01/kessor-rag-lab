@@ -175,7 +175,7 @@ make monitoring-up     # Prometheus, Grafana on http://localhost:13000, OpenTele
 
 Prometheus scrapes `rag-api:8000/metrics` and `rag-embedding:8001/metrics` over the internal
 monitoring network (the proxy never routes `/metrics`). Grafana has a provisioned
-"AskBase overview" dashboard (search latency by method, request rates, job and queue
+"KESSOR RAG Lab overview" dashboard (search latency by method, request rates, job and queue
 gauges, embedding throughput). The collector only logs span summaries locally.
 
 ## Upgrading the embedding model

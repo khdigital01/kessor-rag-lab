@@ -1,6 +1,6 @@
 # Threat model
 
-Scope: AskBase as deployed by `compose.yml` (+ prod overlay), including the optional Phase 2 LLM
+Scope: KESSOR RAG Lab as deployed by `compose.yml` (+ prod overlay), including the optional Phase 2 LLM
 path. Method: assets, trust boundaries, then STRIDE threats per boundary with the control that
 addresses each, the evidence that the control works, and the residual risk. Controls already
 listed in [../security.md](../security.md) are referenced, not repeated.

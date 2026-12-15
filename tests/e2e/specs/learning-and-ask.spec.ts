@@ -25,6 +25,26 @@ test("learning lab, search explanations and ask (retrieval only + preview)", asy
   const consoleErrors: string[] = [];
   page.on("console", (m) => { if (m.type() === "error") consoleErrors.push(m.text()); });
 
+  await test.step("welcome page shows the KESSOR RAG Lab brand and the lab tiles", async () => {
+    await page.goto("/");
+    await expect(page.getByTestId("welcome")).toBeVisible();
+    await expect(page).toHaveTitle(/KESSOR RAG Lab/);
+    await expect(page.getByTestId("brand-home")).toContainText("KESSOR RAG Lab");
+    await expect(page.getByTestId("brand-edition")).toHaveText("Education Edition");
+    await expect(page.getByTestId("brand-footer")).toContainText("KESSOR.NET");
+    for (const key of ["tokenizer", "chunking", "embeddings", "hybrid", "masking", "orchestration"]) {
+      await expect(page.getByTestId(`welcome-tile-${key}`)).toBeVisible();
+    }
+    // Planned module: shown, labelled, not a link.
+    await expect(page.getByTestId("welcome-tile-orchestration")).toContainText("Planned");
+    await expect(page.locator('a[data-testid="welcome-tile-orchestration"]')).toHaveCount(0);
+    await page.screenshot({ path: `${SHOTS}/welcome.png`, fullPage: true });
+    // A tile deep-links into the matching Learning Lab tab.
+    await page.getByTestId("welcome-tile-embeddings").click();
+    await page.waitForURL(/\/learning-lab\?tab=embedding/);
+    await expect(page.getByTestId("tab-embedding")).toHaveAttribute("aria-selected", "true");
+  });
+
   await test.step("tokenizer inspector shows the real BGE-M3 tokens", async () => {
     await page.goto("/learning-lab");
     await expect(page.getByTestId("learning-lab")).toBeVisible();

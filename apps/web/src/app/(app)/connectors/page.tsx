@@ -17,8 +17,8 @@ const TYPES: Record<string, string> = {
   website: "Approved websites",
   rest_api: "REST API source (read-only)",
   s3: "S3-compatible bucket (e.g. external S3)",
-  external_kb: "Existing AskBase knowledge base",
-  ticket_system: "Existing AskBase ticket system",
+  external_kb: "Existing knowledge base",
+  ticket_system: "Existing ticket system",
   database: "Read-only database source",
 };
 const PENDING = new Set(["external_kb", "ticket_system", "database"]);
@@ -88,7 +88,7 @@ function CreateConnector({ onClose }: { onClose: () => void }) {
         </>}
         <Field label="Secret reference" htmlFor="c-sec" hint="Name of a mounted secret file (/run/secrets/<name>). Never paste the secret itself."><Input id="c-sec" value={secretRef} onChange={(e) => setSecretRef(e.target.value)} pattern="[A-Za-z0-9_.-]*" /></Field>
         <Field label="Sync interval (minutes)" htmlFor="c-int" hint="Empty = manual only; minimum 5"><Input id="c-int" type="number" min={5} value={syncInterval} onChange={(e) => setSyncInterval(e.target.value)} /></Field>
-        <div className="sm:col-span-2"><Field label="Permission mapping (JSON)" htmlFor="c-map" hint="Maps source permissions to AskBase classification and role ACLs."><Textarea id="c-map" rows={5} value={mapping} onChange={(e) => setMapping(e.target.value)} /></Field></div>
+        <div className="sm:col-span-2"><Field label="Permission mapping (JSON)" htmlFor="c-map" hint="Maps source permissions to KESSOR RAG Lab classification and role ACLs."><Textarea id="c-map" rows={5} value={mapping} onChange={(e) => setMapping(e.target.value)} /></Field></div>
       </div>
       <div className="mt-3"><InlineError error={m.error} /></div>
     </Modal>

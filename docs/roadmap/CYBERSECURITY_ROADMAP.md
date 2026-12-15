@@ -1,7 +1,7 @@
 # Cybersecurity extensions: interfaces and roadmap (Phase 4, documentation only)
 
 Nothing on this page is implemented yet beyond what already exists (exact identifiers, SBOM
-fixtures, connectors). It describes how future cybersecurity sources plug into AskBase without
+fixtures, connectors). It describes how future cybersecurity sources plug into KESSOR RAG Lab without
 changing the retrieval core.
 
 ## Principle: structured data stays structured

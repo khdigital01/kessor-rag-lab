@@ -1,29 +1,67 @@
-# AskBase
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/kessor-rag-lab-logo-dark.svg">
+    <img src="docs/assets/kessor-rag-lab-logo.svg" alt="KESSOR RAG Lab" width="440">
+  </picture>
+</p>
 
-A self-hosted, Docker-based RAG engine and practical learning lab (the "RAG Practical Lab Kit").
-**Phase 1** turns documents into reviewed, searchable knowledge and lets you inspect and measure
-every retrieval step. **Phase 2** (optional, off by default) adds cited answers from a local or,
-under strict policy, an external language model. Retrieval works fully without any LLM.
+<p align="center"><b>Build Your Own AI. Own Your Data.</b></p>
+
+# KESSOR RAG Lab
+
+**KESSOR RAG Practical Lab Kit · Education Edition** · [kessor.net](https://kessor.net)
+
+A Docker-based educational RAG lab for hands-on learning in tokenization, chunking, BGE-M3
+embeddings, pgvector, hybrid search, LLM integration, data masking, AI orchestration and
+cybersecurity.
+
+You run every step of Retrieval-Augmented Generation (RAG) on your own machine and can inspect
+it: from extracting a PDF, through tokens, chunks and vectors, to ranked search results and the
+exact prompt a language model would receive. Retrieval works fully without any language model.
+Answer generation is optional and off by default.
 
 ```
 Documents ─► validate ─► malware scan ─► store ─► extract (+OCR) ─► clean ─► chunk ─► review in Chunking Studio
-          ─► local BGE-M3 embeddings (CPU) ─► PostgreSQL + pgvector ─► semantic / keyword / hybrid (RRF) search
+          ─► local BGE-M3 embeddings (CPU) ─► PostgreSQL + pgvector ─► keyword / semantic / hybrid (RRF) search
           ─► [optional] context builder ─► security gateway ─► local LLM (or approved external LLM) ─► cited answer
 ```
 
-* **Chunking Studio** (`/chunking-studio`): see the source next to its chunks, change the
-  strategy, size and overlap, preview and compare configurations, edit, split, merge, exclude
-  and approve chunks, inspect revisions, then embed and publish.
-* **Search Lab** (`/search-lab`): semantic, keyword and hybrid (RRF) retrieval with the original
-  chunk text, source and page, semantic similarity, keyword score, each rank and the final RRF
-  score, "why was this selected", side-by-side comparison, relevance feedback and export.
-* **Learning Lab** (`/learning-lab`): Tokenizer Inspector (real BGE-M3 pieces, token IDs and
-  Unigram scores), Embedding Inspector (vector facts, cosine similarity, storage), RRF calculator.
-* **Ask** (`/ask`): retrieval-only evidence by default; Prompt Preview shows the exact payload a
-  model would receive (never sent); local or external LLM modes when enabled and allowed by policy;
-  retrieval trace with every stage.
-* Everything runs in Docker on CPU, offline after model preparation: local embeddings, local OCR.
-  No external AI API is used unless an administrator enables one (`ALLOW_EXTERNAL_LLM=false` by default).
+## What you can learn
+
+| Topic | Where in the app | Status |
+|---|---|---|
+| Document extraction (PDF with page numbers, DOCX, TXT, Markdown, HTML, JSON, CSV; scanned PDFs flagged as OCR required) | Documents · [Lab 01](docs/labs/01-pdf-extraction.md) | Available |
+| Tokenization and vocabulary inspection (real BGE-M3 token IDs and Unigram scores) | Learning Lab → Tokenizer · [Lab 02](docs/labs/02-tokenizer.md) | Available |
+| Token counting | [Lab 03](docs/labs/03-token-counting.md) | Available |
+| Chunking and overlap | Chunking Studio · [Lab 04](docs/labs/04-chunking.md) | Available |
+| BGE-M3 embeddings and cosine similarity | Learning Lab → Embedding · [Lab 05](docs/labs/05-embedding.md) | Available |
+| PostgreSQL and pgvector (HNSW index) | [Lab 06](docs/labs/06-pgvector.md) | Available |
+| Keyword, semantic and hybrid search | Search Lab · [Labs 07–09](docs/labs/09-hybrid-search.md) | Available |
+| Reciprocal Rank Fusion | Learning Lab → RRF, Search Lab | Available |
+| Prompt preview (the exact payload, never sent) | Ask RAG · [Lab 10](docs/labs/10-context-builder.md) | Available |
+| Optional LLM integration (local or external) | Ask RAG · [Lab 11](docs/labs/11-llm-integration.md) | Available, off by default; tested with a mock model only |
+| Data masking (passwords, keys, personal data) | Ask RAG → Prompt Preview | Basic: pattern-based redaction |
+| RAG security (classification, prompt-injection flags, tenant isolation) | Administration → Security · [Lab 12](docs/labs/12-security.md) | Available |
+| SBOM and software supply chain security | `make sbom`, `make release-gate` · [Lab 13](docs/labs/13-sbom.md) | Available (command line) |
+| AI orchestration (agents, multi-step workflows) | — | Planned |
+| Reranking, BGE-M3 sparse retrieval | — | Planned |
+
+All 13 labs have Khmer explanations. Measured results are in
+[docs/evaluation](docs/evaluation/TEST_RESULTS.md).
+
+## Principles
+
+* **Docker-based and self-hosted.** Every component runs in containers on your own machine or
+  server. Nothing else is installed on the host.
+* **Infrastructure-neutral.** It runs on a laptop, an on-premises server or a cloud virtual
+  machine from any provider. DP CLOUD is one optional place to host it; the lab does not depend
+  on any provider.
+* **CPU-compatible.** All core exercises run on a CPU. No GPU is needed.
+* **No mandatory external AI service.** Embeddings and search run locally and offline after the
+  model is downloaded once. External language models stay off unless an administrator enables
+  them (`ALLOW_EXTERNAL_LLM=false` by default).
+* **For education and research.** All documents, users and questions in this repository are
+  synthetic.
 
 ## Quick start
 
@@ -31,7 +69,7 @@ Requirements: Docker Engine or Docker Desktop with Compose v2 (about 6 GB of mem
 Docker), Git. Nothing else on the host.
 
 ```bash
-git clone <repository> askbase && cd askbase
+git clone <repository-url> kessor-rag-lab && cd kessor-rag-lab
 make init
 ```
 
@@ -128,6 +166,7 @@ Python unit tests live in `tests/unit` (shared by the API and worker images) rat
 * [Security](docs/security.md) — controls, tests, egress policy, limitations
 * [Deployment](docs/deployment.md) — development, production, company SSO, backup, monitoring
 * [Development status](DEVELOPMENT_STATUS.md) — Phase 1 milestones and limitations
+* [Branding](docs/BRANDING.md) — names, logo, colors and legacy internal identifiers
 * [Architecture set](docs/architecture/SYSTEM_ARCHITECTURE.md) — [data flow](docs/architecture/DATA_FLOW.md) (11 diagrams), [database schema](docs/architecture/DATABASE_SCHEMA.md), [Docker](docs/architecture/DOCKER_ARCHITECTURE.md), [LLM gateway](docs/architecture/LLM_GATEWAY.md)
 * [Practical labs](docs/labs/README.md) — 13 hands-on labs with Khmer explanations
 * [Security docs](docs/security/THREAT_MODEL.md) — threat model, [data classification](docs/security/DATA_CLASSIFICATION.md), [external LLM policy](docs/security/EXTERNAL_LLM_POLICY.md), [privacy](docs/security/PRIVACY.md); [supply chain](security/README.md)
@@ -139,3 +178,23 @@ Python unit tests live in `tests/unit` (shared by the API and worker images) rat
 
 All documents, tickets, users and evaluation queries in this repository are **synthetic**.
 No production endpoints, schemas, credentials or confidential content are included.
+
+## Names inside the code
+
+The project was called AskBase during development. To keep existing installations and their data
+working, some internal identifiers keep that name:
+
+* the Docker project `askbase`, with containers `askbase-rag-*` and volumes `askbase_*`;
+* the images `askbase/*`;
+* the sign-in realm `askbase` and the storage bucket `askbase-documents`.
+
+You never need to type these to use the lab. [docs/BRANDING.md](docs/BRANDING.md) lists every
+one, with the reason it stays.
+
+## License
+
+No license has been chosen yet. Until one is added, no rights to reuse the code are granted.
+
+---
+
+<p align="center"><a href="https://kessor.net">KESSOR.NET</a> · Independent Technology &amp; Knowledge Sharing<br>Learn. Build. Secure. Share.</p>

@@ -10,7 +10,7 @@
 2. Chunking Studio → any document: **Original tokens** is the document's token count;
    **Chunk tokens (with overlap)** counts overlapping text twice.
 
-## Rules used by AskBase
+## Rules used by KESSOR RAG Lab
 
 * Content tokens are counted with `add_special_tokens=False`; the embedding service adds 2
   (`<s>`, `</s>`) and rejects inputs over 8 192 tokens instead of truncating.

@@ -1,5 +1,5 @@
-# Gitleaks configuration for AskBase (used by `make secrets-scan` and the release gate).
-title = "AskBase"
+# Gitleaks configuration for KESSOR RAG Lab (used by `make secrets-scan` and the release gate).
+title = "KESSOR RAG Lab"
 
 [extend]
 useDefault = true

@@ -1,4 +1,6 @@
-# AskBase - Docker command wrappers.
+# KESSOR RAG Lab - Docker command wrappers.
+# The Docker project, volumes and images keep the legacy internal name "askbase" so existing data keeps
+# working; see docs/BRANDING.md.
 # Every target runs its dependencies inside containers; the host only needs Docker + Compose v2.
 SHELL := /bin/bash
 COMPOSE ?= docker compose
@@ -203,10 +205,10 @@ monitoring-down: ## Stop the monitoring profile
 	$(COMPOSE) -f compose.yml -f compose.dev.yml -f compose.monitoring.yml --profile monitoring stop rag-prometheus rag-grafana rag-otel
 
 reset: ## DESTRUCTIVE: delete this project's data (DB, Redis, objects); keeps the model and ClamAV volumes (CONFIRM=yes)
-	@[ "$(CONFIRM)" = "yes" ] || { echo "This deletes the AskBase database, queue and object storage volumes. Re-run with CONFIRM=yes."; exit 1; }
+	@[ "$(CONFIRM)" = "yes" ] || { echo "This deletes the KESSOR RAG Lab database, queue and object storage volumes (Docker project askbase). Re-run with CONFIRM=yes."; exit 1; }
 	$(COMPOSE) down --remove-orphans
 	docker volume rm askbase_postgres_data askbase_redis_data askbase_storage_data askbase_web_next_cache 2>/dev/null || true
 
 reset-all: ## DESTRUCTIVE: delete every volume of this project, including the downloaded model (CONFIRM=yes)
-	@[ "$(CONFIRM)" = "yes" ] || { echo "This deletes all AskBase volumes including the model. Re-run with CONFIRM=yes."; exit 1; }
+	@[ "$(CONFIRM)" = "yes" ] || { echo "This deletes all KESSOR RAG Lab volumes (Docker project askbase) including the model. Re-run with CONFIRM=yes."; exit 1; }
 	$(COMPOSE) down -v --remove-orphans

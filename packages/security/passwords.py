@@ -20,7 +20,7 @@ MAX_LENGTH = 128
 COMMON = {
     "password1234", "password12345", "password123456", "passw0rd1234", "qwerty123456", "qwertyuiop12",
     "123456789012", "1234567890123", "iloveyou1234", "welcome12345", "admin1234567", "administrator",
-    "changeme1234", "letmein12345", "askbase12345", "askbase123456", "knowledge1234", "cambodia1234",
+    "changeme1234", "letmein12345", "askbase12345", "askbase123456", "kessor123456", "kessorraglab", "kessorrag1234", "knowledge1234", "cambodia1234",
 }
 
 

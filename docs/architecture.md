@@ -4,14 +4,14 @@
 > Docker, LLM gateway) are in [architecture/](architecture/SYSTEM_ARCHITECTURE.md). This page
 > describes the Phase 1 services, which are unchanged.
 
-AskBase, Phase 1: a private platform that turns AskBase knowledge into
-reviewed, searchable vector and keyword indexes. Phase 1 stops at **ranked knowledge chunks with
+KESSOR RAG Lab, Phase 1: a self-hosted platform that turns your documents into reviewed,
+searchable vector and keyword indexes. Phase 1 stops at **ranked knowledge chunks with
 source references**. By default no generative model is used; Phase 2 adds an optional,
 policy-gated answer step ([architecture/LLM_GATEWAY.md](architecture/LLM_GATEWAY.md)).
 
 ## Mapping to the reference RAG flow
 
-| Reference step | AskBase component | Phase |
+| Reference step | KESSOR RAG Lab component | Phase |
 |---|---|---|
 | Internal documents | Uploads and connectors, after validation, malware scan and private storage | 1 |
 | Sentence extraction and chunking | Sandboxed parsers (OCR for scans) and the chunking engine, reviewed in Chunking Studio | 1 |

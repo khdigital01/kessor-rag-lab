@@ -2,7 +2,7 @@
 
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { Binary, Calculator, Info, Type } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Badge, Button, Card, Checkbox, EmptyState, Field, InlineError, Input, KV, PageHeader, Table, Tabs, Textarea } from "@/components/ui";
 import { apiGet, apiPost } from "@/lib/api";
 import { fmtBytes, fmtMs, shortId } from "@/lib/format";
@@ -208,6 +208,11 @@ function RrfLab() {
 export default function LearningLabPage() {
   const t = useT();
   const [tab, setTab] = useState<Tab>("tokenizer");
+  // Deep links from the welcome page: /learning-lab?tab=embedding
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("tab");
+    if (q === "tokenizer" || q === "embedding" || q === "rrf") setTab(q);
+  }, []);
   return (
     <div className="space-y-4" data-testid="learning-lab">
       <PageHeader title={t("Learning Lab")} description="Hands-on views of each retrieval step with values measured on this deployment: tokenization, embeddings and rank fusion." />

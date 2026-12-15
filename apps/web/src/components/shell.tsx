@@ -5,7 +5,7 @@ import {
   Binary,
   BookOpen,
   ChartColumn,
-  Database,
+  Code,
   Files,
   GraduationCap,
   KeyRound,
@@ -34,6 +34,7 @@ import { apiPost } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useI18n } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
+import { BRAND, BrandFooter, BrandMark } from "./brand";
 import { Badge } from "./ui";
 
 interface NavItem {
@@ -42,6 +43,8 @@ interface NavItem {
   icon: ReactNode;
   perm?: string;
   anyOf?: string[];
+  /** Served by the API, not by this Next.js app: open as a plain link in a new tab. */
+  external?: boolean;
 }
 
 const NAV: NavItem[] = [
@@ -52,10 +55,11 @@ const NAV: NavItem[] = [
   { href: "/chunking-studio", label: "Chunking Studio", icon: <Scissors className="size-4" />, perm: "chunk.preview" },
   { href: "/embedding-jobs", label: "Embeddings", icon: <Binary className="size-4" />, perm: "knowledge.read" },
   { href: "/search-lab", label: "Search Lab", icon: <Search className="size-4" />, perm: "search.execute" },
-  { href: "/ask", label: "Ask", icon: <MessageSquareText className="size-4" />, perm: "search.execute" },
+  { href: "/ask", label: "Ask RAG", icon: <MessageSquareText className="size-4" />, perm: "search.execute" },
   { href: "/learning-lab", label: "Learning Lab", icon: <GraduationCap className="size-4" />, perm: "search.execute" },
   { href: "/evaluation", label: "Evaluation", icon: <ChartColumn className="size-4" />, perm: "search.execute" },
   { href: "/connectors", label: "Connectors", icon: <Plug className="size-4" />, perm: "knowledge.read" },
+  { href: "/api/docs", label: "API Docs", icon: <Code className="size-4" />, external: true },
   { href: "/settings", label: "Settings", icon: <Settings className="size-4" /> },
 ];
 
@@ -77,6 +81,21 @@ export function AppShell({ children }: { children: ReactNode }) {
   const admin = ADMIN.filter(visible);
 
   const link = (i: NavItem) => {
+    if (i.external) {
+      return (
+        <li key={i.href}>
+          <a
+            href={i.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm text-fg hover:bg-surface focus-visible:outline-2 focus-visible:outline-primary"
+          >
+            <span aria-hidden>{i.icon}</span>
+            {t(i.label)}
+          </a>
+        </li>
+      );
+    }
     const active = pathname === i.href || (i.href !== "/documents" && pathname.startsWith(i.href + "/")) || (i.href === "/documents" && /^\/documents\/(?!upload)/.test(pathname));
     return (
       <li key={i.href}>
@@ -86,7 +105,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           aria-current={active ? "page" : undefined}
           className={clsx(
             "flex items-center gap-2.5 rounded-md px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-primary",
-            active ? "bg-primary/10 font-medium text-primary" : "text-fg hover:bg-subtle",
+            active ? "bg-primary/10 font-medium text-primary" : "text-fg hover:bg-surface",
           )}
         >
           <span aria-hidden>{i.icon}</span>
@@ -110,35 +129,37 @@ export function AppShell({ children }: { children: ReactNode }) {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-surface focus:px-3 focus:py-2">
         Skip to content
       </a>
-      <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-border bg-surface/95 px-4 backdrop-blur">
-        <button type="button" className="rounded-md p-1.5 hover:bg-subtle lg:hidden" onClick={() => setOpen((o) => !o)} aria-label="Toggle navigation" aria-expanded={open}>
+      <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-white/10 bg-brand px-4 text-white">
+        <button type="button" className="rounded-md p-1.5 hover:bg-white/10 lg:hidden" onClick={() => setOpen((o) => !o)} aria-label="Toggle navigation" aria-expanded={open}>
           {open ? <X className="size-5" /> : <Menu className="size-5" />}
         </button>
-        <Link href="/dashboard" className="flex items-center gap-2">
-          <Database className="size-6 text-primary" aria-hidden />
-          <span className="font-semibold">AskBase</span>
-          <Badge tone="neutral">Phase 1</Badge>
+        <Link href="/" className="flex items-center gap-2" data-testid="brand-home">
+          <BrandMark framed={false} className="size-7" />
+          <span className="font-semibold tracking-tight">{BRAND.name}</span>
         </Link>
+        <span className="hidden border-l border-white/20 pl-3 text-sm text-brand-light sm:inline" data-testid="brand-edition">
+          {t(BRAND.edition)}
+        </span>
         <div className="ml-auto flex items-center gap-2 text-sm">
-          <span className="hidden text-muted md:inline" data-testid="current-user">
+          <span className="hidden text-white/75 md:inline" data-testid="current-user">
             {me.user.display_name ?? me.user.email} · {me.organization.name}
           </span>
           <Badge tone={me.clearance === "restricted" || me.clearance === "confidential" ? "warning" : "neutral"} title={t("Clearance")}>
             {t(me.clearance)}
           </Badge>
-          <button type="button" className="flex items-center gap-1 rounded-md px-2 py-1.5 hover:bg-subtle" onClick={() => setLang(lang === "en" ? "km" : "en")} aria-label="Switch language" data-testid="lang-toggle">
+          <button type="button" className="flex items-center gap-1 rounded-md px-2 py-1.5 hover:bg-white/10" onClick={() => setLang(lang === "en" ? "km" : "en")} aria-label="Switch language" data-testid="lang-toggle">
             <Languages className="size-4" aria-hidden />
             <span>{lang === "en" ? "ខ្មែរ" : "EN"}</span>
           </button>
-          <button type="button" className="rounded-md p-1.5 hover:bg-subtle" onClick={() => setPref(dark ? "light" : "dark")} aria-label="Toggle dark mode" data-testid="theme-toggle">
+          <button type="button" className="rounded-md p-1.5 hover:bg-white/10" onClick={() => setPref(dark ? "light" : "dark")} aria-label="Toggle dark mode" data-testid="theme-toggle">
             {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
           </button>
           {me.account_type === "local" && (
-            <Link href="/change-password" className="rounded-md p-1.5 hover:bg-subtle" aria-label={t("Change password")} title={t("Change password")} data-testid="change-password-link">
+            <Link href="/change-password" className="rounded-md p-1.5 hover:bg-white/10" aria-label={t("Change password")} title={t("Change password")} data-testid="change-password-link">
               <KeyRound className="size-4" aria-hidden />
             </Link>
           )}
-          <button type="button" className="flex items-center gap-1 rounded-md px-2 py-1.5 hover:bg-subtle" onClick={logout} data-testid="logout">
+          <button type="button" className="flex items-center gap-1 rounded-md px-2 py-1.5 hover:bg-white/10" onClick={logout} data-testid="logout">
             <LogOut className="size-4" aria-hidden />
             <span className="hidden sm:inline">{t("Sign out")}</span>
           </button>
@@ -148,7 +169,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <nav
           aria-label="Main"
           className={clsx(
-            "fixed inset-y-14 left-0 z-20 w-60 shrink-0 overflow-y-auto border-r border-border bg-surface p-3 transition-transform lg:sticky lg:top-14 lg:h-[calc(100vh-3.5rem)] lg:translate-x-0",
+            "fixed inset-y-14 left-0 z-20 w-60 shrink-0 overflow-y-auto border-r border-border bg-subtle p-3 transition-transform lg:sticky lg:top-14 lg:h-[calc(100vh-3.5rem)] lg:translate-x-0",
             open ? "translate-x-0" : "-translate-x-full",
           )}
         >
@@ -161,8 +182,9 @@ export function AppShell({ children }: { children: ReactNode }) {
           )}
         </nav>
         {open && <div className="fixed inset-0 top-14 z-10 bg-black/30 lg:hidden" onClick={() => setOpen(false)} aria-hidden />}
-        <main id="main" className="min-w-0 flex-1 p-4 md:p-6">
-          {children}
+        <main id="main" className="flex min-h-[calc(100vh-3.5rem)] min-w-0 flex-1 flex-col p-4 md:p-6">
+          <div className="flex-1">{children}</div>
+          <BrandFooter className="mt-10 border-t border-border pt-4 text-center text-xs text-muted" />
         </main>
       </div>
     </div>

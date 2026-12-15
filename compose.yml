@@ -1,4 +1,5 @@
-# AskBase - base Compose definition (all services, networks, volumes).
+# KESSOR RAG Lab - base Compose definition (all services, networks, volumes).
+# The project name stays "askbase": renaming it would create new, empty volumes (docs/BRANDING.md).
 # Development: `docker compose up -d --build` (COMPOSE_FILE in .env adds compose.dev.yml).
 # Production:  `docker compose -f compose.yml -f compose.prod.yml up -d` (see docs/deployment.md).
 name: askbase

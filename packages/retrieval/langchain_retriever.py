@@ -1,4 +1,4 @@
-"""LangChain retriever interface over the AskBase search service (Phase 2 integration point).
+"""LangChain retriever interface over the KESSOR RAG Lab search service (Phase 2 integration point).
 
 Authorization stays in the application and database layers: the `search_fn` passed in must run
 inside the caller's tenant session, so row-level security applies to every query.

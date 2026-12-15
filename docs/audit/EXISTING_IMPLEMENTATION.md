@@ -1,5 +1,9 @@
 # Phase 0: existing implementation audit
 
+> **Renamed on 2026-12-15:** AskBase is now **KESSOR RAG Lab**. This page records work done under the
+> old name and keeps it. Internal identifiers that still use `askbase` are listed in
+> [../BRANDING.md](../BRANDING.md).
+
 > This page is the **baseline** record: statuses describe the code before any change. The state
 > after the enhancement, the deviations from the plan below, and the final implementation matrix
 > are in [IMPLEMENTATION_REPORT.md](IMPLEMENTATION_REPORT.md).

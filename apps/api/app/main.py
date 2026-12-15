@@ -1,4 +1,4 @@
-"""AskBase API (Phase 1: knowledge processing and retrieval, no LLM)."""
+"""KESSOR RAG Lab API: document processing, local embeddings, retrieval and an optional, policy-gated answer step."""
 from __future__ import annotations
 
 from fastapi import FastAPI
@@ -16,13 +16,16 @@ settings = get_settings()
 configure_logging(settings.service_name, settings.log_level)
 
 app = FastAPI(
-    title="AskBase API",
+    title="KESSOR RAG Lab API",
     version="1.0.0",
     description=(
-        "Private knowledge processing and retrieval for your organization. Phase 1 covers ingestion, "
-        "chunking, local embeddings, pgvector storage, semantic/keyword/hybrid search and retrieval evaluation. "
-        "Phase 2 adds an optional, policy-gated answer step (retrieval_only by default; local or external models only "
-        "when an administrator enables them). Authenticate with the browser session cookie (local sign-in or single sign-on) or an OIDC bearer token."
+        "KESSOR RAG Lab (Education Edition) is a self-hosted, Docker-based lab for learning Retrieval-Augmented "
+        "Generation hands-on. This API covers document extraction, BGE-M3 tokenization and chunking, local "
+        "embeddings in PostgreSQL/pgvector, keyword, semantic and hybrid (Reciprocal Rank Fusion) search, "
+        "retrieval evaluation, learning-lab inspectors and an optional, policy-gated answer step "
+        "(retrieval_only by default; local or external models only when an administrator enables them). "
+        "Authenticate with the browser session cookie (local sign-in or single sign-on) or an OIDC bearer token. "
+        "Learn. Build. Secure. Share. https://kessor.net"
     ),
     docs_url="/api/docs",
     redoc_url=None,

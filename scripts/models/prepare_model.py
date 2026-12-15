@@ -58,7 +58,7 @@ def verify(path: Path, spec: dict) -> bool:
 def download(url: str, dest: Path, expected_size: int) -> None:
     dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_suffix(dest.suffix + ".part")
-    req = urllib.request.Request(url, headers={"User-Agent": "askbase-model-prepare/1.0"})  # noqa: S310 - https hub URL
+    req = urllib.request.Request(url, headers={"User-Agent": "kessor-rag-lab-model-prepare/1.0"})  # noqa: S310 - https hub URL
     with urllib.request.urlopen(req, timeout=60) as resp, tmp.open("wb") as out:  # noqa: S310 - fixed https host
         done, last = 0, time.time()
         while chunk := resp.read(4 * 1024 * 1024):

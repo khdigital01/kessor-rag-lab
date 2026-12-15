@@ -21,7 +21,7 @@ if crt.exists() and key.exists():
 out.mkdir(parents=True, exist_ok=True)
 k = ec.generate_private_key(ec.SECP256R1())
 name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "localhost"),
-                  x509.NameAttribute(NameOID.ORGANIZATION_NAME, "AskBase development")])
+                  x509.NameAttribute(NameOID.ORGANIZATION_NAME, "KESSOR RAG Lab development")])
 now = dt.datetime.now(dt.UTC)
 cert = (x509.CertificateBuilder().subject_name(name).issuer_name(name).public_key(k.public_key())
         .serial_number(x509.random_serial_number()).not_valid_before(now - dt.timedelta(minutes=5))

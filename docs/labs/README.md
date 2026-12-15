@@ -1,4 +1,4 @@
-# Practical labs
+# KESSOR RAG Lab: practical labs
 
 Hands-on exercises that follow one question, **"MySQL refuses"**, from a PDF to a cited answer.
 Every number shown in the UI comes from the running system: the real BGE-M3 tokenizer and model,

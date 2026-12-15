@@ -99,7 +99,7 @@ def safe_fetch(url: str, policy: OutboundPolicy, headers: dict[str, str] | None 
     with httpx.Client(timeout=policy.timeout_s, follow_redirects=False, trust_env=False) as client:
         for _ in range(policy.max_redirects + 1):
             validate_url(current, policy)
-            with client.stream("GET", current, headers=headers or {"User-Agent": "askbase-connector/1.0"}) as resp:
+            with client.stream("GET", current, headers=headers or {"User-Agent": "kessor-rag-lab-connector/1.0"}) as resp:
                 stream = resp.extensions.get("network_stream")
                 if stream is not None:
                     peer = stream.get_extra_info("server_addr")

@@ -1,6 +1,6 @@
 # System architecture
 
-AskBase (called the "RAG Practical Lab Kit" in the enhancement brief) is a self-hosted,
+KESSOR RAG Lab (full name: KESSOR RAG Practical Lab Kit, Education Edition) is a self-hosted,
 Docker-based retrieval platform with an optional, policy-gated answer step.
 
 * **Phase 1 (complete, default):** ingestion → tokenization → chunking → local BGE-M3 embeddings →

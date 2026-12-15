@@ -1,6 +1,6 @@
 {
   "realm": "askbase",
-  "displayName": "AskBase",
+  "displayName": "KESSOR RAG Lab",
   "enabled": true,
   "sslRequired": "all",
   "registrationAllowed": false,
@@ -97,7 +97,7 @@
   "clients": [
     {
       "clientId": "rag-api",
-      "name": "AskBase API (audience)",
+      "name": "KESSOR RAG Lab API (audience)",
       "enabled": true,
       "bearerOnly": true,
       "publicClient": false,
@@ -107,7 +107,7 @@
     },
     {
       "clientId": "rag-web",
-      "name": "AskBase",
+      "name": "KESSOR RAG Lab",
       "enabled": true,
       "publicClient": false,
       "clientAuthenticatorType": "client-secret",

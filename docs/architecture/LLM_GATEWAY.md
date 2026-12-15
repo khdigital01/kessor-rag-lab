@@ -1,6 +1,6 @@
 # LLM gateway, context builder and prompt builder (Phase 2, off by default)
 
-AskBase is a complete retrieval system without any language model. Phase 2 adds an **optional**
+KESSOR RAG Lab is a complete retrieval system without any language model. Phase 2 adds an **optional**
 answer step. Every path from retrieved knowledge to a model goes through one module,
 `packages/llm`, and one policy object, `SecurityGateway` (`packages/llm/gateway.py`).
 

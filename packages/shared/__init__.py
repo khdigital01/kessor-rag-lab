@@ -1,1 +1,1 @@
-"""Shared building blocks for AskBase (config, DB, storage, text)."""
+"""Shared building blocks for KESSOR RAG Lab (config, DB, storage, text)."""

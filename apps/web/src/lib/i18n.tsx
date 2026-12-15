@@ -7,7 +7,7 @@ export type Lang = "en" | "km";
 /**
  * Dictionary i18n. Keys are the English UI strings; `km` maps them to Khmer. Strings without a
  * Khmer entry fall back to English. `{name}` placeholders are interpolated.
- * Khmer wording should be reviewed by native-speaking AskBase staff before production.
+ * Khmer wording should be reviewed by native Khmer speakers before a public release.
  */
 export const KM: Record<string, string> = {
   // navigation
@@ -21,6 +21,8 @@ export const KM: Record<string, string> = {
   "Embedding jobs": "ការងារបង្កប់វ៉ិចទ័រ",
   "Search Lab": "មន្ទីរពិសោធន៍ស្វែងរក",
   "Ask": "សួរ",
+  "Ask RAG": "សួរ RAG",
+  "API Docs": "ឯកសារ API",
   "Learning Lab": "មន្ទីរពិសោធន៍សិក្សា",
   "Evaluation": "ការវាយតម្លៃ",
   "Connectors": "ឧបករណ៍ភ្ជាប់",
@@ -80,7 +82,7 @@ export const KM: Record<string, string> = {
   "Your password was changed. Sign in again.": "ពាក្យសម្ងាត់របស់អ្នកត្រូវបានប្តូរ។ សូមចូលម្តងទៀត។",
   "Sign out": "ចាកចេញ",
   "Signing in…": "កំពុងចូល…",
-  "Private knowledge processing and retrieval for support teams.": "ការដំណើរការ និងការស្វែងរកចំណេះដឹងឯកជនសម្រាប់ក្រុមគាំទ្រ AskBase។",
+  "A hands-on lab for learning Retrieval-Augmented Generation on your own infrastructure.": "មន្ទីរពិសោធន៍សម្រាប់រៀនអនុវត្ត Retrieval-Augmented Generation នៅលើហេដ្ឋារចនាសម្ព័ន្ធផ្ទាល់ខ្លួនរបស់អ្នក។",
   "Sign-in failed": "ការចូលបរាជ័យ",
   "Clearance": "កម្រិតសិទ្ធិ",
   // common actions
@@ -277,6 +279,28 @@ export const KM: Record<string, string> = {
   "Extracted text": "អត្ថបទដែលបានទាញយក",
   "Overview": "ទិដ្ឋភាពទូទៅ",
   "Processing": "ដំណើរការ",
+  // KESSOR RAG Lab brand and welcome page
+  "Education Edition": "កំណែអប់រំ",
+  "Learn. Build. Secure. Share.": "រៀន។ បង្កើត។ ការពារ។ ចែករំលែក។",
+  "Independent Technology & Knowledge Sharing": "បច្ចេកវិទ្យាឯករាជ្យ និងការចែករំលែកចំណេះដឹង",
+  "Welcome to {name}": "សូមស្វាគមន៍មកកាន់ {name}",
+  "Explore how Retrieval-Augmented Generation works.": "ស្វែងយល់ពីរបៀបដែល Retrieval-Augmented Generation ដំណើរការ។",
+  "Learn by doing — from documents to intelligent answers.": "រៀនតាមរយៈការអនុវត្ត — ពីឯកសាររហូតដល់ចម្លើយដ៏ឆ្លាតវៃ។",
+  "Tokenizer": "ឧបករណ៍បំបែកតូខឹន",
+  "Hybrid Search": "ការស្វែងរកបែបចម្រុះ",
+  "Data Masking": "ការបិទបាំងទិន្នន័យ",
+  "AI Orchestration": "ការសម្របសម្រួលដំណើរការ AI",
+  "Basic": "កម្រិតមូលដ្ឋាន",
+  "Planned": "គ្រោងនឹងមាន",
+  "Your role does not include this lab.": "តួនាទីរបស់អ្នកមិនរួមបញ្ចូលមន្ទីរពិសោធន៍នេះទេ។",
+  "See the real BGE-M3 tokens, token IDs and vocabulary scores for any text.": "មើលតូខឹន លេខសម្គាល់តូខឹន និងពិន្ទុវាក្យសព្ទពិតរបស់ BGE-M3 សម្រាប់អត្ថបទណាមួយ។",
+  "Split a document by tokens and compare chunk sizes and overlap.": "បំបែកឯកសារតាមតូខឹន ហើយប្រៀបធៀបទំហំកំណាត់ និងការត្រួតគ្នា។",
+  "Turn text into 1,024-dimensional vectors and compare cosine similarity.": "បម្លែងអត្ថបទទៅជាវ៉ិចទ័រ ១០២៤ វិមាត្រ ហើយប្រៀបធៀបភាពស្រដៀងគ្នាកូស៊ីនុស។",
+  "Compare keyword, semantic and hybrid results and the RRF score of each chunk.": "ប្រៀបធៀបលទ្ធផលស្វែងរកតាមពាក្យគន្លឹះ តាមអត្ថន័យ និងបែបចម្រុះ ព្រមទាំងពិន្ទុ RRF នៃកំណាត់នីមួយៗ។",
+  "Preview how passwords, keys and personal data are redacted before any model call.": "មើលជាមុនពីរបៀបដែលពាក្យសម្ងាត់ កូនសោ និងទិន្នន័យផ្ទាល់ខ្លួនត្រូវបានលាក់ មុនពេលហៅម៉ូដែលណាមួយ។",
+  "Multi-step agents and workflows. Today the Ask page shows the fixed retrieval pipeline and its trace.": "ភ្នាក់ងារ និងលំហូរការងារច្រើនជំហាន។ បច្ចុប្បន្ន ទំព័រ សួរ បង្ហាញដំណើរការស្វែងរកថេរ និងដានរបស់វា។",
+  "Existing knowledge base": "មូលដ្ឋានចំណេះដឹងដែលមានស្រាប់",
+  "Existing ticket system": "ប្រព័ន្ធសំបុត្រដែលមានស្រាប់",
 };
 
 interface I18nValue {

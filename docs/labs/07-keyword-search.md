@@ -11,7 +11,7 @@
    * `CVE-2021-44228` → advisory notes (exact CVE)
    * `pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1` → SBOM and advisory (exact purl)
 2. Try `database connection rejected`: keyword search finds chunks that share words, not meaning.
-3. Try a Khmer query such as `ការតភ្ជាប់ MySQL`: PostgreSQL does not segment Khmer words; AskBase
+3. Try a Khmer query such as `ការតភ្ជាប់ MySQL`: PostgreSQL does not segment Khmer words; KESSOR RAG Lab
    matches Khmer grapheme bigrams as a fallback, which is weaker than semantic search.
 
 ## How the score is built

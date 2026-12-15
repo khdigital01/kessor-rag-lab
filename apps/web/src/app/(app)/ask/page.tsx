@@ -192,7 +192,7 @@ export default function AskPage() {
   if (prov.error) return <ErrorState error={prov.error} onRetry={() => prov.refetch()} />;
   return (
     <div className="space-y-4" data-testid="ask-page">
-      <PageHeader title={t("Ask")} description="Ask a question over the documents you can read. Retrieval-only by default; a language model is used only when an administrator enables one and the security gateway approves the request." />
+      <PageHeader title={t("Ask RAG")} description="Ask a question over the documents you can read. Retrieval-only by default; a language model is used only when an administrator enables one and the security gateway approves the request." />
       <div className="grid gap-4 xl:grid-cols-12">
         <Card className="xl:col-span-4" bodyClassName="space-y-3 p-3">
           <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); if (canAsk) chatM.mutate(); }}>

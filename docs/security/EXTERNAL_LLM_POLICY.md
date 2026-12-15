@@ -1,7 +1,7 @@
 # External LLM policy
 
 Default: **no external language model**. `LLM_ENABLED=false`, `LLM_MODE=retrieval_only`,
-`ALLOW_EXTERNAL_LLM=false`. AskBase is fully usable without any model.
+`ALLOW_EXTERNAL_LLM=false`. KESSOR RAG Lab is fully usable without any model.
 
 ## When an external model may be used
 
@@ -36,15 +36,15 @@ retrieval diagnostics, credentials.
 
 ## What external processing means
 
-| Term | Meaning for AskBase |
+| Term | Meaning for KESSOR RAG Lab |
 |---|---|
 | Local processing | tokenization, embedding, retrieval, context building and the optional local LLM run on your Docker host; no data leaves it |
 | External inference | the approved payload is sent over HTTPS to the provider and processed on its infrastructure |
-| Provider data retention | the provider may store prompts and outputs (logs, abuse monitoring) under its terms; AskBase cannot delete them |
-| Data residency | where the provider processes and stores data; set by the provider and contract, not by AskBase |
+| Provider data retention | the provider may store prompts and outputs (logs, abuse monitoring) under its terms; KESSOR RAG Lab cannot delete them |
+| Data residency | where the provider processes and stores data; set by the provider and contract, not by KESSOR RAG Lab |
 | Data sovereignty | which jurisdiction's law applies to the data; sending it abroad can change this |
 
-External API processing does **not** keep data local. AskBase makes no compliance or certification
+External API processing does **not** keep data local. KESSOR RAG Lab makes no compliance or certification
 claim for any provider.
 
 ## Monitoring

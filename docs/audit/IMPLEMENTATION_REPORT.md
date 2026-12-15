@@ -1,5 +1,9 @@
 # Implementation report
 
+> **Renamed on 2026-12-15:** AskBase is now **KESSOR RAG Lab**. This page records work done under the
+> old name and keeps it. Internal identifiers that still use `askbase` are listed in
+> [../BRANDING.md](../BRANDING.md).
+
 Date: 2026-12-13. Scope: the "RAG Practical Lab Kit — Full Architecture Audit, Enhancement and LLM
 Integration" brief, applied to the existing AskBase repository (commit `e94b00c`). Nothing was
 renamed, no data, volume or uploaded document was deleted, every migration is additive, and no
@@ -256,7 +260,7 @@ which the HNSW index is 713 KB. Estimated raw vectors are 295 KB.
   made at the same time.
 * At 72 vectors PostgreSQL prefers exact scans; HNSW behaviour at scale is untested.
 * The Celery worker does not hot-reload in development: run `make restart` after code changes.
-* The UI header badge still reads "Phase 1".
+* The UI header badge read "Phase 1" until the 2026-12-15 rename; it now reads "Education Edition".
 
 ## Remaining tasks
 

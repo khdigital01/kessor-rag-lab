@@ -1,6 +1,6 @@
 # Security
 
-Scope: by default AskBase processes knowledge entirely inside the deployment environment.
+Scope: by default KESSOR RAG Lab processes knowledge entirely inside the deployment environment.
 No document content leaves the deployment: no external AI APIs, no hosted inference, no hosted
 tracing (LangSmith tracing is force-disabled), no telemetry with document content. The optional
 Phase 2 answer step is governed by the LLM security gateway

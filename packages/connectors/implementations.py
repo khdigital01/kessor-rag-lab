@@ -123,7 +123,7 @@ class RestApiConnector(BaseConnector):
         validate_url(self.config.get("url", ""), self.policy)
 
     def sync(self, mode: str, cursor: dict[str, Any]) -> SyncBatch:
-        headers = {"Accept": "application/json", "User-Agent": "askbase-connector/1.0"}
+        headers = {"Accept": "application/json", "User-Agent": "kessor-rag-lab-connector/1.0"}
         if self.secret:
             headers["Authorization"] = f"Bearer {self.secret}"
         body, _, _ = safe_fetch(self.config["url"], self.policy, headers=headers)

@@ -74,7 +74,7 @@ prefers an exact scan; the benchmark forces the HNSW plan and compares it with e
 ## Khmer and full-text search
 
 PostgreSQL's `english` and `simple` configurations do not segment Khmer (no spaces between words).
-AskBase adds hashed Khmer grapheme-cluster bigrams as auxiliary tokens so Khmer substrings can match
+KESSOR RAG Lab adds hashed Khmer grapheme-cluster bigrams as auxiliary tokens so Khmer substrings can match
 lexically. This is a recall aid, not word segmentation: it can match across word boundaries and
 does not understand inflection or synonyms. Semantic search (BGE-M3) is the primary Khmer retriever.
 

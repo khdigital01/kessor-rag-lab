@@ -68,7 +68,7 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="AskBase Embedding Service", version="1.0.0", lifespan=lifespan, docs_url="/docs")
+app = FastAPI(title="KESSOR RAG Lab Embedding Service", version="1.0.0", lifespan=lifespan, docs_url="/docs")
 
 
 class EmbeddingRequest(BaseModel):

@@ -58,7 +58,7 @@ class PermissionDecision:
 
 
 def map_permissions(item: ConnectorItem, mapping: dict[str, Any], default_classification: str) -> PermissionDecision:
-    """Map source-system permissions to AskBase classification and document ACLs.
+    """Map source-system permissions to KESSOR RAG Lab classification and document ACLs.
 
     mapping = {
       "classification_field": "visibility",
