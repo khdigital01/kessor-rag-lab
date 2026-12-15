@@ -15,7 +15,7 @@ import { Badge, Button, Card, Checkbox, EmptyState, ErrorState, Field, InlineErr
 import { ApiError, apiGet, apiPost, errorMessage } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { DEFAULT_CONFIG, validateConfig } from "@/lib/chunking";
-import { fmtDate, fmtNumber, fmtPct } from "@/lib/format";
+import { fmtBytes, fmtDate, fmtNumber, fmtPct } from "@/lib/format";
 import { PROCESSING, useDocuments } from "@/lib/hooks";
 import { useT } from "@/lib/i18n";
 import type { Chunk, ChunkConfig, ChunkSet, DocumentDetail, ExtractedText, Job, PreviewResponse, SavedConfig, Strategy } from "@/lib/types";
@@ -59,6 +59,8 @@ function CompareModal({ result, onClose }: { result: PreviewResponse; onClose: (
     ["Avg tokens", (i) => fmtNumber(result.previews[i].stats.avg_tokens, 1)],
     ["Min / max tokens", (i) => `${result.previews[i].stats.min_tokens} / ${result.previews[i].stats.max_tokens}`],
     ["Overlap", (i) => fmtPct(result.previews[i].stats.overlap_pct)],
+    ["Chunk tokens (with overlap)", (i) => fmtNumber(result.previews[i].stats.total_chunk_tokens)],
+    ["Vector storage (est., float32)", (i) => (result.previews[i].stats.vector_bytes_estimate !== undefined ? fmtBytes(result.previews[i].stats.vector_bytes_estimate as number) : "—")],
     ["Coverage", (i) => fmtPct(result.previews[i].stats.coverage_pct)],
     ["Duplicates", (i) => fmtNumber(result.previews[i].stats.duplicate_chunks)],
     ["Below minimum", (i) => fmtNumber(result.previews[i].stats.below_min_chunks)],

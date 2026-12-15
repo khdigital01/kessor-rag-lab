@@ -1,9 +1,13 @@
 # Architecture
 
+> Phase 2 and the full architecture set (system view, 11 data-flow diagrams, database schema,
+> Docker, LLM gateway) are in [architecture/](architecture/SYSTEM_ARCHITECTURE.md). This page
+> describes the Phase 1 services, which are unchanged.
+
 AskBase, Phase 1: a private platform that turns AskBase knowledge into
 reviewed, searchable vector and keyword indexes. Phase 1 stops at **ranked knowledge chunks with
-source references**. No generative model is deployed; the "prompt with embedded data" step exists
-only as a preview of the context a future LLM would receive.
+source references**. By default no generative model is used; Phase 2 adds an optional,
+policy-gated answer step ([architecture/LLM_GATEWAY.md](architecture/LLM_GATEWAY.md)).
 
 ## Mapping to the reference RAG flow
 
@@ -16,7 +20,7 @@ only as a preview of the context a future LLM would receive.
 | Vectorize the question | Same embedding service, called by `rag-api` | 1 |
 | Data acquisition (x most similar) | Vector, keyword and hybrid (RRF) search in the Search Lab | 1 |
 | Prompt with embedded data | `POST /api/v1/search/context-preview` (assembled, displayed, never sent) | 1 (preview) |
-| LLM and answer | Not deployed. `KnowledgeRetriever` (LangChain) is the integration point | 2 |
+| LLM and answer | Optional, off by default: `/api/v1/chat` through the security gateway to a local (or approved external) model, with validated citations | 2 |
 
 ## Services
 

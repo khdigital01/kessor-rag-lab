@@ -40,10 +40,12 @@ PERMISSIONS: dict[str, str] = {
     "connector.manage": "Manage knowledge connectors",
     "audit.read": "Read audit events",
     "system.configure": "Configure the platform, users and roles",
+    "llm.use": "Generate answers with the approved local language model (policy permitting)",
+    "llm.external": "Send approved public context to the external language model (policy permitting)",
 }
 
 _ALL = list(PERMISSIONS)
-_ENGINEER = ["knowledge.read", "document.read", "document.upload", "chunk.preview", "chunk.edit", "search.execute"]
+_ENGINEER = ["knowledge.read", "document.read", "document.upload", "chunk.preview", "chunk.edit", "search.execute", "llm.use"]
 
 # Role key -> (display name, description, permissions). Clearance is separate from roles:
 # a Platform Administrator does not automatically see confidential or restricted documents.
@@ -55,7 +57,7 @@ ROLES: dict[str, tuple[str, str, list[str]]] = {
         [
             "knowledge.read", "knowledge.create", "knowledge.update", "knowledge.delete", "document.upload",
             "document.read", "chunk.preview", "chunk.edit", "chunk.approve", "embedding.generate",
-            "search.execute", "evaluation.manage", "connector.manage",
+            "search.execute", "evaluation.manage", "connector.manage", "llm.use",
         ],
     ),
     "support_engineer": ("Support Engineer", "Customer support engineering.", _ENGINEER),
@@ -70,9 +72,11 @@ ROLES: dict[str, tuple[str, str, list[str]]] = {
     "knowledge_reviewer": (
         "Knowledge Reviewer",
         "Reviews and approves chunks before they become searchable.",
-        ["knowledge.read", "document.read", "chunk.preview", "chunk.edit", "chunk.approve", "search.execute", "evaluation.manage"],
+        ["knowledge.read", "document.read", "chunk.preview", "chunk.edit", "chunk.approve", "search.execute", "evaluation.manage",
+         "llm.use"],
     ),
-    "read_only_user": ("Read-only User", "Searches approved knowledge.", ["knowledge.read", "document.read", "search.execute"]),
+    "read_only_user": ("Read-only User", "Searches approved knowledge.",
+                       ["knowledge.read", "document.read", "search.execute", "llm.use"]),
     "auditor": ("Auditor", "Reads audit trails.", ["knowledge.read", "document.read", "audit.read"]),
 }
 

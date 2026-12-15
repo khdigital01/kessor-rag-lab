@@ -10,7 +10,7 @@ from functools import lru_cache
 from pathlib import Path
 from urllib.parse import quote
 
-from pydantic import Field, model_validator
+from pydantic import AliasChoices, Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 SECRET_FIELDS = (
@@ -19,6 +19,7 @@ SECRET_FIELDS = (
     "s3_secret_key",
     "s3_access_key",
     "oidc_client_secret",
+    "external_llm_api_key",
 )
 
 
@@ -86,16 +87,22 @@ class Settings(BaseSettings):
     max_ocr_pages: int = Field(default=50, alias="MAX_OCR_PAGES")
     ocr_enabled: bool = Field(default=True, alias="OCR_ENABLED")
     ocr_languages: str = Field(default="eng+khm", alias="OCR_LANGUAGES")
+    pdf_strip_repeated_lines: bool = Field(default=True, alias="PDF_STRIP_REPEATED_LINES")
     parser_timeout_s: int = Field(default=300, alias="PARSER_TIMEOUT_S")
     parser_memory_mb: int = Field(default=1536, alias="PARSER_MEMORY_MB")
     max_spreadsheet_cells: int = Field(default=500_000, alias="MAX_SPREADSHEET_CELLS")
     max_zip_uncompressed_mb: int = Field(default=200, alias="MAX_ZIP_UNCOMPRESSED_MB")
     max_zip_ratio: int = Field(default=100, alias="MAX_ZIP_RATIO")
 
-    search_vector_candidates: int = Field(default=30, alias="SEARCH_VECTOR_CANDIDATES")
-    search_keyword_candidates: int = Field(default=30, alias="SEARCH_KEYWORD_CANDIDATES")
-    search_final_k: int = Field(default=10, alias="SEARCH_FINAL_K")
-    search_rrf_k: int = Field(default=60, alias="SEARCH_RRF_K")
+    # Retrieval defaults (requests can override them). Both the original SEARCH_* names and the
+    # names used in the lab documentation are accepted.
+    search_vector_candidates: int = Field(default=30, ge=1, le=200,
+                                          validation_alias=AliasChoices("SEMANTIC_TOP_K", "SEARCH_VECTOR_CANDIDATES"))
+    search_keyword_candidates: int = Field(default=30, ge=1, le=200,
+                                           validation_alias=AliasChoices("KEYWORD_TOP_K", "SEARCH_KEYWORD_CANDIDATES"))
+    search_final_k: int = Field(default=20, ge=1, le=50, validation_alias=AliasChoices("HYBRID_TOP_K", "SEARCH_FINAL_K"))
+    search_rrf_k: int = Field(default=60, ge=1, le=1000, validation_alias=AliasChoices("RRF_K", "SEARCH_RRF_K"))
+    keyword_exact_boost: float = Field(default=1.0, ge=0, le=10, alias="KEYWORD_EXACT_BOOST")
     hnsw_ef_search: int = Field(default=100, alias="HNSW_EF_SEARCH")
 
     rate_limit_search_per_min: int = Field(default=120, alias="RATE_LIMIT_SEARCH_PER_MIN")
@@ -111,6 +118,40 @@ class Settings(BaseSettings):
     connector_fixture_dir: str = Field(default="/app/fixtures/connectors", alias="CONNECTOR_FIXTURE_DIR")
 
     otel_endpoint: str = Field(default="", alias="OTEL_EXPORTER_OTLP_ENDPOINT")
+
+    # ---- Phase 2: answer generation (everything off by default) ----------------------------
+    llm_enabled: bool = Field(default=False, alias="LLM_ENABLED")
+    llm_mode: str = Field(default="retrieval_only", alias="LLM_MODE", pattern="^(retrieval_only|local_llm|external_llm)$")
+    allow_external_llm: bool = Field(default=False, alias="ALLOW_EXTERNAL_LLM")
+    llm_final_top_k: int = Field(default=5, ge=1, le=20, alias="FINAL_TOP_K")
+    llm_max_context_tokens: int = Field(default=8192, ge=1024, alias="LLM_MAX_CONTEXT_TOKENS")
+    llm_reserved_output_tokens: int = Field(default=1024, ge=64, alias="LLM_RESERVED_OUTPUT_TOKENS")
+    llm_timeout_s: int = Field(default=120, ge=5, le=900, alias="LLM_TIMEOUT_S")
+    llm_max_retries: int = Field(default=2, ge=0, le=5, alias="LLM_MAX_RETRIES")
+    llm_min_evidence_similarity: float = Field(default=0.5, ge=0, le=1, alias="LLM_MIN_EVIDENCE_SIMILARITY")
+    llm_injection_action: str = Field(default="flag", alias="LLM_INJECTION_ACTION", pattern="^(flag|exclude)$")
+    llm_question_default_classification: str = Field(default="internal", alias="LLM_QUESTION_DEFAULT_CLASSIFICATION",
+                                                     pattern="^(public|internal|confidential|restricted)$")
+    llm_local_allow_restricted: bool = Field(default=False, alias="LLM_LOCAL_ALLOW_RESTRICTED")
+    llm_local_redact_personal: bool = Field(default=True, alias="LLM_LOCAL_REDACT_PERSONAL")
+    llm_external_allow_internal: bool = Field(default=False, alias="LLM_EXTERNAL_ALLOW_INTERNAL")
+    llm_internal_domain_suffixes: str = Field(default=".internal,.local,.lan,.corp,.intranet", alias="LLM_INTERNAL_DOMAIN_SUFFIXES")
+    llm_customer_id_patterns: str = Field(default="", alias="LLM_CUSTOMER_ID_PATTERNS")  # comma-separated regexes
+    llm_diagnostic_logging: bool = Field(default=False, alias="LLM_DIAGNOSTIC_LOGGING")  # store question text in traces
+    # Local model: any OpenAI-compatible endpoint (Ollama /v1, llama.cpp, vLLM). "mock" is a test double.
+    local_llm_provider: str = Field(default="openai_compatible", alias="LOCAL_LLM_PROVIDER",
+                                    pattern="^(openai_compatible|mock|none)$")
+    local_llm_base_url: str = Field(default="", alias="LOCAL_LLM_BASE_URL")
+    local_llm_model: str = Field(default="", alias="LOCAL_LLM_MODEL")
+    local_llm_context_tokens: int = Field(default=8192, ge=1024, alias="LOCAL_LLM_CONTEXT_TOKENS")
+    local_llm_tokenize_url: str = Field(default="", alias="LOCAL_LLM_TOKENIZE_URL")
+    # External model: OpenAI Chat Completions. No model name is assumed.
+    external_llm_provider: str = Field(default="openai", alias="EXTERNAL_LLM_PROVIDER", pattern="^(openai|mock)$")
+    external_llm_base_url: str = Field(default="https://api.openai.com/v1", alias="EXTERNAL_LLM_BASE_URL")
+    external_llm_model: str = Field(default="", alias="EXTERNAL_LLM_MODEL")
+    external_llm_api_key: str = Field(default="", alias="EXTERNAL_LLM_API_KEY", repr=False)
+    external_llm_context_tokens: int = Field(default=8192, ge=1024, alias="EXTERNAL_LLM_CONTEXT_TOKENS")
+    rate_limit_chat_per_min: int = Field(default=20, alias="RATE_LIMIT_CHAT_PER_MIN")
 
     @model_validator(mode="before")
     @classmethod

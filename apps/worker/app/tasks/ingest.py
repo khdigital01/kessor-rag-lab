@@ -14,6 +14,7 @@ from pathlib import Path
 from sqlalchemy import select
 
 from chunking import ChunkingConfig, run_chunking
+from parsers.postprocess import require_extracted_text
 from parsers.sandbox import SandboxError, run_sandboxed
 from security.clamav import ClamdClient, ScannerUnavailable
 from security.file_validation import FileRejected, ZipLimits, validate_file
@@ -171,12 +172,13 @@ def _pipeline(org_id: str, job_id: str) -> None:
                              ZipLimits(max_uncompressed_bytes=settings.max_zip_uncompressed_mb * 1024 * 1024, max_ratio=settings.max_zip_ratio))
         out_json = work / "extracted.json"
         options = {
-            "title_hint": title_hint, "encoding": info.encoding, "ocr_enabled": settings.ocr_enabled,
+            "title_hint": title_hint, "encoding": info.encoding, "ocr_enabled": settings.ocr_enabled, "strip_repeated_lines": settings.pdf_strip_repeated_lines,
             "ocr_languages": settings.ocr_languages, "max_pdf_pages": settings.max_pdf_pages,
             "max_ocr_pages": settings.max_ocr_pages, "max_spreadsheet_cells": settings.max_spreadsheet_cells,
         }
         extracted = run_sandboxed(str(local), info.kind, str(out_json), options, settings.parser_memory_mb, settings.parser_timeout_s)
         doc_x = ExtractedDocument.from_dict(extracted)
+        require_extracted_text(doc_x)  # never report an empty extraction as a successful document
         counter = get_token_counter()
         token_count = counter.count(doc_x.text)
         artifact_key = extracted_key(org_id, doc_id, ver_id)

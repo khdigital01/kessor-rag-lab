@@ -195,6 +195,10 @@ export interface ChunkStats {
   median_tokens?: number;
   min_tokens?: number;
   max_tokens?: number;
+  total_chunk_tokens?: number;
+  overlap_token_excess?: number;
+  vector_bytes_estimate?: number;
+  pgvector_bytes_estimate?: number;
   overlap_chars?: number;
   overlap_pct?: number;
   coverage_pct?: number;
@@ -347,7 +351,7 @@ export interface Revision {
   is_published: boolean;
 }
 
-export type Method = "vector" | "keyword" | "hybrid";
+export type Method = "vector" | "semantic" | "keyword" | "hybrid";
 
 export interface SearchResult {
   rank: number;
@@ -386,6 +390,13 @@ export interface SearchResult {
   keyword_rank: number | null;
   hybrid_score: number | null;
   parent_context?: { content: string; heading_path: string[] } | null;
+  final_rank?: number;
+  matched_identifiers?: { kind: string; value: string }[];
+  scores?: {
+    semantic: { similarity: number; distance: number | null; rank: number; metric: string } | null;
+    keyword: { score: number; fts_rank: number; exact_matches: number; rank: number; metric: string } | null;
+    rrf: { score: number; contributions: Record<string, { rank: number; contribution: number }> } | null;
+  };
 }
 
 export interface SearchResponse {
@@ -400,6 +411,10 @@ export interface SearchResponse {
   params: Json;
   scope: "published" | "experiment";
   notice: string;
+  mode?: "semantic" | "keyword" | "hybrid";
+  retrievers?: { semantic: { executed: boolean; candidates: number }; keyword: { executed: boolean; candidates: number }; fusion: string | null };
+  query_identifiers?: { kind: string; value: string }[];
+  keyword_score_type?: string;
 }
 
 export interface CompareResponse {
@@ -531,6 +546,11 @@ export interface Stats {
   queued_jobs: number;
   vector_count: number;
   vector_storage_bytes_estimate: number;
+  searchable_tokens?: number;
+  vector_storage?: { raw_float32_bytes: number; pgvector_logical_bytes: number; note: string };
+  storage?: { database_bytes: number; embeddings_table_bytes: number; hnsw_index_bytes: number; fulltext_index_bytes: number; identifier_index_bytes: number; scope: string } | null;
+  llm_usage?: { scope: string; days: number; requests: number; by_mode: Record<string, number>; denied: number; external_transmissions: number; mock_provider_requests: number };
+  security_events?: { days: number; denied_actions: number; llm_requests_denied: number; malware_quarantined: number } | null;
   pipeline: { extraction_pct: number; chunking_pct: number; review_pct: number; embedding_coverage_pct: number };
   recent_searches: { id: string; query: string; method: string; result_count: number; latency_ms: number; created_at: string }[];
   recent_documents: { id: string; title: string; status: string; original_filename: string | null; updated_at: string }[];
@@ -558,5 +578,170 @@ export interface RolesResponse {
   roles: { key: string; name: string; description: string | null; permissions: string[] }[];
   permissions: { key: string; description: string | null }[];
   clearance_levels: Classification[];
+  note: string;
+}
+
+// ---------------------------------------------------------------- search defaults and learning lab
+export interface SearchConfig {
+  semantic_top_k: number;
+  keyword_top_k: number;
+  hybrid_top_k: number;
+  rrf_k: number;
+  keyword_exact_boost: number;
+  similarity: string;
+  keyword_score_type: string;
+  rrf_formula: string;
+}
+
+export interface TokenInfo {
+  id: number;
+  piece: string;
+  special: boolean;
+  word_start_marker: boolean;
+  score: number | null;
+  start: number | null;
+  end: number | null;
+  text: string;
+}
+
+export interface TokenizeResponse {
+  original_text: string;
+  pipeline_normalized_text: string;
+  tokenizer_normalized_text: string;
+  character_count: number;
+  whitespace_word_count: number;
+  word_count_note: string;
+  tokens: TokenInfo[];
+  token_count: number;
+  content_token_count: number;
+  special_token_count: number;
+  segmentation_log_probability: number | null;
+  tokenizer: { name: string; revision: string; files: string; model_type: string; vocabulary_size: number; special_tokens: { id: number; token: string }[] };
+  notes: string[];
+  elapsed_ms: number;
+}
+
+export interface EmbedResponse {
+  model: { name: string; key: string; revision: string; normalization: string; device: string };
+  data_type: string;
+  items: { text: string; input_token_count: number; dimensions: number; norm: number; first_values: number[]; min: number; max: number; mean: number }[];
+  comparison: { cosine_similarity: number; cosine_distance: number; note: string } | null;
+  embedding_latency_ms: number;
+  round_trip_ms: number;
+  storage_estimate: { raw_float32_bytes: number; pgvector_value_bytes: number; formula: string; note: string };
+}
+
+// ---------------------------------------------------------------- answer generation (Phase 2)
+export type LlmMode = "retrieval_only" | "local_llm" | "external_llm";
+
+export interface LlmProviderMode {
+  mode: LlmMode;
+  destination: "none" | "local" | "external";
+  available: boolean;
+  reason?: string;
+  provider: { provider: string; model: string; destination: string; endpoint?: string; context_window?: number } | null;
+  effective_context_tokens?: number;
+  warnings?: string[];
+  test_double?: boolean;
+}
+
+export interface LlmProviders {
+  llm_enabled: boolean;
+  default_mode: LlmMode;
+  allow_external_llm: boolean;
+  modes: LlmProviderMode[];
+  final_top_k: number;
+  max_context_tokens: number;
+  reserved_output_tokens: number;
+  min_evidence_similarity: number;
+  policy_matrix: Record<string, { local: string; external: string }>;
+  fallback: string;
+}
+
+export interface PipelineStage { stage: string; status: string; ms: number; detail?: Json }
+
+export interface EvidenceSource {
+  source_id: string;
+  chunk_id: string;
+  document_id: string;
+  title: string;
+  page: number | null;
+  section: string | null;
+  classification: string;
+  final_rank: number;
+  semantic_similarity: number | null;
+  keyword_rank: number | null;
+  tokens: number;
+  text: string;
+  redactions: Record<string, number>;
+  injection_flags: string[];
+}
+
+export interface ExcludedSource { chunk_id: string; final_rank: number; reason: string; [k: string]: unknown }
+
+export interface LlmSecurity {
+  destination: "none" | "local" | "external";
+  external_transmission: boolean;
+  policy_decision: "allow" | "deny";
+  classification: string;
+  reasons: string[];
+  redactions: { part: string; kind: string; count: number }[];
+  injection_flags: { part: string; patterns: string[] }[];
+  policy_version: string;
+  inputs?: { part: string; classification: string; reason: string }[];
+}
+
+export interface Evidence { sufficient: boolean; reason: string; [k: string]: unknown }
+
+export interface ChatResponse {
+  request_id: string;
+  mode: LlmMode;
+  status: "answered" | "retrieval_only" | "insufficient_evidence" | "denied" | "llm_error" | "over_budget";
+  answer: string | null;
+  citations: { source_id: string; document_id: string; chunk_id: string; page: number | null; title: string }[];
+  citation_check: { cited?: string[]; valid?: string[]; invalid?: string[]; all_valid?: boolean; has_citations?: boolean };
+  usage: Json;
+  security: LlmSecurity;
+  error: { code: string; message: string } | null;
+  fallback: string | null;
+  evidence: Evidence & { sources: EvidenceSource[]; excluded: ExcludedSource[] };
+  retrieval: { search_mode: string; result_count: number; timings: Record<string, number> };
+  provider: LlmProviderMode["provider"];
+  stages: PipelineStage[];
+  trace_url: string;
+}
+
+export interface PreviewResponse {
+  request_id: string;
+  mode: LlmMode;
+  destination: "local" | "external";
+  transmitted: false;
+  would_send: boolean;
+  why_not: string | null;
+  provider: LlmProviderMode["provider"];
+  provider_note: string | null;
+  llm_enabled: boolean;
+  payload: { model: string; messages: { role: string; content: string }[]; max_tokens: number; temperature: number; stream: boolean };
+  payload_note: string;
+  tokens: { input_tokens: number; method: string; exact: boolean; input_budget: number; context_window: number; reserved_output_tokens: number; within_budget: boolean; effective_context_tokens: number; warnings: string[] };
+  sources: EvidenceSource[];
+  excluded: ExcludedSource[];
+  evidence: Evidence;
+  security: LlmSecurity;
+  stages: PipelineStage[];
+  trace_url: string;
+}
+
+export interface LlmSecuritySummary {
+  policy_matrix: Record<string, { local: string; external: string }>;
+  configuration: Omit<LlmProviders, "policy_matrix">;
+  requests: { kind: string; mode: string; status: string; decision: string; count: number }[];
+  external_transmissions: number;
+  mock_provider_requests?: number;
+  blocked_requests: number;
+  redaction_events: Record<string, number>;
+  injection_flags: number;
+  recent_denied: { request_id: string; mode: string; classification: string; reasons: string[]; created_at: string }[];
+  model_inventory: { name: string; type: string; role: string; revision?: string; license?: string; status: string; destination?: string; endpoint?: string; weights_sha256?: string; runtime?: string }[];
   note: string;
 }

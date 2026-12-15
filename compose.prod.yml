@@ -84,6 +84,10 @@ services:
       DB_PASSWORD: ""
       DB_PASSWORD_FILE: /run/secrets/db_app_password
       AUTH_SYNC_ROLES_FROM_IDP: ${RAG_AUTH_SYNC_ROLES_FROM_IDP:-false}
+      # Never take an external model key from .env in production. To enable an external model, create
+      # secrets/external_llm_api_key, add it to `secrets:` below and set
+      # EXTERNAL_LLM_API_KEY_FILE: /run/secrets/external_llm_api_key (see docs/architecture/LLM_GATEWAY.md).
+      EXTERNAL_LLM_API_KEY: ""
     secrets: [db_app_password, redis_password, s3_access_key, s3_secret_key, oidc_client_secret]
     cpus: 2
 

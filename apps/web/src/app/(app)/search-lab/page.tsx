@@ -2,7 +2,7 @@
 
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { Download, Layers, GitCompare, Save, Search as SearchIcon, Info } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ResultCard } from "@/components/search/result-card";
 import { useToast } from "@/components/toast";
 import { Badge, Button, Card, Checkbox, EmptyState, Field, InlineError, Input, Modal, PageHeader, Select, StatusPill, Table, Tabs, Textarea } from "@/components/ui";
@@ -11,14 +11,15 @@ import { useAuth } from "@/lib/auth";
 import { fmtDate, fmtMs } from "@/lib/format";
 import { useDocuments, useKnowledgeBases } from "@/lib/hooks";
 import { useT } from "@/lib/i18n";
-import type { ChunkSet, CompareResponse, ContextPackage, EvalDataset, Method, SearchResponse } from "@/lib/types";
+import type { ChunkSet, CompareResponse, ContextPackage, EvalDataset, Method, SearchConfig, SearchResponse } from "@/lib/types";
 import { CLASSIFICATIONS } from "@/lib/types";
 
 const METHODS: Method[] = ["vector", "keyword", "hybrid"];
 type Tab = "results" | "compare" | "variants" | "context";
+const methodLabel = (m: string) => (m === "vector" || m === "semantic" ? "Semantic" : m === "keyword" ? "Keyword" : "Hybrid");
 
 function Timings({ timings }: { timings: Record<string, number> }) {
-  const parts: [string, string][] = [["query_embedding_ms", "query embedding"], ["vector_ms", "vector"], ["keyword_ms", "keyword"], ["fusion_ms", "fusion"], ["total_ms", "total"]];
+  const parts: [string, string][] = [["query_embedding_ms", "query embedding"], ["vector_ms", "semantic"], ["keyword_ms", "keyword"], ["fusion_ms", "RRF fusion"], ["total_ms", "total"]];
   return (
     <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted" data-testid="timings">
       {parts.filter(([k]) => timings[k] !== undefined).map(([k, label]) => (
@@ -33,13 +34,26 @@ function RunHeader({ run }: { run: SearchResponse }) {
   return (
     <div className="space-y-1">
       <div className="flex flex-wrap items-center gap-2 text-sm">
-        <Badge tone="primary">{t(run.method === "vector" ? "Vector" : run.method === "keyword" ? "Keyword" : "Hybrid")}</Badge>
+        <Badge tone="primary">{t(methodLabel(run.method))}</Badge>
         {run.label && run.label !== run.method && <Badge>{run.label}</Badge>}
         <span className="text-muted">{run.results.length} {t("Results").toLowerCase()} · query language: {run.query_language}</span>
         {run.scope === "experiment" && <Badge tone="warning">experiment scope</Badge>}
         {run.embedding_model && <span className="text-xs text-muted">model {run.embedding_model.name ?? run.embedding_model.key} @ {run.embedding_model.revision.slice(0, 12)}</span>}
       </div>
       <Timings timings={run.timings} />
+      {run.retrievers && (
+        <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-muted" data-testid="retrievers">
+          <span>semantic: {run.retrievers.semantic.executed ? `ran, ${run.retrievers.semantic.candidates} candidates` : "not run"}</span>
+          <span>keyword: {run.retrievers.keyword.executed ? `ran, ${run.retrievers.keyword.candidates} candidates` : "not run"}</span>
+          {run.retrievers.fusion && <span>fusion: RRF k={String(run.params.rrf_k ?? "")}</span>}
+        </div>
+      )}
+      {(run.query_identifiers?.length ?? 0) > 0 && (
+        <div className="flex flex-wrap items-center gap-1 text-[11px]" data-testid="query-identifiers">
+          <span className="text-muted">exact identifiers in the query:</span>
+          {run.query_identifiers!.map((i) => <Badge key={`${i.kind}:${i.value}`} title={i.kind}><code>{i.value}</code> <span className="text-muted">{i.kind}</span></Badge>)}
+        </div>
+      )}
     </div>
   );
 }
@@ -88,7 +102,7 @@ export default function SearchLabPage() {
   const kbs = useKnowledgeBases();
   const [query, setQuery] = useState("");
   const [method, setMethod] = useState<Method>("hybrid");
-  const [topK, setTopK] = useState(10);
+  const [topK, setTopK] = useState(20);
   const [minSim, setMinSim] = useState("");
   const [kbIds, setKbIds] = useState<string[]>([]);
   const [docId, setDocId] = useState("");
@@ -109,6 +123,14 @@ export default function SearchLabPage() {
   const [varDoc, setVarDoc] = useState("");
   const [varSets, setVarSets] = useState<string[]>([]);
   const [error, setError] = useState<unknown>(null);
+  const cfg = useQuery({ queryKey: ["search-config"], queryFn: () => apiGet<SearchConfig>("/search/config"), staleTime: Infinity });
+  useEffect(() => {
+    if (!cfg.data) return;
+    setTopK(cfg.data.hybrid_top_k);
+    setVecCand(cfg.data.semantic_top_k);
+    setKwCand(cfg.data.keyword_top_k);
+    setRrfK(cfg.data.rrf_k);
+  }, [cfg.data]);
 
   const docs = useDocuments({ kb_id: kbIds.length === 1 ? kbIds[0] : undefined, status: "indexed", limit: 200 }, { poll: false });
   const allDocs = useDocuments({ kb_id: kbIds.length === 1 ? kbIds[0] : undefined, limit: 200 }, { poll: false, enabled: tab === "variants" });
@@ -166,14 +188,14 @@ export default function SearchLabPage() {
                 {METHODS.map((m) => (
                   <label key={m} className={`flex-1 cursor-pointer rounded-md border px-2 py-1.5 text-center text-sm ${method === m ? "border-primary bg-primary/10 text-primary" : "border-border"}`}>
                     <input type="radio" className="sr-only" name="method" value={m} checked={method === m} onChange={() => setMethod(m)} data-testid={`method-${m}`} />
-                    {t(m === "vector" ? "Vector" : m === "keyword" ? "Keyword" : "Hybrid")}
+                    {t(methodLabel(m))}
                   </label>
                 ))}
               </div>
             </fieldset>
             <div className="grid grid-cols-2 gap-2">
               <Field label="Top-k" htmlFor="sl-k"><Input id="sl-k" type="number" min={1} max={50} value={topK} onChange={(e) => setTopK(Math.max(1, Math.min(50, Number(e.target.value) || 1)))} /></Field>
-              <Field label="Min similarity" htmlFor="sl-min" hint="Optional, vector only"><Input id="sl-min" type="number" step={0.01} min={-1} max={1} value={minSim} onChange={(e) => setMinSim(e.target.value)} placeholder="none" /></Field>
+              <Field label="Min similarity" htmlFor="sl-min" hint="Optional, semantic only"><Input id="sl-min" type="number" step={0.01} min={-1} max={1} value={minSim} onChange={(e) => setMinSim(e.target.value)} placeholder="none" /></Field>
             </div>
             <fieldset>
               <legend className="mb-1 text-sm font-medium">{t("Knowledge Bases")}</legend>
@@ -208,7 +230,7 @@ export default function SearchLabPage() {
                   </Select>
                 </Field>
                 <div className="grid grid-cols-3 gap-2">
-                  <Field label="Vector cand." htmlFor="sl-vc"><Input id="sl-vc" type="number" min={1} max={200} value={vecCand} onChange={(e) => setVecCand(Number(e.target.value) || 30)} /></Field>
+                  <Field label="Semantic cand." htmlFor="sl-vc"><Input id="sl-vc" type="number" min={1} max={200} value={vecCand} onChange={(e) => setVecCand(Number(e.target.value) || 30)} /></Field>
                   <Field label="Keyword cand." htmlFor="sl-kc"><Input id="sl-kc" type="number" min={1} max={200} value={kwCand} onChange={(e) => setKwCand(Number(e.target.value) || 30)} /></Field>
                   <Field label="RRF k" htmlFor="sl-rrf"><Input id="sl-rrf" type="number" min={1} max={1000} value={rrfK} onChange={(e) => setRrfK(Number(e.target.value) || 60)} /></Field>
                 </div>
@@ -236,7 +258,7 @@ export default function SearchLabPage() {
             { value: "context", label: t("Context package preview"), testId: "tab-context" },
           ]} />
 
-          {tab === "results" && (!run ? <EmptyState icon={<SearchIcon className="size-8" />} title="Run a search" description="Results show vector similarity, keyword score and hybrid rank for every retrieved chunk." /> : (
+          {tab === "results" && (!run ? <EmptyState icon={<SearchIcon className="size-8" />} title="Run a search" description="Results show semantic similarity, keyword score, each rank and the final RRF score for every retrieved chunk." /> : (
             <div className="space-y-3" data-testid="results-panel">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <RunHeader run={run} />
@@ -254,12 +276,12 @@ export default function SearchLabPage() {
             </div>
           ))}
 
-          {tab === "compare" && (!compare ? <EmptyState title={t("Compare methods")} description="Runs vector, keyword and hybrid retrieval for the same query and shows them side by side." /> : (
+          {tab === "compare" && (!compare ? <EmptyState title={t("Compare methods")} description="Runs semantic, keyword and hybrid retrieval for the same query and shows them side by side." /> : (
             <div className="space-y-3" data-testid="compare-panel">
               <Card title="Result overlap (Jaccard of chunk ids)" bodyClassName="p-2">
                 <Table>
-                  <thead><tr><th />{compare.labels.map((l) => <th key={l}>{l}</th>)}</tr></thead>
-                  <tbody>{compare.overlap_jaccard.map((row, i) => <tr key={i}><td className="font-medium">{compare.labels[i]}</td>{row.map((v, j) => <td key={j} className="tabular-nums">{v.toFixed(2)}</td>)}</tr>)}</tbody>
+                  <thead><tr><th />{compare.labels.map((l) => <th key={l}>{methodLabel(l)}</th>)}</tr></thead>
+                  <tbody>{compare.overlap_jaccard.map((row, i) => <tr key={i}><td className="font-medium">{methodLabel(compare.labels[i])}</td>{row.map((v, j) => <td key={j} className="tabular-nums">{v.toFixed(2)}</td>)}</tr>)}</tbody>
                 </Table>
               </Card>
               <div className="grid gap-3 lg:grid-cols-3">
@@ -308,7 +330,7 @@ export default function SearchLabPage() {
             </div>
           )}
 
-          {tab === "context" && (!context ? <EmptyState title={t("Context package preview")} description="Shows the numbered sources a future language model would receive. Nothing is sent to any model in Phase 1." /> : (
+          {tab === "context" && (!context ? <EmptyState title={t("Context package preview")} description="Shows the numbered sources a language model would receive. Nothing is sent to any model here; the Ask page shows the exact, policy-checked prompt." /> : (
             <div className="space-y-3" data-testid="context-panel">
               <p className="rounded-md border border-warning/40 bg-warning/10 px-3 py-2 text-sm font-medium" role="note">{t("Phase 1: preview only — not sent to any language model")}</p>
               <div className="flex flex-wrap gap-3 text-xs text-muted">

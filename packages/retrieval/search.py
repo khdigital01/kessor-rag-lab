@@ -20,9 +20,10 @@ from typing import Any
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
-from shared.text import query_keyword_aux, technical_tokens
+from shared.identifiers import query_identifiers
+from shared.text import query_keyword_aux
 
-from .rrf import reciprocal_rank_fusion
+from .rrf import fuse
 
 RESULT_COLUMNS = """
   c.id AS chunk_id, r.id AS revision_id, c.chunk_set_id, c.document_id, c.document_version_id,
@@ -124,11 +125,11 @@ def vector_search(session: Session, query_vector: list[float], model_id: uuid.UU
         ORDER BY e.embedding <=> CAST(:qvec AS vector(1024))
         LIMIT :limit
       )
-      SELECT {RESULT_COLUMNS}, 1 - cand.distance AS vector_similarity
+      SELECT {RESULT_COLUMNS}, 1 - cand.distance AS vector_similarity, cand.distance AS vector_distance
       FROM cand
       JOIN chunk_revisions r ON r.id = cand.revision_id
       {BASE_JOINS.format(chunk_ref='cand.chunk_id')}
-      ORDER BY cand.distance ASC
+      ORDER BY cand.distance ASC, cand.chunk_id ASC
     """
     rows = [_row(r) for r in session.execute(text(sql), p)]
     if params.min_similarity is not None:
@@ -138,51 +139,73 @@ def vector_search(session: Session, query_vector: list[float], model_id: uuid.UU
     return rows, (time.perf_counter() - t0) * 1000
 
 
-_LIKE_ESCAPE = re.compile(r"([\\%_])")
+KEYWORD_SCORE_TYPE = (
+    "PostgreSQL ts_rank_cd (cover density, normalization 32) + exact-identifier boost. "
+    "A lexical ranking signal, not BM25 and not a probability."
+)
 
 
-def keyword_search(session: Session, query: str, filters: SearchFilters, limit: int) -> tuple[list[dict[str, Any]], float]:
+def keyword_search(session: Session, query: str, filters: SearchFilters, limit: int,
+                   exact_boost: float = 1.0) -> tuple[list[dict[str, Any]], float]:
+    """Full-text search plus exact identifier matching.
+
+    keyword_score = ts_rank_cd(search_tsv, query, 32) + exact_boost * (number of query
+    identifiers found in the chunk). Identifiers (CVE IDs, IPs, hashes, versions, packages,
+    error codes, ...) are compared by equality against chunk_revisions.identifiers, so
+    `10.0.0.1` never matches `10.0.0.10`.
+    """
     t0 = time.perf_counter()
-    tech = technical_tokens(query)[:5]
-    p: dict[str, Any] = {"qtext": query, "qaux": query_keyword_aux(query), "limit": limit}
+    idents = query_identifiers(query)
+    ident_keys = [i.key for i in idents]
+    p: dict[str, Any] = {"qtext": query, "qaux": query_keyword_aux(query), "limit": limit, "idents": ident_keys,
+                         "boost": float(exact_boost)}
     where = _scope_and_filters(filters, p)
-    boosts, likes = [], []
-    for i, tok in enumerate(tech):
-        p[f"tok{i}"] = "%" + _LIKE_ESCAPE.sub(r"\\\1", tok) + "%"
-        boosts.append(f"(CASE WHEN r.content ILIKE :tok{i} THEN 0.25 ELSE 0 END)")
-        likes.append(f"r.content ILIKE :tok{i}")
-    boost_sql = " + ".join(boosts) if boosts else "0"
-    match_sql = "(r.search_tsv @@ q.query" + (" OR " + " OR ".join(likes) if likes else "") + ")"
+    has_idents = "true" if ident_keys else "false"
     sql = f"""
       WITH tq AS (
         SELECT NULLIF(replace(plainto_tsquery('english', :qtext)::text, ' & ', ' | '), '')::tsquery AS en,
                NULLIF(replace(plainto_tsquery('simple', :qaux)::text, ' & ', ' | '), '')::tsquery AS aux
       ), q AS (
         SELECT CASE WHEN en IS NULL THEN aux WHEN aux IS NULL THEN en ELSE en || aux END AS query FROM tq
+      ), m AS (
+        SELECT r.id AS rid,
+               COALESCE(ts_rank_cd(r.search_tsv, q.query, 32), 0) AS fts_rank,
+               ARRAY(SELECT unnest(r.identifiers) INTERSECT SELECT unnest(CAST(:idents AS text[]))) AS matched
+        FROM q CROSS JOIN chunk_revisions r
+        WHERE (r.search_tsv @@ q.query OR ({has_idents} AND r.identifiers && CAST(:idents AS text[])))
       )
-      SELECT {RESULT_COLUMNS},
-             (COALESCE(ts_rank_cd(r.search_tsv, q.query, 32), 0) + {boost_sql}) AS keyword_score
-      FROM q
-      CROSS JOIN chunk_revisions r
+      SELECT {RESULT_COLUMNS}, m.fts_rank, m.matched AS matched_identifiers,
+             (m.fts_rank + :boost * cardinality(m.matched)) AS keyword_score
+      FROM m
+      JOIN chunk_revisions r ON r.id = m.rid
       {BASE_JOINS.format(chunk_ref='r.chunk_id')}
-      WHERE (q.query IS NOT NULL OR {str(bool(likes)).lower()}) AND {match_sql} AND {where}
-      ORDER BY keyword_score DESC, c.chunk_index ASC
+      WHERE {where}
+      ORDER BY keyword_score DESC, c.id ASC
       LIMIT :limit
     """
-    if not tech and not p["qaux"] and not re.search(r"\w", query):
+    if not ident_keys and not p["qaux"] and not re.search(r"\w", query):
         return [], 0.0
+    kinds = {i.key: i.kind for i in idents}
     rows = [_row(r) for r in session.execute(text(sql), p)]
     for i, r in enumerate(rows, start=1):
         r["keyword_rank"] = i
         r["keyword_score"] = float(r["keyword_score"])
+        r["fts_rank"] = float(r["fts_rank"])
+        r["matched_identifiers"] = [{"kind": kinds.get(v, "identifier"), "value": v} for v in sorted(r["matched_identifiers"] or [])]
     return rows, (time.perf_counter() - t0) * 1000
 
 
 def hybrid_merge(vector_rows: list[dict[str, Any]], keyword_rows: list[dict[str, Any]], params: SearchParams) -> list[dict[str, Any]]:
-    fused = reciprocal_rank_fusion(
-        {"vector": [r["chunk_id"] for r in vector_rows], "keyword": [r["chunk_id"] for r in keyword_rows]},
+    """Reciprocal Rank Fusion of the semantic (vector) and keyword lists, deduplicated by chunk ID.
+
+    Each returned row keeps both individual ranks and scores (None when the chunk was not in
+    that list) and `rrf_contributions` = {list: {"rank", "contribution"}} so the UI can show
+    exactly how the final score was computed.
+    """
+    fused = fuse(
+        {"semantic": [r["chunk_id"] for r in vector_rows], "keyword": [r["chunk_id"] for r in keyword_rows]},
         k=params.rrf_k,
-        weights={"vector": params.vector_weight, "keyword": params.keyword_weight},
+        weights={"semantic": params.vector_weight, "keyword": params.keyword_weight},
     )
     by_id: dict[Any, dict[str, Any]] = {}
     for r in keyword_rows:
@@ -190,10 +213,13 @@ def hybrid_merge(vector_rows: list[dict[str, Any]], keyword_rows: list[dict[str,
     for r in vector_rows:
         by_id.setdefault(r["chunk_id"], {}).update(r)
     out = []
-    for rank, (cid, score) in enumerate(fused[: params.top_k], start=1):
-        row = by_id[cid]
-        row["hybrid_score"] = round(score, 6)
+    for rank, item in enumerate(fused[: params.top_k], start=1):
+        row = by_id[item.item_id]
+        row["hybrid_score"] = round(item.score, 6)
         row["hybrid_rank"] = rank
+        row["rrf_contributions"] = {
+            m: {"rank": item.ranks[m], "contribution": round(item.contributions[m], 6)} for m in item.ranks
+        }
         out.append(row)
     return out
 

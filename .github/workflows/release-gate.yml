@@ -1,0 +1,78 @@
+# AskBase release gate.
+#
+# STATUS: NOT_TESTED in CI - this repository has no remote yet. Every step calls the same Make
+# target that was run and verified locally (see docs/evaluation/TEST_RESULTS.md).
+#
+# What it does: start the full Docker stack with throw-away secrets, seed SYNTHETIC documents,
+# then run `make release-gate` = lint + unit + web + integration + security tests, SBOMs (Syft:
+# CycloneDX + SPDX), container/dependency vulnerability scan (Grype), secret scan (Gitleaks) and
+# static analysis (Semgrep). The gate fails on any secret, an unexcepted Semgrep ERROR, or an
+# unexcepted Critical vulnerability that has a fix (security/policies/vulnerability-exceptions.json).
+#
+# Network use: Docker Hub images, PyPI/npm/PyTorch wheels, the pinned BGE-M3 revision from
+# Hugging Face (about 2.3 GB, one-time per run), the Grype vulnerability DB and the Semgrep
+# registry rules. No repository content, document or credential is sent to any service; no LLM
+# is called (LLM_ENABLED=false, ALLOW_EXTERNAL_LLM=false are the defaults).
+name: release-gate
+
+on:
+  push:
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      RAG_IMAGE_TAG: ci-${{ github.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # Gitleaks scans the full history
+          persist-credentials: false
+
+      - name: Generate throw-away development secrets (.env, never uploaded)
+        run: make env
+
+      - name: Release images from fresh bases
+        run: make release-build
+
+      - name: Start the stack (downloads and verifies the pinned model)
+        run: make up
+
+      - name: Seed synthetic documents and evaluation datasets
+        run: make seed
+
+      - name: Health
+        run: make health
+
+      - name: Release gate (tests, SBOM, vulnerability, secret and static scans)
+        run: make release-gate SBOM_IMAGES="askbase/api:$RAG_IMAGE_TAG askbase/worker:$RAG_IMAGE_TAG askbase/embedding:$RAG_IMAGE_TAG askbase/web:$RAG_IMAGE_TAG"
+
+      - name: Scan summary
+        if: always()
+        run: make security-report && cat security/vulnerability-reports/SUMMARY.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload SBOMs and reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: askbase-sbom-and-reports
+          path: |
+            security/sbom/
+            security/vulnerability-reports/
+            security/model-inventory.json
+          retention-days: 30
+
+      - name: Stop the stack (CI runner only)
+        if: always()
+        run: docker compose down

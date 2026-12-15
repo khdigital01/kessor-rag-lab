@@ -3,7 +3,9 @@
 import { useQuery } from "@tanstack/react-query";
 import { Badge, Card, ErrorState, KV, LoadingBlock, PageHeader, StatusPill, Table } from "@/components/ui";
 import { apiGet } from "@/lib/api";
+import { fmtDate, shortId } from "@/lib/format";
 import { useT } from "@/lib/i18n";
+import type { LlmSecuritySummary } from "@/lib/types";
 
 interface SecurityPosture {
   row_level_security: { tables: { table: string; enabled: boolean }[]; tables_without_rls: string[] };
@@ -61,6 +63,67 @@ export default function SecurityPage() {
           ]} />
         </Card>
       </div>
+      <LlmGateway />
     </div>
+  );
+}
+
+function LlmGateway() {
+  const q = useQuery({ queryKey: ["llm-security"], queryFn: () => apiGet<LlmSecuritySummary>("/llm/security-summary") });
+  if (q.isPending) return <LoadingBlock rows={4} />;
+  if (q.error) return <ErrorState error={q.error} onRetry={() => q.refetch()} />;
+  const d = q.data;
+  const c = d.configuration;
+  return (
+    <section className="space-y-3" data-testid="llm-gateway">
+      <h2 className="text-lg font-semibold">LLM security gateway</h2>
+      <div className="grid gap-5 lg:grid-cols-2">
+        <Card title="Configuration">
+          <KV items={[
+            ["Answer generation", c.llm_enabled ? <StatusPill key="e" status="pending" label="enabled" /> : <StatusPill key="e" status="ok" label="disabled (retrieval only)" />],
+            ["Default mode", c.default_mode],
+            ["External models", c.allow_external_llm ? <StatusPill key="x" status="error" label="allowed by configuration" /> : <StatusPill key="x" status="ok" label="blocked" />],
+            ...c.modes.map((m) => [m.mode, m.mode === "retrieval_only" ? "always available" : m.available ? `${m.provider?.model} (${m.destination})` : m.reason ?? "unavailable"] as [string, string]),
+            ["Fallback", c.fallback],
+          ]} />
+        </Card>
+        <Card title="Classification policy">
+          <Table>
+            <thead><tr><th>Classification</th><th>Local model</th><th>External model</th></tr></thead>
+            <tbody>{Object.entries(d.policy_matrix).map(([k, v]) => <tr key={k}><td>{k}</td><td>{v.local}</td><td>{v.external}</td></tr>)}</tbody>
+          </Table>
+        </Card>
+        <Card title="Requests (last 30 days)">
+          <KV items={[
+            ["External transmissions", d.external_transmissions],
+            ["Test mock provider requests", d.mock_provider_requests ?? 0],
+            ["Blocked by policy", d.blocked_requests],
+            ["Redactions", Object.keys(d.redaction_events).length ? Object.entries(d.redaction_events).map(([k, v]) => `${k} ×${v}`).join(", ") : "none"],
+            ["Prompt-injection flags", d.injection_flags],
+          ]} />
+          {d.requests.length > 0 && (
+            <Table className="mt-2">
+              <thead><tr><th>Kind</th><th>Mode</th><th>Status</th><th>Decision</th><th>Count</th></tr></thead>
+              <tbody>{d.requests.map((r, i) => <tr key={i}><td>{r.kind}</td><td>{r.mode}</td><td>{r.status}</td><td>{r.decision}</td><td className="tabular-nums">{r.count}</td></tr>)}</tbody>
+            </Table>
+          )}
+          <p className="mt-2 text-xs text-muted">{d.note}</p>
+        </Card>
+        <Card title="Model inventory">
+          <Table>
+            <thead><tr><th>Model</th><th>Type</th><th>Revision / endpoint</th><th>Status</th></tr></thead>
+            <tbody>{d.model_inventory.map((m) => <tr key={`${m.role}-${m.name}`}><td>{m.name}</td><td>{m.type}{m.license ? ` · ${m.license}` : ""}</td><td><code className="text-xs">{m.revision ? m.revision.slice(0, 12) : m.endpoint ?? "—"}</code></td><td>{m.status}</td></tr>)}</tbody>
+          </Table>
+        </Card>
+      </div>
+      {d.recent_denied.length > 0 && (
+        <Card title="Recently blocked requests">
+          <Table>
+            <thead><tr><th>When</th><th>Request</th><th>Mode</th><th>Classification</th><th>Reasons</th></tr></thead>
+            <tbody>{d.recent_denied.map((r) => <tr key={r.request_id}><td>{fmtDate(r.created_at)}</td><td><code>{shortId(r.request_id)}</code></td><td>{r.mode}</td><td>{r.classification}</td><td className="text-xs">{r.reasons.join("; ")}</td></tr>)}</tbody>
+          </Table>
+        </Card>
+      )}
+    </section>
   );
 }

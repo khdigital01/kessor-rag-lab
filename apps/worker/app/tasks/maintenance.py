@@ -101,6 +101,8 @@ def retention_cleanup() -> None:
     for org in _org_ids():
         with org_session(org) as s:
             s.execute(delete(SearchTestRun).where(SearchTestRun.created_at < cutoff, SearchTestRun.evaluation_run_id.is_(None)))
+            # Chat / prompt-preview traces follow the search-log retention (the audit event stays longer).
+            s.execute(text("DELETE FROM rag_requests WHERE created_at < :cutoff"), {"cutoff": cutoff})
             s.execute(delete(ChunkSet).where(ChunkSet.status == "discarded", ChunkSet.updated_at < draft_cutoff))
     with plain_session() as s:
         n = s.execute(text("SELECT purge_audit_events(:d)"), {"d": settings.audit_retention_days}).scalar()

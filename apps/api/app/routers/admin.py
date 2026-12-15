@@ -236,7 +236,11 @@ def security(ctx: RequestCtx = Depends(require_any("system.configure", "audit.re
         "connectors": {"allowed_hosts": [h for h in s.connector_allowed_hosts.split(",") if h],
                        "allow_private_networks": s.connector_allow_private_networks},
         "sessions": {"cookie_secure": s.cookie_secure, "ttl_s": s.session_ttl_s, "idle_s": s.session_idle_s},
-        "external_ai_apis": "none", "llm": "not deployed (Phase 1)",
+        "external_ai_apis": ("enabled: approved, redacted PUBLIC content may be sent to "
+                             f"{s.external_llm_base_url} ({s.external_llm_model or 'model not set'})"
+                             if s.llm_enabled and s.allow_external_llm else "none (ALLOW_EXTERNAL_LLM=false)"),
+        "llm": (f"enabled, default mode {s.llm_mode}" + (f"; local model {s.local_llm_model}" if s.local_llm_model else "")
+                if s.llm_enabled else "disabled (LLM_ENABLED=false): retrieval only"),
         "retention": {"document_purge_after_days": s.document_purge_after_days, "search_log_days": s.search_log_retention_days,
                       "audit_days": s.audit_retention_days},
     }
@@ -247,7 +251,13 @@ def system_info(ctx: RequestCtx = Depends(require("system.configure"))) -> dict:
     s = get_settings()
     db = ctx.db.execute(text("""SELECT version() AS pg, (SELECT extversion FROM pg_extension WHERE extname='vector') AS vector,
                                 pg_size_pretty(pg_database_size(current_database())) AS db_size,
-                                pg_size_pretty(pg_total_relation_size('chunk_embeddings')) AS vectors_size""")).one()
+                                pg_size_pretty(pg_total_relation_size('chunk_embeddings')) AS vectors_size,
+                                pg_database_size(current_database()) AS db_bytes,
+                                pg_total_relation_size('chunk_embeddings') AS embeddings_total_bytes,
+                                pg_relation_size('chunk_embeddings_hnsw_cosine') AS hnsw_index_bytes,
+                                pg_relation_size('chunk_revisions_tsv') AS fts_index_bytes,
+                                pg_relation_size('chunk_revisions_identifiers') AS identifier_index_bytes,
+                                (SELECT count(*) FROM chunk_embeddings) AS vector_rows""")).one()
     try:
         model = get_embedding_client().models()
     except Exception:  # noqa: BLE001
@@ -255,6 +265,15 @@ def system_info(ctx: RequestCtx = Depends(require("system.configure"))) -> dict:
     return {
         "environment": s.environment, "public_base_url": s.public_base_url,
         "postgres": db.pg.split(",")[0], "pgvector": db.vector, "database_size": db.db_size, "vector_index_size": db.vectors_size,
+        "storage": {
+            "measured": {"database_bytes": db.db_bytes, "chunk_embeddings_total_bytes": db.embeddings_total_bytes,
+                         "hnsw_index_bytes": db.hnsw_index_bytes, "fts_gin_index_bytes": db.fts_index_bytes,
+                         "identifier_gin_index_bytes": db.identifier_index_bytes},
+            "vector_rows_in_this_organization": db.vector_rows,
+            "estimated_raw_vector_bytes": db.vector_rows * 1024 * 4,
+            "note": "Measured sizes cover the whole database (all organizations, including old revisions). "
+                    "The raw estimate is 1,024 x 4 bytes per vector visible to you.",
+        },
         "embedding_model": model, "queues": {q: get_broker_redis().llen(q) for q in ("ingest", "embed", "maintenance")},
         "search_defaults": {"vector_candidates": s.search_vector_candidates, "keyword_candidates": s.search_keyword_candidates,
                             "final_k": s.search_final_k, "rrf_k": s.search_rrf_k, "hnsw_ef_search": s.hnsw_ef_search},

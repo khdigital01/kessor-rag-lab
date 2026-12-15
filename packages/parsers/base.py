@@ -20,6 +20,7 @@ class ParseOptions:
     ocr_languages: str = "eng+khm"
     max_pdf_pages: int = 1000
     max_ocr_pages: int = 50
+    strip_repeated_lines: bool = True  # PDF: drop page headers/footers repeated on most pages
     max_spreadsheet_cells: int = 500_000
     rows_per_table_block: int = 200
     json_field_map: dict[str, str] = field(default_factory=dict)

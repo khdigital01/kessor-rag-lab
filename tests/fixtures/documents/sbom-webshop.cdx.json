@@ -1,0 +1,78 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:3e671687-395b-41f5-a30f-a58921a69b79",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-01T00:00:00Z",
+    "component": {
+      "type": "application",
+      "name": "webshop",
+      "version": "2.3.1",
+      "description": "SYNTHETIC application used by the AskBase lab. Not a real product.",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1a8a516855256a19185abf465020df03f5dcca7ca58bc8cfff333934e63facec"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "log4j-core",
+      "group": "org.apache.logging.log4j",
+      "version": "2.14.1",
+      "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1"
+    },
+    {
+      "type": "library",
+      "name": "jackson-databind",
+      "group": "com.fasterxml.jackson.core",
+      "version": "2.17.2",
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.17.2"
+    },
+    {
+      "type": "library",
+      "name": "xz-utils",
+      "version": "5.6.0",
+      "purl": "pkg:deb/debian/xz-utils@5.6.0"
+    },
+    {
+      "type": "library",
+      "name": "openssl",
+      "version": "1.0.1f",
+      "purl": "pkg:generic/openssl@1.0.1f"
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "id": "CVE-2021-44228",
+      "affects": [
+        {
+          "ref": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1"
+        }
+      ],
+      "recommendation": "Upgrade log4j-core to 2.17.1 or later."
+    },
+    {
+      "id": "CVE-2024-3094",
+      "affects": [
+        {
+          "ref": "pkg:deb/debian/xz-utils@5.6.0"
+        }
+      ],
+      "recommendation": "Replace xz-utils 5.6.0 with a version outside 5.6.0-5.6.1."
+    },
+    {
+      "id": "CVE-2014-0160",
+      "affects": [
+        {
+          "ref": "pkg:generic/openssl@1.0.1f"
+        }
+      ],
+      "recommendation": "Upgrade OpenSSL to 1.0.1g or later and replace keys."
+    }
+  ]
+}

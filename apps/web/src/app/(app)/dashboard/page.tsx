@@ -3,7 +3,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { FileText, Search } from "lucide-react";
 import Link from "next/link";
-import { Card, EmptyState, ErrorState, LoadingBlock, PageHeader, ProgressBar, StatTile, StatusPill } from "@/components/ui";
+import { Card, EmptyState, ErrorState, KV, LoadingBlock, PageHeader, ProgressBar, StatTile, StatusPill } from "@/components/ui";
 import { apiGet } from "@/lib/api";
 import { fmtBytes, fmtDate, fmtMs, fmtNumber, fmtPct } from "@/lib/format";
 import { useT } from "@/lib/i18n";
@@ -82,6 +82,34 @@ export default function DashboardPage() {
               <HealthRow key={n} name={n} check={s.health[n]} />
             ))}
           </ul>
+        </Card>
+      </div>
+      <div className="grid gap-5 lg:grid-cols-2">
+        <Card title={t("Tokens and storage")} testId="dashboard-storage">
+          <KV items={[
+            [t("Searchable tokens"), s.searchable_tokens !== undefined ? `${fmtNumber(s.searchable_tokens)} (BGE-M3, actual)` : "—"],
+            [t("Embeddings"), fmtNumber(s.vector_count)],
+            [t("Vector storage"), s.vector_storage ? `${fmtBytes(s.vector_storage.raw_float32_bytes)} raw float32 · ${fmtBytes(s.vector_storage.pgvector_logical_bytes)} pgvector values (estimates)` : "—"],
+            ...(s.storage ? ([
+              [t("Database size"), `${fmtBytes(s.storage.database_bytes)} (measured, all organizations)`],
+              ["chunk_embeddings", `${fmtBytes(s.storage.embeddings_table_bytes)} table + TOAST + indexes`],
+              ["HNSW / FTS / identifiers", `${fmtBytes(s.storage.hnsw_index_bytes)} / ${fmtBytes(s.storage.fulltext_index_bytes)} / ${fmtBytes(s.storage.identifier_index_bytes)}`],
+            ] as [string, string][]) : []),
+          ]} />
+        </Card>
+        <Card title={t("Answers and security (30 days)")} testId="dashboard-llm">
+          {s.llm_usage ? (
+            <KV items={[
+              [t("Scope"), s.llm_usage.scope],
+              [t("Ask requests"), `${fmtNumber(s.llm_usage.requests)} · retrieval-only ${s.llm_usage.by_mode.retrieval_only ?? 0} · local ${s.llm_usage.by_mode.local_llm ?? 0} · external ${s.llm_usage.by_mode.external_llm ?? 0}`],
+              [t("Denied by policy"), fmtNumber(s.llm_usage.denied)],
+              [t("External transmissions"), `${fmtNumber(s.llm_usage.external_transmissions)}${s.llm_usage.mock_provider_requests ? ` (test mock provider: ${s.llm_usage.mock_provider_requests})` : ""}`],
+              ...(s.security_events ? ([
+                [t("Denied actions"), fmtNumber(s.security_events.denied_actions)],
+                [t("Malware quarantined"), fmtNumber(s.security_events.malware_quarantined)],
+              ] as [string, string][]) : []),
+            ]} />
+          ) : <EmptyState title={t("No data yet")} />}
         </Card>
       </div>
       <div className="grid gap-5 lg:grid-cols-2">

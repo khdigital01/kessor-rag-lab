@@ -23,6 +23,7 @@ from sqlalchemy.orm import Session
 from chunking.engine import ChunkingResult, embedding_text
 from chunking.strategies import ChunkDraft
 
+from .identifiers import index_values as identifier_index_values
 from .models import (
     ChunkEmbedding,
     ChunkRevision,
@@ -66,7 +67,7 @@ def _new_revision(chunk: DocumentChunk, number: int, content: str, prefix: str, 
         content=content, context_prefix=prefix, heading=chunk.heading,
         content_checksum=content_checksum(embed_input(prefix, content)),
         token_count=counter.count(content), char_count=len(content), change_type=change_type, reason=reason,
-        keyword_aux=keyword_aux(content), created_by=user_id,
+        keyword_aux=keyword_aux(content), identifiers=identifier_index_values(content), created_by=user_id,
     )
 
 

@@ -1,0 +1,26 @@
+# Gitleaks configuration for AskBase (used by `make secrets-scan` and the release gate).
+title = "AskBase"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Intentional FAKE credentials that test sensitive-data detection and LLM redaction"
+paths = [
+  '''tests/unit/test_parsers\.py''',
+  '''tests/unit/test_security_controls\.py''',
+  '''tests/unit/test_llm_gateway\.py''',
+  '''tests/security/test_llm_gateway_live\.py''',
+]
+
+[[allowlists]]
+description = "Git-ignored local secrets and generated files (only seen by directory scans, never committed)"
+paths = [
+  '''(^|/)\.env$''',
+  '''(^|/)secrets/''',
+  '''(^|/)backups/''',
+  '''node_modules/''',
+  '''(^|/)\.next/''',
+  '''tests/e2e/(test-results|playwright-report)/''',
+  '''security/(sbom|vulnerability-reports)/''',
+]

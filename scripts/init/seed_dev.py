@@ -38,6 +38,53 @@ DOCS = [
     ("vps-guide-khmer.md", "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)", "internal"),
     ("firewall-ports.xlsx", "ExampleCloud Firewall Port Reference (synthetic)", "internal"),
     ("vps-plans.csv", "ExampleCloud VPS Plans (synthetic)", "public"),
+    # Lab fixtures (make lab-fixtures): MySQL, Khmer MySQL, CVE notes, SBOM.
+    ("mysql-troubleshooting.pdf", "ExampleCloud MySQL Troubleshooting Runbook (synthetic)", "internal"),
+    ("mysql-guide-khmer.md", "មគ្គុទ្ទេសក៍ MySQL - Khmer MySQL guide (synthetic)", "internal"),
+    ("security-advisories.md", "ExampleCloud Security Advisory Notes (synthetic context)", "internal"),
+    ("sbom-webshop.cdx.json", "Webshop SBOM, CycloneDX (synthetic)", "internal"),
+]
+
+# Kept in its own knowledge base so normal searches are not polluted by the malicious sample.
+INJECTION_KB = "Prompt-injection lab (synthetic)"
+INJECTION_DOCS = [("prompt-injection-sample.md", "Customer FAQ with injected instructions (synthetic)", "internal")]
+
+MYSQL = "ExampleCloud MySQL Troubleshooting Runbook (synthetic)"
+MYSQL_KM = "មគ្គុទ្ទេសក៍ MySQL - Khmer MySQL guide (synthetic)"
+ADV = "ExampleCloud Security Advisory Notes (synthetic context)"
+SBOM = "Webshop SBOM, CycloneDX (synthetic)"
+
+# Hybrid-search benchmark: exact identifiers, synonyms, Khmer and cross-language queries.
+# Section None = the whole document is relevant (used for the SBOM, which has no headings).
+EVAL2_NAME = "AskBase hybrid search benchmark v1"
+EVAL2 = [
+    # exact identifiers (keyword search should excel)
+    ("CVE-2021-44228", "en", "exact-cve", [(ADV, "CVE-2021-44228", 3), (SBOM, None, 2)]),
+    ("CVE-2024-3094", "en", "exact-cve", [(ADV, "CVE-2024-3094", 3), (SBOM, None, 2)]),
+    ("CVE-2014-0160", "en", "exact-cve", [(ADV, "CVE-2014-0160", 3), (SBOM, None, 2)]),
+    ("ERROR 2003 (HY000)", "en", "exact-error", [(MYSQL, "Connection Refused", 3), (MYSQL_KM, "បដិសេធការតភ្ជាប់", 2)]),
+    ("ERROR 1045", "en", "exact-error", [(MYSQL, "Access Denied", 3), (MYSQL_KM, "Access denied", 2)]),
+    ("ERROR 1040 too many connections", "en", "exact-error", [(MYSQL, "Too Many Connections", 3), (MYSQL_KM, "ច្រើនពេក", 2)]),
+    ("10.40.8.15", "en", "exact-ip", [(ADV, "CVE-2024-3094", 3)]),
+    ("openssl 1.0.1f", "en", "exact-version", [(ADV, "CVE-2014-0160", 3), (SBOM, None, 2)]),
+    ("log4j-core 2.14.1", "en", "exact-version", [(SBOM, None, 3), (ADV, "CVE-2021-44228", 3)]),
+    ("pkg:deb/debian/xz-utils@5.6.0", "en", "exact-purl", [(SBOM, None, 3), (ADV, "CVE-2024-3094", 3)]),
+    ("MySQL 8.0.36 upgrade", "en", "exact-version", [(MYSQL, "Upgrades", 3)]),
+    # synonyms (semantic search should excel)
+    ("MySQL refuses", "en", "synonym", [(MYSQL, "Connection Refused", 3), (MYSQL_KM, "បដិសេធការតភ្ជាប់", 2)]),
+    ("MySQL refuses connections", "en", "synonym", [(MYSQL, "Connection Refused", 3), (MYSQL_KM, "បដិសេធការតភ្ជាប់", 2)]),
+    ("Cannot connect to database server", "en", "synonym", [(MYSQL, "Connection Refused", 3), (MYSQL_KM, "បដិសេធការតភ្ជាប់", 2)]),
+    ("Database connection rejected", "en", "synonym", [(MYSQL, "Connection Refused", 3), (MYSQL_KM, "បដិសេធការតភ្ជាប់", 2)]),
+    ("the database says it has too many clients", "en", "synonym", [(MYSQL, "Too Many Connections", 3), (MYSQL_KM, "ច្រើនពេក", 2)]),
+    ("read replica returns stale data", "en", "synonym", [(MYSQL, "Replication", 3)]),
+    ("backdoor in a compression library", "en", "synonym-cve", [(ADV, "CVE-2024-3094", 3)]),
+    ("remote code execution in a Java logging library", "en", "synonym-cve", [(ADV, "CVE-2021-44228", 3), (SBOM, None, 1)]),
+    ("which components in the webshop SBOM are vulnerable?", "en", "sbom", [(SBOM, None, 3), (ADV, "SBOM", 2)]),
+    # Khmer and cross-language
+    ("MySQL បដិសេធការតភ្ជាប់", "mixed", "khmer", [(MYSQL_KM, "បដិសេធការតភ្ជាប់", 3), (MYSQL, "Connection Refused", 2)]),
+    ("មិនអាចភ្ជាប់ទៅមូលដ្ឋានទិន្នន័យបានទេ", "km", "khmer", [(MYSQL_KM, "បដិសេធការតភ្ជាប់", 3), (MYSQL, "Connection Refused", 2)]),
+    ("ការតភ្ជាប់ច្រើនពេក", "km", "khmer", [(MYSQL_KM, "ច្រើនពេក", 3), (MYSQL, "Too Many Connections", 2)]),
+    ("ពាក្យសម្ងាត់ MySQL មិនត្រឹមត្រូវ", "mixed", "khmer", [(MYSQL_KM, "Access denied", 3), (MYSQL, "Access Denied", 2)]),
 ]
 
 # (query, language, category, [(document title, section heading substring, grade)])
@@ -135,21 +182,23 @@ def wait_indexed(c: httpx.Client, doc_ids: list[str], timeout_s: int = 900) -> d
     return status
 
 
-def main() -> int:
-    if not PASSWORD:
-        print("RAG_DEV_USER_PASSWORD is not set", file=sys.stderr)
-        return 1
-    c = client()
+def ensure_kb(c: httpx.Client, name: str, description: str) -> dict:
     kbs = c.get("/api/v1/knowledge-bases", params={"q": "synthetic"}).json()["items"]
-    kb = next((k for k in kbs if k["name"] == KB_NAME), None)
+    kb = next((k for k in kbs if k["name"] == name), None)
     if kb is None:
         kb = c.post("/api/v1/knowledge-bases", json={
-            "name": KB_NAME, "description": "Synthetic sample support knowledge for development and evaluation.",
+            "name": name, "description": description,
             "default_classification": "internal", "visibility": "organization", "auto_publish": True}).json()
         print(f"created knowledge base {kb['id']}")
-    ids: dict[str, str] = {}
-    for fname, title, classification in DOCS:
+    return kb
+
+
+def upload(c: httpx.Client, kb: dict, docs: list[tuple[str, str, str]], ids: dict[str, str]) -> None:
+    for fname, title, classification in docs:
         path = FIXTURES / fname
+        if not path.exists():
+            print(f"missing fixture {fname} (run `make lab-fixtures`); skipped")
+            continue
         with path.open("rb") as fh:
             r = c.post("/api/v1/documents/upload", files={"file": (fname, fh)},
                        data={"kb_id": kb["id"], "title": title, "classification": classification})
@@ -160,6 +209,30 @@ def main() -> int:
             r.raise_for_status()
             ids[title] = str(r.json()["document"]["id"])
             print(f"uploaded: {fname}")
+
+
+def judgments(targets: list[tuple[str, str | None, int]], ids: dict[str, str]) -> list[dict]:
+    out = []
+    for title, section, grade in targets:
+        if title not in ids:
+            continue
+        if section is None:
+            out.append({"target_type": "document", "document_id": ids[title], "grade": grade})
+        else:
+            out.append({"target_type": "section", "document_id": ids[title], "section_match": section, "grade": grade})
+    return out
+
+
+def main() -> int:
+    if not PASSWORD:
+        print("RAG_DEV_USER_PASSWORD is not set", file=sys.stderr)
+        return 1
+    c = client()
+    kb = ensure_kb(c, KB_NAME, "Synthetic sample support knowledge for development and evaluation.")
+    ids: dict[str, str] = {}
+    upload(c, kb, DOCS, ids)
+    inj_kb = ensure_kb(c, INJECTION_KB, "SYNTHETIC documents with malicious instructions for the prompt-injection lab.")
+    upload(c, inj_kb, INJECTION_DOCS, ids)
     status = wait_indexed(c, list(ids.values()))
     for title, d in ids.items():
         print(f"  {status.get(d):16s} {title}")
@@ -179,16 +252,23 @@ def main() -> int:
     name = "AskBase synthetic retrieval set v1"
     existing = [d for d in c.get("/api/v1/evaluations").json() if d["name"] == name]
     if not existing:
-        queries = []
-        for q, lang, cat, targets in EVAL:
-            judg = [{"target_type": "section", "document_id": ids[t], "section_match": sec, "grade": g} for t, sec, g in targets if t in ids]
-            queries.append({"query_text": q, "language": lang, "category": cat, "judgments": judg,
-                            "expected_document_ids": sorted({ids[t] for t, _, _ in targets if t in ids})})
+        queries = [{"query_text": q, "language": lang, "category": cat, "judgments": judgments(targets, ids),
+                    "expected_document_ids": sorted({ids[t] for t, _, _ in targets if t in ids})} for q, lang, cat, targets in EVAL]
         r = c.post("/api/v1/evaluations", json={"name": name, "kb_id": kb["id"], "is_synthetic": True, "queries": queries,
                                                 "description": "SYNTHETIC queries for VPS, SSH, disk, VPC, Kubernetes, WAF, DDoS, S3, "
                                                                "Khmer and mixed Khmer/English retrieval. Not production data."})
         r.raise_for_status()
         print(f"evaluation dataset created with {len(queries)} queries")
+    if all(t in ids for t in (MYSQL, MYSQL_KM, ADV, SBOM)) and not [d for d in c.get("/api/v1/evaluations").json()
+                                                                   if d["name"] == EVAL2_NAME]:
+        queries = [{"query_text": q, "language": lang, "category": cat, "judgments": judgments(targets, ids),
+                    "expected_document_ids": sorted({ids[t] for t, _, _ in targets if t in ids})} for q, lang, cat, targets in EVAL2]
+        r = c.post("/api/v1/evaluations", json={"name": EVAL2_NAME, "kb_id": kb["id"], "is_synthetic": True, "queries": queries,
+                                                "description": "SYNTHETIC hybrid-search benchmark: exact CVE IDs, IPs, versions, "
+                                                               "package URLs and MySQL error codes; synonyms; Khmer and mixed "
+                                                               "Khmer/English queries. Not production data."})
+        r.raise_for_status()
+        print(f"benchmark dataset created with {len(queries)} queries")
     print(json.dumps({"knowledge_base_id": kb["id"], "documents": len(ids)}))
     return 0
 

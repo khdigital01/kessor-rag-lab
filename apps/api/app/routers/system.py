@@ -6,6 +6,7 @@ import time
 import uuid
 
 from fastapi import APIRouter, Depends, Query, Request
+from fastapi.responses import JSONResponse
 from sqlalchemy import func, select, text
 
 from shared.config import get_settings
@@ -74,6 +75,20 @@ def health_checks() -> dict:
     return checks
 
 
+@router.get("/api/v1/ready", summary="Readiness: database, embedding model and tokenizer can serve searches")
+def ready() -> JSONResponse:
+    """Unauthenticated readiness probe. Returns only ok/error per dependency, never details."""
+    from shared.tokenizer import get_token_counter
+
+    checks = {
+        "database": _check(_db)["status"],
+        "embedding": _check(lambda: _embedding_ready(get_embedding_client()))["status"],
+        "tokenizer": _check(lambda: {"revision": bool(get_token_counter().revision)})["status"],
+    }
+    ok = all(v == "ok" for v in checks.values())
+    return JSONResponse(status_code=200 if ok else 503, content={"status": "ready" if ok else "not_ready", "checks": checks})
+
+
 @router.get("/api/v1/health", summary="Service health (details for signed-in users)")
 def health(request: Request) -> dict:
     try:
@@ -115,6 +130,44 @@ def stats(ctx: RequestCtx = Depends(require("knowledge.read"))) -> dict:
         JOIN documents d ON d.id = c.document_id AND d.deleted_at IS NULL
     """)).one()
     vectors = db.execute(text("SELECT count(*) FROM chunk_embeddings")).scalar()
+    # Actual BGE-M3 tokens of the searchable (published) chunk revisions the caller can see.
+    searchable_tokens = db.execute(text("""
+        SELECT coalesce(sum(r.token_count), 0) FROM document_chunks c
+        JOIN chunk_revisions r ON r.id = c.published_revision_id
+        JOIN documents d ON d.id = c.document_id AND d.deleted_at IS NULL
+        WHERE c.chunk_role <> 'parent'""")).scalar()
+    perms = ctx.principal.permissions
+    # LLM usage: own requests, or the whole organization for auditors. Counts only, never questions.
+    org_scope = "audit.read" in perms
+    llm_rows = db.execute(text("""
+        SELECT mode, status, external_transmission, coalesce(provider, '') = 'mock' AS mock, count(*) AS n
+        FROM rag_requests WHERE created_at > now() - interval '30 days' AND (:org OR user_id = :u)
+        GROUP BY 1, 2, 3, 4"""), {"org": org_scope, "u": ctx.user_id}).all()
+    llm_usage = {"scope": "organization" if org_scope else "own requests", "days": 30,
+                 "requests": sum(x.n for x in llm_rows),
+                 "by_mode": {m: sum(x.n for x in llm_rows if x.mode == m) for m in ("retrieval_only", "local_llm", "external_llm")},
+                 "denied": sum(x.n for x in llm_rows if x.status == "denied"),
+                 "external_transmissions": sum(x.n for x in llm_rows if x.external_transmission and not x.mock),
+                 "mock_provider_requests": sum(x.n for x in llm_rows if x.mock)}
+    security_events = None
+    if org_scope:
+        se = db.execute(text("""
+            SELECT count(*) FILTER (WHERE outcome = 'denied') AS denied,
+                   count(*) FILTER (WHERE action LIKE 'llm.%' AND outcome = 'denied') AS llm_denied,
+                   count(*) FILTER (WHERE action LIKE 'document.quarantine%') AS quarantined
+            FROM audit_events WHERE created_at > now() - interval '30 days'""")).one()
+        security_events = {"days": 30, "denied_actions": se.denied, "llm_requests_denied": se.llm_denied,
+                           "malware_quarantined": se.quarantined}
+    storage = None
+    if "system.configure" in perms:
+        # Database-wide physical sizes (all organizations), so only for platform operators.
+        s = db.execute(text("""
+            SELECT pg_database_size(current_database()) AS database_bytes,
+                   pg_total_relation_size('chunk_embeddings') AS embeddings_table_bytes,
+                   pg_relation_size('chunk_embeddings_hnsw_cosine') AS hnsw_index_bytes,
+                   pg_relation_size('chunk_revisions_tsv') AS fulltext_index_bytes,
+                   pg_relation_size('chunk_revisions_identifiers') AS identifier_index_bytes""")).one()
+        storage = {**dict(s._mapping), "scope": "whole database, all organizations (measured)"}
     jobs = dict(db.execute(text("SELECT status, count(*) FROM ingestion_jobs WHERE created_at > now() - interval '30 days' GROUP BY status")).all())
     recent_searches = db.execute(text("""
         SELECT id, query_text, method, result_count, latency_ms, created_at FROM search_test_runs
@@ -135,6 +188,10 @@ def stats(ctx: RequestCtx = Depends(require("knowledge.read"))) -> dict:
         "searchable_chunks": c.searchable_chunks, "pending_review": c.pending_review,
         "failed_jobs": jobs.get("failed", 0), "running_jobs": jobs.get("running", 0), "queued_jobs": jobs.get("queued", 0),
         "vector_count": vectors, "vector_storage_bytes_estimate": vector_bytes,
+        "searchable_tokens": int(searchable_tokens),
+        "vector_storage": {"raw_float32_bytes": int(vectors) * 1024 * 4, "pgvector_logical_bytes": int(vectors) * (4 * 1024 + 8),
+                           "note": "Estimates: raw = dims x 4; pgvector value = 4 x dims + 8. Table, TOAST and index sizes are measured separately."},
+        "storage": storage, "llm_usage": llm_usage, "security_events": security_events,
         "pipeline": {
             "extraction_pct": round(100 * r.extracted_documents / docs, 1) if docs else 0.0,
             "chunking_pct": round(100 * r.chunked_documents / r.extracted_documents, 1) if r.extracted_documents else 0.0,

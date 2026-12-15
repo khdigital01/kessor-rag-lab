@@ -179,3 +179,32 @@ def test_delete_removes_from_search(mgr: Api, kb: dict):
     for method in ("vector", "keyword", "hybrid"):
         res = mgr.search(method, "load balancer health check sticky sessions TLS", kb_ids=[kb["id"]], top_k=10)
         assert not [x for x in res["results"] if x["document_id"] == doc["id"]], method
+
+
+IDENT_DOC = """# Synthetic Patch Note
+
+> SYNTHETIC test document.
+
+## Backdoored compression library
+
+Hosts running xz 5.6.0 are affected by CVE-2024-3094. The build server 10.91.7.23 pulled the
+package; clients then failed with ERROR 2003 when the database host was isolated.
+"""
+
+
+def test_worker_writes_exact_identifiers(mgr: Api, kb: dict):
+    """Regression: revisions written by the Celery worker must carry the derived identifiers
+    column, or exact CVE/IP/error-code matching silently degrades to plain full-text search."""
+    doc = mgr.ingest_and_publish(kb["id"], "patch-note.md", IDENT_DOC.encode(), title="Synthetic patch note")
+    with app_db() as conn, conn.cursor() as cur:
+        me = mgr.get("/api/v1/me").json()
+        set_ctx(cur, me["organization"]["id"], me["user"]["id"], "", 3)
+        cur.execute("""SELECT r.identifiers FROM document_chunks c JOIN chunk_revisions r ON r.id = c.published_revision_id
+                       JOIN documents d ON d.id = c.document_id WHERE d.id = %s""", (doc["id"],))
+        stored = {v for (vals,) in cur.fetchall() for v in vals}
+    assert {"cve-2024-3094", "10.91.7.23", "error 2003"} <= stored, stored
+    for query, value in (("CVE-2024-3094", "cve-2024-3094"), ("10.91.7.23", "10.91.7.23")):
+        res = mgr.search("keyword", query, kb_ids=[kb["id"]], record=False)
+        top = res["results"][0]
+        assert top["document_id"] == doc["id"]
+        assert value in [m["value"].lower() for m in top["matched_identifiers"]], top["matched_identifiers"]

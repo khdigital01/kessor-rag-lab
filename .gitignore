@@ -13,4 +13,11 @@ test-results/
 playwright-report/
 *.tsbuildinfo
 tests/evaluation/results/*.json
+tests/evaluation/results/*.jsonl
 !tests/evaluation/results/latest.json
+!tests/evaluation/results/benchmark-latest.json
+
+# Supply-chain scan outputs are regenerated for every release (make sbom / vuln-scan / secrets-scan / sast);
+# CI uploads them as artifacts. Only the human-readable summary is versioned.
+security/sbom/*.json
+security/vulnerability-reports/*.json

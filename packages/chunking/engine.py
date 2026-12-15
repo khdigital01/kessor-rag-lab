@@ -144,7 +144,11 @@ def compute_stats(doc: ExtractedDocument, chunks: list[ChunkDraft], cfg: Chunkin
         "median_tokens": statistics.median(tokens) if tokens else 0,
         "min_tokens": min(tokens) if tokens else 0,
         "max_tokens": max(tokens) if tokens else 0,
-        "total_chunk_tokens": sum(tokens),
+        "total_chunk_tokens": sum(tokens),  # includes text repeated by overlap
+        "overlap_token_excess": max(0, sum(tokens) - original_tokens),
+        # One 1024-d BGE-M3 vector per searchable chunk: raw float32 = 1024 x 4 bytes; pgvector value = 4 x 1024 + 8.
+        "vector_bytes_estimate": len(searchable) * 1024 * 4,
+        "pgvector_bytes_estimate": len(searchable) * (4 * 1024 + 8),
         "overlap_chars": overlap_chars,
         "overlap_pct": round(100 * overlap_chars / total_chars, 2),
         "coverage_pct": round(100 * covered / max(1, len(doc.text)), 2),

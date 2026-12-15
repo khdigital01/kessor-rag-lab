@@ -48,11 +48,18 @@ export function ResultCard({ r, model, compact, onError }: { r: SearchResult; mo
           </div>
         </div>
         <div className="grid grid-cols-3 gap-2 text-right text-[11px] tabular-nums" aria-label="Scores">
-          <div><div className="text-muted">vector</div><div className="font-medium" data-testid="score-vector">{fmtScore(r.vector_similarity)}</div>{r.vector_rank && <div className="text-muted">#{r.vector_rank}</div>}</div>
-          <div><div className="text-muted">keyword</div><div className="font-medium" data-testid="score-keyword">{fmtScore(r.keyword_score)}</div>{r.keyword_rank && <div className="text-muted">#{r.keyword_rank}</div>}</div>
-          <div><div className="text-muted">hybrid</div><div className="font-medium" data-testid="score-hybrid">{fmtScore(r.hybrid_score, 5)}</div></div>
+          <div title="Cosine similarity = 1 − cosine distance (local BGE-M3 vectors in pgvector)"><div className="text-muted">semantic</div><div className="font-medium" data-testid="score-vector">{fmtScore(r.vector_similarity)}</div>{r.vector_rank && <div className="text-muted">#{r.vector_rank}</div>}</div>
+          <div title="PostgreSQL ts_rank_cd + exact-identifier boost (lexical rank, not BM25)"><div className="text-muted">keyword</div><div className="font-medium" data-testid="score-keyword">{fmtScore(r.keyword_score)}</div>{r.keyword_rank && <div className="text-muted">#{r.keyword_rank}</div>}</div>
+          <div title="Reciprocal Rank Fusion: Σ 1/(k + rank)"><div className="text-muted">RRF</div><div className="font-medium" data-testid="score-hybrid">{fmtScore(r.hybrid_score, 5)}</div></div>
         </div>
       </header>
+      {(r.matched_identifiers?.length ?? 0) > 0 && (
+        <div className="mt-1.5 flex flex-wrap items-center gap-1 text-[11px]" data-testid="matched-identifiers">
+          <span className="text-muted">exact match:</span>
+          {r.matched_identifiers!.map((m) => <Badge key={`${m.kind}:${m.value}`} tone="success" title={m.kind}><code>{m.value}</code></Badge>)}
+        </div>
+      )}
+      {!compact && <WhySelected r={r} />}
       <p className={clsx("mt-2 whitespace-pre-wrap break-words text-[13px] leading-relaxed", !open && (compact ? "line-clamp-3" : "line-clamp-5"))} data-testid="result-content">{r.content}</p>
       {r.parent_context && open && (
         <details className="mt-2 rounded bg-subtle p-2 text-xs"><summary className="cursor-pointer">Parent context</summary><p className="mt-1 whitespace-pre-wrap">{r.parent_context.content}</p></details>
@@ -78,5 +85,30 @@ export function ResultCard({ r, model, compact, onError }: { r: SearchResult; mo
         </div>
       )}
     </article>
+  );
+}
+
+/** Explains the final rank with the measured values of this run (nothing here is synthetic). */
+function WhySelected({ r }: { r: SearchResult }) {
+  const sem = r.scores?.semantic;
+  const kw = r.scores?.keyword;
+  const rrf = r.scores?.rrf;
+  if (!sem && !kw) return null;
+  const parts: string[] = [];
+  if (sem) parts.push(`semantic rank #${sem.rank} (similarity ${sem.similarity.toFixed(4)}${sem.distance !== null ? `, distance ${sem.distance.toFixed(4)}` : ""})`);
+  else if (rrf) parts.push("not in the semantic candidates");
+  if (kw) parts.push(`keyword rank #${kw.rank} (ts_rank_cd ${kw.fts_rank.toFixed(4)}${kw.exact_matches ? ` + ${kw.exact_matches} exact identifier${kw.exact_matches > 1 ? "s" : ""}` : ""})`);
+  else if (rrf) parts.push("not in the keyword candidates (contributes 0)");
+  const contribs = rrf ? Object.entries(rrf.contributions) : [];
+  return (
+    <details className="mt-1.5 rounded bg-subtle px-2 py-1 text-[11px]" data-testid="why-selected">
+      <summary className="cursor-pointer text-muted">Why rank {r.final_rank ?? r.rank}?</summary>
+      <p className="mt-1">{parts.join(" · ")}</p>
+      {rrf && contribs.length > 0 && (
+        <p className="mt-0.5 font-mono tabular-nums">
+          RRF = {contribs.map(([list, c]) => `1/(k+${c.rank}) [${list}] = ${c.contribution.toFixed(5)}`).join(" + ")} = {rrf.score.toFixed(5)}
+        </p>
+      )}
+    </details>
   );
 }

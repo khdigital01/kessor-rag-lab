@@ -377,6 +377,7 @@ class ChunkRevision(Base):
     change_type: Mapped[str] = mapped_column(String)
     reason: Mapped[str | None] = mapped_column(Text)
     keyword_aux: Mapped[str] = mapped_column(Text, default="")
+    identifiers: Mapped[list[str]] = mapped_column(ARRAY(Text), default=list)
     created_by: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True))
     created_at: Mapped[datetime] = created()
 
@@ -625,3 +626,32 @@ class SystemSetting(Base):
     value: Mapped[dict[str, Any]] = jsonb()
     updated_by: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True))
     updated_at: Mapped[datetime] = updated()
+
+
+class RagRequest(Base):
+    """Chat / prompt-preview trace: operational metadata only (see migration 0006)."""
+    __tablename__ = "rag_requests"
+    id: Mapped[uuid.UUID] = pk()
+    org_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True))
+    user_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True))
+    kind: Mapped[str] = mapped_column(String)
+    mode: Mapped[str] = mapped_column(String)
+    search_mode: Mapped[str] = mapped_column(String)
+    destination: Mapped[str] = mapped_column(String)
+    provider: Mapped[str | None] = mapped_column(String)
+    model: Mapped[str | None] = mapped_column(String)
+    status: Mapped[str] = mapped_column(String)
+    policy_decision: Mapped[str | None] = mapped_column(String)
+    classification: Mapped[str | None] = mapped_column(String)
+    external_transmission: Mapped[bool] = mapped_column(Boolean, default=False)
+    question_sha256: Mapped[str] = mapped_column(String)
+    question_chars: Mapped[int] = mapped_column(Integer)
+    question_text: Mapped[str | None] = mapped_column(Text)
+    selected_chunk_ids: Mapped[list[uuid.UUID]] = mapped_column(ARRAY(UUID(as_uuid=True)), default=list)
+    excluded: Mapped[list[dict[str, Any]]] = mapped_column(JSONB, default=list)
+    gateway: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict)
+    stages: Mapped[list[dict[str, Any]]] = mapped_column(JSONB, default=list)
+    usage: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict)
+    latency_ms: Mapped[float | None] = mapped_column(Float)
+    error_code: Mapped[str | None] = mapped_column(String)
+    created_at: Mapped[datetime] = created()

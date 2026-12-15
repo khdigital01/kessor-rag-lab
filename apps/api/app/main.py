@@ -10,7 +10,7 @@ from shared.logging_setup import configure_logging
 
 from .errors import ErrorResponse, install_error_handlers
 from .observability import install_observability
-from .routers import admin, auth, chunking, chunks, documents, evaluations, knowledge_bases, operations, search, system
+from .routers import admin, auth, chunking, chunks, documents, evaluations, knowledge_bases, lab, llm, operations, search, system
 
 settings = get_settings()
 configure_logging(settings.service_name, settings.log_level)
@@ -20,8 +20,9 @@ app = FastAPI(
     version="1.0.0",
     description=(
         "Private knowledge processing and retrieval for your organization. Phase 1 covers ingestion, "
-        "chunking, local embeddings, pgvector storage, vector/keyword/hybrid search and retrieval evaluation. "
-        "No generative model is used. Authenticate with the browser session cookie (local sign-in or single sign-on) or an OIDC bearer token."
+        "chunking, local embeddings, pgvector storage, semantic/keyword/hybrid search and retrieval evaluation. "
+        "Phase 2 adds an optional, policy-gated answer step (retrieval_only by default; local or external models only "
+        "when an administrator enables them). Authenticate with the browser session cookie (local sign-in or single sign-on) or an OIDC bearer token."
     ),
     docs_url="/api/docs",
     redoc_url=None,
@@ -31,7 +32,7 @@ app = FastAPI(
 install_observability(app)
 install_error_handlers(app)
 
-for r in (auth, knowledge_bases, documents, chunking, chunks, search, evaluations, operations, system, admin):
+for r in (auth, knowledge_bases, documents, chunking, chunks, search, lab, llm, evaluations, operations, system, admin):
     app.include_router(r.router)
 
 

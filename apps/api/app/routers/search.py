@@ -18,10 +18,19 @@ from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 
 from retrieval.context import build_context_package
-from retrieval.search import SearchFilters, SearchParams, fetch_parent_context, hybrid_merge, keyword_search, vector_search
+from retrieval.search import (
+    KEYWORD_SCORE_TYPE,
+    SearchFilters,
+    SearchParams,
+    fetch_parent_context,
+    hybrid_merge,
+    keyword_search,
+    vector_search,
+)
 from security.file_validation import neutralize_spreadsheet_formula
 from shared.config import get_settings
 from shared.embeddings_client import EmbeddingServiceError, get_embedding_client
+from shared.identifiers import query_identifiers
 from shared.models import (
     EmbeddingModel,
     EvaluationDataset,
@@ -40,7 +49,20 @@ from ..observability import SEARCH_LATENCY, SEARCH_RESULTS
 from .chunking import _counter
 
 router = APIRouter(prefix="/api/v1/search", tags=["search"])
-Method = Literal["vector", "keyword", "hybrid"]
+Method = Literal["semantic", "vector", "keyword", "hybrid"]  # "vector" is the original name of "semantic"
+
+
+def canonical(method: str) -> str:
+    """Internal and stored method name ("semantic" is stored as "vector" for compatibility)."""
+    return "vector" if method in ("vector", "semantic") else method
+
+
+def mode_name(method: str) -> str:
+    return "semantic" if method in ("vector", "semantic") else method
+
+
+def _s():  # noqa: ANN202 - settings shortcut for default factories
+    return get_settings()
 
 
 class SearchRequest(BaseModel):
@@ -53,10 +75,13 @@ class SearchRequest(BaseModel):
     metadata: dict[str, Any] = Field(default_factory=dict)
     chunk_set_ids: list[uuid.UUID] = Field(default_factory=list, max_length=10,
                                            description="Experiment scope: search approved chunks of these sets instead of the published versions")
-    top_k: int = Field(10, ge=1, le=50)
-    vector_candidates: int = Field(30, ge=1, le=200)
-    keyword_candidates: int = Field(30, ge=1, le=200)
-    rrf_k: int = Field(60, ge=1, le=1000)
+    top_k: int = Field(default_factory=lambda: _s().search_final_k, ge=1, le=50,
+                       description="Final result count (HYBRID_TOP_K)")
+    vector_candidates: int = Field(default_factory=lambda: _s().search_vector_candidates, ge=1, le=200,
+                                   description="Semantic candidates before fusion (SEMANTIC_TOP_K)")
+    keyword_candidates: int = Field(default_factory=lambda: _s().search_keyword_candidates, ge=1, le=200,
+                                    description="Keyword candidates before fusion (KEYWORD_TOP_K)")
+    rrf_k: int = Field(default_factory=lambda: _s().search_rrf_k, ge=1, le=1000, description="RRF constant k (RRF_K)")
     min_similarity: float | None = Field(None, ge=-1, le=1)
     include_parent: bool = False
     record: bool = True
@@ -71,7 +96,7 @@ class Variant(BaseModel):
 
 
 class CompareRequest(SearchRequest):
-    methods: list[Method] = Field(default_factory=lambda: ["vector", "keyword", "hybrid"], max_length=3)
+    methods: list[Method] = Field(default_factory=lambda: ["semantic", "keyword", "hybrid"], max_length=4)
     variants: list[Variant] = Field(default_factory=list, max_length=6)
 
 
@@ -124,6 +149,20 @@ def _result_out(r: dict[str, Any], rank: int) -> dict[str, Any]:
         "hybrid_score": r.get("hybrid_score"),
         "parent_context": r.get("parent_context"),
         "sections": (r.get("chunk_metadata") or {}).get("sections") or [],
+        "final_rank": rank,
+        "matched_identifiers": r.get("matched_identifiers") or [],
+        "scores": {
+            "semantic": None if r.get("vector_rank") is None else {
+                "similarity": round(float(r["vector_similarity"]), 6),
+                "distance": round(float(r["vector_distance"]), 6) if r.get("vector_distance") is not None else None,
+                "rank": r["vector_rank"], "metric": "cosine similarity = 1 - cosine distance"},
+            "keyword": None if r.get("keyword_rank") is None else {
+                "score": round(float(r["keyword_score"]), 6), "fts_rank": round(float(r.get("fts_rank") or 0), 6),
+                "exact_matches": len(r.get("matched_identifiers") or []), "rank": r["keyword_rank"],
+                "metric": "ts_rank_cd + exact-identifier boost (not BM25)"},
+            "rrf": None if r.get("hybrid_score") is None else {
+                "score": r["hybrid_score"], "contributions": r.get("rrf_contributions") or {}},
+        },
     }
 
 
@@ -131,6 +170,7 @@ def run_search(ctx: RequestCtx, req: SearchRequest, method: Method, *, chunk_set
                top_k: int | None = None, min_similarity: float | None = None, compare_group: uuid.UUID | None = None,
                label: str | None = None, evaluation_run_id: uuid.UUID | None = None, record: bool | None = None) -> dict[str, Any]:
     t0 = time.perf_counter()
+    requested, method = method, canonical(method)
     filters = _filters(req, chunk_set_ids)
     if filters.chunk_set_ids and not ctx.principal.has("chunk.preview"):
         raise ApiError(403, "forbidden", "Searching draft chunk sets requires chunk.preview")
@@ -156,7 +196,8 @@ def run_search(ctx: RequestCtx, req: SearchRequest, method: Method, *, chunk_set
                                                        params.vector_candidates if method == "hybrid" else k, params)
     if method in ("keyword", "hybrid"):
         kw_rows, timings["keyword_ms"] = keyword_search(ctx.db, req.query, filters,
-                                                        params.keyword_candidates if method == "hybrid" else k)
+                                                        params.keyword_candidates if method == "hybrid" else k,
+                                                        exact_boost=get_settings().keyword_exact_boost)
     if method == "vector":
         rows = vec_rows[:k]
     elif method == "keyword":
@@ -200,8 +241,14 @@ def run_search(ctx: RequestCtx, req: SearchRequest, method: Method, *, chunk_set
             ctx.db.flush()
             res["result_id"] = row.id
     return {
-        "run_id": run_id, "label": label, "method": method, "query": req.query, "query_language": detect_language(req.query),
-        "results": results, "timings": timings,
+        "run_id": run_id, "label": label, "method": requested, "mode": mode_name(method), "query": req.query,
+        "query_language": detect_language(req.query), "results": results, "timings": timings,
+        "retrievers": {"semantic": {"executed": model is not None, "candidates": len(vec_rows)},
+                       "keyword": {"executed": method in ("keyword", "hybrid"), "candidates": len(kw_rows)},
+                       "fusion": "rrf" if method == "hybrid" else None},
+        "query_identifiers": [{"kind": i.kind, "value": i.value} for i in query_identifiers(req.query)]
+        if method in ("keyword", "hybrid") else [],
+        "keyword_score_type": KEYWORD_SCORE_TYPE,
         "embedding_model": {"key": model.key, "name": model.model_name, "revision": model.revision} if model else None,
         "params": {"top_k": k, "vector_candidates": params.vector_candidates, "keyword_candidates": params.keyword_candidates,
                    "rrf_k": params.rrf_k, "min_similarity": params.min_similarity},
@@ -221,8 +268,18 @@ def _search_endpoint(method: Method):  # noqa: ANN202
     return endpoint
 
 
-router.post("/vector", summary="Vector search (local BGE-M3 query embedding + pgvector cosine)")(_search_endpoint("vector"))
-router.post("/keyword", summary="Keyword search (PostgreSQL full text + exact technical tokens + Khmer n-grams)")(_search_endpoint("keyword"))
+@router.get("/config", summary="Configured retrieval defaults (SEMANTIC_TOP_K, KEYWORD_TOP_K, HYBRID_TOP_K, RRF_K)")
+def search_config(ctx: RequestCtx = Depends(require("search.execute"))) -> dict:
+    s = get_settings()
+    return {"semantic_top_k": s.search_vector_candidates, "keyword_top_k": s.search_keyword_candidates,
+            "hybrid_top_k": s.search_final_k, "rrf_k": s.search_rrf_k, "keyword_exact_boost": s.keyword_exact_boost,
+            "modes": ["semantic", "keyword", "hybrid"], "similarity": "cosine similarity = 1 - cosine distance",
+            "keyword_score_type": KEYWORD_SCORE_TYPE, "rrf_formula": "RRF(chunk) = sum over lists of 1 / (k + rank), rank 1-based"}
+
+
+router.post("/semantic", summary="Semantic search (local BGE-M3 query embedding + pgvector cosine similarity)")(_search_endpoint("semantic"))
+router.post("/vector", summary="Semantic search under its original name (same as /semantic)")(_search_endpoint("vector"))
+router.post("/keyword", summary="Keyword search (PostgreSQL full text + exact identifiers + Khmer n-grams)")(_search_endpoint("keyword"))
 router.post("/hybrid", summary="Hybrid search (Reciprocal Rank Fusion of vector and keyword rankings)")(_search_endpoint("hybrid"))
 
 

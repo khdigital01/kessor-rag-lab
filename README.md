@@ -1,22 +1,29 @@
-# AskBase — Phase 1
+# AskBase
 
-Private knowledge processing and retrieval for **your organization**. Phase 1 turns
-AskBase documents into reviewed, searchable knowledge and lets engineers inspect and measure
-retrieval. It does **not** generate answers: there is no LLM in Phase 1.
+A self-hosted, Docker-based RAG engine and practical learning lab (the "RAG Practical Lab Kit").
+**Phase 1** turns documents into reviewed, searchable knowledge and lets you inspect and measure
+every retrieval step. **Phase 2** (optional, off by default) adds cited answers from a local or,
+under strict policy, an external language model. Retrieval works fully without any LLM.
 
 ```
 Documents ─► validate ─► malware scan ─► store ─► extract (+OCR) ─► clean ─► chunk ─► review in Chunking Studio
-          ─► local BGE-M3 embeddings (CPU) ─► PostgreSQL + pgvector ─► vector / keyword / hybrid search in Search Lab
+          ─► local BGE-M3 embeddings (CPU) ─► PostgreSQL + pgvector ─► semantic / keyword / hybrid (RRF) search
+          ─► [optional] context builder ─► security gateway ─► local LLM (or approved external LLM) ─► cited answer
 ```
 
 * **Chunking Studio** (`/chunking-studio`): see the source next to its chunks, change the
   strategy, size and overlap, preview and compare configurations, edit, split, merge, exclude
   and approve chunks, inspect revisions, then embed and publish.
-* **Search Lab** (`/search-lab`): vector, keyword and hybrid (RRF) retrieval with scores,
-  sources, timings, side-by-side comparison, relevance feedback, saved test queries, export and
-  a preview of the context a future LLM would receive.
-* Everything runs in Docker on CPU, offline after model preparation: local embeddings, local OCR,
-  no external AI APIs.
+* **Search Lab** (`/search-lab`): semantic, keyword and hybrid (RRF) retrieval with the original
+  chunk text, source and page, semantic similarity, keyword score, each rank and the final RRF
+  score, "why was this selected", side-by-side comparison, relevance feedback and export.
+* **Learning Lab** (`/learning-lab`): Tokenizer Inspector (real BGE-M3 pieces, token IDs and
+  Unigram scores), Embedding Inspector (vector facts, cosine similarity, storage), RRF calculator.
+* **Ask** (`/ask`): retrieval-only evidence by default; Prompt Preview shows the exact payload a
+  model would receive (never sent); local or external LLM modes when enabled and allowed by policy;
+  retrieval trace with every stage.
+* Everything runs in Docker on CPU, offline after model preparation: local embeddings, local OCR.
+  No external AI API is used unless an administrator enables one (`ALLOW_EXTERNAL_LLM=false` by default).
 
 ## Quick start
 
@@ -73,6 +80,11 @@ docker compose exec rag-api python /app/scripts/healthcheck.py
 | `make monitoring-up` | `docker compose -f compose.yml -f compose.dev.yml -f compose.monitoring.yml --profile monitoring up -d` | optional monitoring |
 | `make secrets` | see Makefile | production Docker secrets |
 | `make set-clearance USER=… LEVEL=… REASON=…` | see Makefile | break-glass clearance change (operator, audited) |
+| `make lab-fixtures` | see Makefile | regenerate the synthetic lab documents (MySQL PDF, Khmer guide, advisories, SBOM, injection sample) |
+| `make benchmark` | see Makefile | keyword vs semantic vs hybrid: Recall/Precision@K, MRR, nDCG, latency, CPU/RAM, storage |
+| `make backfill-identifiers` | see Makefile | recompute the exact-identifier column (idempotent) |
+| `make llm-pull MODEL=…` / `make llm-up` / `make llm-down` | `--profile llm-pull` / `--profile llm` | optional local LLM (Ollama, internal network only) |
+| `make release-build` / `make sbom` / `make vuln-scan` / `make secrets-scan` / `make sast` / `make security-report` / `make release-gate` | pinned Syft, Grype, Gitleaks, Semgrep containers | supply chain and release gate |
 
 Tests that need credentials read `RAG_DEV_USER_PASSWORD` from `.env` (the Makefile passes it).
 
@@ -99,7 +111,9 @@ packages/       shared (config, DB, models, storage, text), parsers, chunking, r
 infra/          postgres, nginx, keycloak, storage, monitoring, migrations (Alembic + SQL)
 scripts/        init, models, fixtures, backup, restore, security checks, health check
 tests/          unit, integration, security, evaluation, e2e, fixtures (synthetic)
-docs/           architecture, database, api, chunking, security, deployment
+packages/llm    context builder, prompt builder, security gateway, providers (Phase 2)
+security/       SBOMs, vulnerability reports, policies, model inventory
+docs/           architecture, labs, security, evaluation, audit, api, deployment
 ```
 
 Python unit tests live in `tests/unit` (shared by the API and worker images) rather than
@@ -113,7 +127,13 @@ Python unit tests live in `tests/unit` (shared by the API and worker images) rat
 * [Chunking](docs/chunking.md) — strategies, configuration, lifecycle, Khmer handling
 * [Security](docs/security.md) — controls, tests, egress policy, limitations
 * [Deployment](docs/deployment.md) — development, production, company SSO, backup, monitoring
-* [Development status](DEVELOPMENT_STATUS.md) — milestones, measured test results, limitations
+* [Development status](DEVELOPMENT_STATUS.md) — Phase 1 milestones and limitations
+* [Architecture set](docs/architecture/SYSTEM_ARCHITECTURE.md) — [data flow](docs/architecture/DATA_FLOW.md) (11 diagrams), [database schema](docs/architecture/DATABASE_SCHEMA.md), [Docker](docs/architecture/DOCKER_ARCHITECTURE.md), [LLM gateway](docs/architecture/LLM_GATEWAY.md)
+* [Practical labs](docs/labs/README.md) — 13 hands-on labs with Khmer explanations
+* [Security docs](docs/security/THREAT_MODEL.md) — threat model, [data classification](docs/security/DATA_CLASSIFICATION.md), [external LLM policy](docs/security/EXTERNAL_LLM_POLICY.md), [privacy](docs/security/PRIVACY.md); [supply chain](security/README.md)
+* [Evaluation](docs/evaluation/TEST_RESULTS.md) — test results and [retrieval benchmarks](docs/evaluation/RETRIEVAL_BENCHMARKS.md)
+* [Audit](docs/audit/EXISTING_IMPLEMENTATION.md) — Phase 0 audit and the [implementation report](docs/audit/IMPLEMENTATION_REPORT.md)
+* [Cybersecurity roadmap](docs/roadmap/CYBERSECURITY_ROADMAP.md) — Phase 4 extension interfaces
 
 ## Data
 

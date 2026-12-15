@@ -2,16 +2,16 @@
   "5": {
     "dataset_id": "b7b94cfe-a94f-478c-816e-a3b9c3054011",
     "index_coverage": {
-      "documents": 11,
-      "indexed_documents": 11,
+      "documents": 15,
+      "indexed_documents": 15,
       "document_coverage_pct": 100.0,
-      "published_set_chunks": 46,
-      "searchable_chunks": 46,
+      "published_set_chunks": 63,
+      "searchable_chunks": 63,
       "chunk_coverage_pct": 100.0
     },
     "runs": [
       {
-        "id": "d3e3d858-d83a-464b-b33f-56bf1309366a",
+        "id": "22e9e0fb-bf46-4f29-b270-d07df50fa17c",
         "dataset_id": "b7b94cfe-a94f-478c-816e-a3b9c3054011",
         "method": "vector",
         "k": 5,
@@ -22,8 +22,8 @@
           "recall_at_k": 0.9737,
           "mrr": 1.0,
           "ndcg_at_k": 0.9442,
-          "latency_ms_mean": 249.8,
-          "latency_ms_p95": 408.9,
+          "latency_ms_mean": 886.5,
+          "latency_ms_p95": 1198.5,
           "queries_without_judgments": 0,
           "by_language": {
             "en": {
@@ -32,8 +32,8 @@
               "recall_at_k": 1.0,
               "mrr": 1.0,
               "ndcg_at_k": 0.9617,
-              "latency_ms_mean": 256.2,
-              "latency_ms_p95": 408.9,
+              "latency_ms_mean": 880.4,
+              "latency_ms_p95": 1129.0,
               "queries_without_judgments": 0
             },
             "km": {
@@ -42,8 +42,8 @@
               "recall_at_k": 0.8333,
               "mrr": 1.0,
               "ndcg_at_k": 0.9291,
-              "latency_ms_mean": 247.0,
-              "latency_ms_p95": 300.8,
+              "latency_ms_mean": 923.5,
+              "latency_ms_p95": 1198.5,
               "queries_without_judgments": 0
             },
             "mixed": {
@@ -52,18 +52,18 @@
               "recall_at_k": 1.0,
               "mrr": 1.0,
               "ndcg_at_k": 0.8835,
-              "latency_ms_mean": 225.2,
-              "latency_ms_p95": 255.1,
+              "latency_ms_mean": 875.8,
+              "latency_ms_p95": 910.6,
               "queries_without_judgments": 0
             }
           }
         },
         "index_coverage": {
-          "documents": 11,
-          "indexed_documents": 11,
+          "documents": 15,
+          "indexed_documents": 15,
           "document_coverage_pct": 100.0,
-          "published_set_chunks": 46,
-          "searchable_chunks": 46,
+          "published_set_chunks": 63,
+          "searchable_chunks": 63,
           "chunk_coverage_pct": 100.0
         },
         "params": {
@@ -74,15 +74,15 @@
           "vector_candidates": 30,
           "keyword_candidates": 30
         },
-        "started_at": "2026-11-30T14:46:19.684473+00:00",
-        "finished_at": "2026-11-30T14:46:24.639515+00:00",
+        "started_at": "2026-12-13T14:37:39.349955+00:00",
+        "finished_at": "2026-12-13T14:37:56.347994+00:00",
         "per_query": [
           {
             "query_id": "89f3270b-85ba-4413-9c6c-7c55c6a58749",
             "query": "Customer cannot connect to VPS through SSH.",
             "language": "en",
             "category": "ssh",
-            "latency_ms": 300.3,
+            "latency_ms": 1129.0,
             "precision_at_k": 0.4,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -116,7 +116,7 @@
             "query": "ssh connection refused on port 22",
             "language": "en",
             "category": "ssh",
-            "latency_ms": 287.9,
+            "latency_ms": 857.3,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -150,7 +150,7 @@
             "query": "VPS has no internet access, cannot reach the gateway",
             "language": "en",
             "category": "vps-network",
-            "latency_ms": 225.9,
+            "latency_ms": 900.6,
             "precision_at_k": 0.4,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -184,7 +184,7 @@
             "query": "No space left on device",
             "language": "en",
             "category": "disk",
-            "latency_ms": 245.0,
+            "latency_ms": 731.8,
             "precision_at_k": 0.4,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -218,7 +218,7 @@
             "query": "server CPU is at 100 percent and very slow",
             "language": "en",
             "category": "cpu",
-            "latency_ms": 287.8,
+            "latency_ms": 957.3,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -241,9 +241,9 @@
               },
               {
                 "rank": 3,
-                "document_title": "S3 Object Storage Quota Exceeded (synthetic)",
-                "heading": "S3 Object Storage Quota Exceeded (SYNTHETIC) > Symptoms",
-                "chunk_id": "f437a734-9e2c-478c-a907-44f714e5721b"
+                "document_title": "ExampleCloud MySQL Troubleshooting Runbook (synthetic)",
+                "heading": "3. Too Many Connections",
+                "chunk_id": "fc6664b0-542f-436e-a606-7f4a9b8cdc9c"
               }
             ]
           },
@@ -252,7 +252,7 @@
             "query": "domain names do not resolve but ping to an IP works",
             "language": "en",
             "category": "dns",
-            "latency_ms": 250.0,
+            "latency_ms": 948.8,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -286,7 +286,7 @@
             "query": "How do I create a private subnet in my VPC?",
             "language": "en",
             "category": "vpc",
-            "latency_ms": 220.9,
+            "latency_ms": 995.7,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -320,7 +320,7 @@
             "query": "ERR-VPC-1042",
             "language": "en",
             "category": "vpc",
-            "latency_ms": 408.9,
+            "latency_ms": 812.6,
             "precision_at_k": 0.4,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -354,7 +354,7 @@
             "query": "pod stuck in CrashLoopBackOff",
             "language": "en",
             "category": "kubernetes",
-            "latency_ms": 218.7,
+            "latency_ms": 1017.3,
             "precision_at_k": 0.4,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -388,7 +388,7 @@
             "query": "Kubernetes node NotReady",
             "language": "en",
             "category": "kubernetes",
-            "latency_ms": 208.7,
+            "latency_ms": 672.4,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -422,7 +422,7 @@
             "query": "WAF blocks legitimate requests with 403",
             "language": "en",
             "category": "waf",
-            "latency_ms": 230.1,
+            "latency_ms": 771.4,
             "precision_at_k": 0.6,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -456,7 +456,7 @@
             "query": "How is a DDoS attack on my website mitigated?",
             "language": "en",
             "category": "ddos",
-            "latency_ms": 243.2,
+            "latency_ms": 838.4,
             "precision_at_k": 0.6,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -490,7 +490,7 @@
             "query": "S3 upload fails with AccessDenied 403",
             "language": "en",
             "category": "s3",
-            "latency_ms": 203.3,
+            "latency_ms": 812.4,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -524,7 +524,7 @@
             "query": "មិនអាចភ្ជាប់ទៅ VPS តាម SSH បានទេ",
             "language": "km",
             "category": "ssh",
-            "latency_ms": 216.9,
+            "latency_ms": 1198.5,
             "precision_at_k": 0.4,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -558,7 +558,7 @@
             "query": "ទំហំថាសពេញ",
             "language": "km",
             "category": "disk",
-            "latency_ms": 223.2,
+            "latency_ms": 758.5,
             "precision_at_k": 0.2,
             "recall_at_k": 0.5,
             "reciprocal_rank": 1.0,
@@ -592,7 +592,7 @@
             "query": "ការប្រើប្រាស់ CPU ខ្ពស់",
             "language": "km",
             "category": "cpu",
-            "latency_ms": 300.8,
+            "latency_ms": 813.6,
             "precision_at_k": 0.4,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -626,7 +626,7 @@
             "query": "VPS មិនអាចភ្ជាប់ internet បាន",
             "language": "mixed",
             "category": "vps-network",
-            "latency_ms": 255.1,
+            "latency_ms": 875.1,
             "precision_at_k": 0.4,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -660,7 +660,7 @@
             "query": "SSH timeout នៅលើ VPS",
             "language": "mixed",
             "category": "ssh",
-            "latency_ms": 216.5,
+            "latency_ms": 910.6,
             "precision_at_k": 0.4,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -694,7 +694,7 @@
             "query": "DNS មិនដំណើរការ",
             "language": "mixed",
             "category": "dns",
-            "latency_ms": 203.9,
+            "latency_ms": 841.8,
             "precision_at_k": 0.4,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -726,7 +726,7 @@
         ]
       },
       {
-        "id": "d688eed5-f2bf-45d9-876d-f9cad32431f9",
+        "id": "eef61798-33b5-4b3a-94be-d7576cab0ffe",
         "dataset_id": "b7b94cfe-a94f-478c-816e-a3b9c3054011",
         "method": "keyword",
         "k": 5,
@@ -735,10 +735,10 @@
           "queries": 19,
           "precision_at_k": 0.3368,
           "recall_at_k": 0.9474,
-          "mrr": 0.9474,
-          "ndcg_at_k": 0.9257,
-          "latency_ms_mean": 38.6,
-          "latency_ms_p95": 43.8,
+          "mrr": 0.9211,
+          "ndcg_at_k": 0.9097,
+          "latency_ms_mean": 88.5,
+          "latency_ms_p95": 121.4,
           "queries_without_judgments": 0,
           "by_language": {
             "en": {
@@ -746,9 +746,9 @@
               "precision_at_k": 0.3231,
               "recall_at_k": 0.9615,
               "mrr": 0.9615,
-              "ndcg_at_k": 0.9457,
-              "latency_ms_mean": 39.5,
-              "latency_ms_p95": 43.8,
+              "ndcg_at_k": 0.9491,
+              "latency_ms_mean": 93.7,
+              "latency_ms_p95": 121.4,
               "queries_without_judgments": 0
             },
             "km": {
@@ -757,28 +757,28 @@
               "recall_at_k": 0.8333,
               "mrr": 1.0,
               "ndcg_at_k": 0.9291,
-              "latency_ms_mean": 36.8,
-              "latency_ms_p95": 42.4,
+              "latency_ms_mean": 78.2,
+              "latency_ms_p95": 81.3,
               "queries_without_judgments": 0
             },
             "mixed": {
               "queries": 3,
               "precision_at_k": 0.4,
               "recall_at_k": 1.0,
-              "mrr": 0.8333,
-              "ndcg_at_k": 0.8359,
-              "latency_ms_mean": 36.3,
-              "latency_ms_p95": 37.6,
+              "mrr": 0.6667,
+              "ndcg_at_k": 0.7198,
+              "latency_ms_mean": 76.1,
+              "latency_ms_p95": 78.1,
               "queries_without_judgments": 0
             }
           }
         },
         "index_coverage": {
-          "documents": 11,
-          "indexed_documents": 11,
+          "documents": 15,
+          "indexed_documents": 15,
           "document_coverage_pct": 100.0,
-          "published_set_chunks": 46,
-          "searchable_chunks": 46,
+          "published_set_chunks": 63,
+          "searchable_chunks": 63,
           "chunk_coverage_pct": 100.0
         },
         "params": {
@@ -789,15 +789,15 @@
           "vector_candidates": 30,
           "keyword_candidates": 30
         },
-        "started_at": "2026-11-30T14:46:24.645602+00:00",
-        "finished_at": "2026-11-30T14:46:25.509498+00:00",
+        "started_at": "2026-12-13T14:37:56.357285+00:00",
+        "finished_at": "2026-12-13T14:37:58.192619+00:00",
         "per_query": [
           {
             "query_id": "89f3270b-85ba-4413-9c6c-7c55c6a58749",
             "query": "Customer cannot connect to VPS through SSH.",
             "language": "en",
             "category": "ssh",
-            "latency_ms": 39.3,
+            "latency_ms": 95.9,
             "precision_at_k": 0.4,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -831,7 +831,7 @@
             "query": "ssh connection refused on port 22",
             "language": "en",
             "category": "ssh",
-            "latency_ms": 38.7,
+            "latency_ms": 94.6,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -854,9 +854,9 @@
               },
               {
                 "rank": 3,
-                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
-                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > មិនអាចភ្ជាប់ទៅ VPS តាមរយៈ SSH បាន",
-                "chunk_id": "f86a95fe-d5e4-43db-9789-ae5992dca261"
+                "document_title": "ExampleCloud VPC Configuration Guide (synthetic)",
+                "heading": "Security groups",
+                "chunk_id": "135db77f-07e4-4e20-96dc-35795d7b8e26"
               }
             ]
           },
@@ -865,7 +865,7 @@
             "query": "VPS has no internet access, cannot reach the gateway",
             "language": "en",
             "category": "vps-network",
-            "latency_ms": 40.3,
+            "latency_ms": 89.0,
             "precision_at_k": 0.2,
             "recall_at_k": 0.5,
             "reciprocal_rank": 1.0,
@@ -899,11 +899,11 @@
             "query": "No space left on device",
             "language": "en",
             "category": "disk",
-            "latency_ms": 38.3,
+            "latency_ms": 87.3,
             "precision_at_k": 0.4,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
-            "ndcg_at_k": 0.9558,
+            "ndcg_at_k": 1.0,
             "relevant_retrieved": 2,
             "relevant_targets": 2,
             "first_relevant_rank": 1,
@@ -916,15 +916,15 @@
               },
               {
                 "rank": 2,
-                "document_title": "ExampleCloud Support Tickets (synthetic)",
-                "heading": "Ticket SYN-1004",
-                "chunk_id": "e2d1a9dc-d4f5-4f1c-9ee9-e6b20d9a25bd"
-              },
-              {
-                "rank": 3,
                 "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
                 "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > ទំហំថាសពេញ",
                 "chunk_id": "964d2e81-4b24-4935-872e-a190db0ef2e0"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1004",
+                "chunk_id": "e2d1a9dc-d4f5-4f1c-9ee9-e6b20d9a25bd"
               }
             ]
           },
@@ -933,7 +933,7 @@
             "query": "server CPU is at 100 percent and very slow",
             "language": "en",
             "category": "cpu",
-            "latency_ms": 39.9,
+            "latency_ms": 84.6,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -967,7 +967,7 @@
             "query": "domain names do not resolve but ping to an IP works",
             "language": "en",
             "category": "dns",
-            "latency_ms": 41.2,
+            "latency_ms": 87.9,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -1001,7 +1001,7 @@
             "query": "How do I create a private subnet in my VPC?",
             "language": "en",
             "category": "vpc",
-            "latency_ms": 40.0,
+            "latency_ms": 85.1,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -1035,7 +1035,7 @@
             "query": "ERR-VPC-1042",
             "language": "en",
             "category": "vpc",
-            "latency_ms": 39.1,
+            "latency_ms": 91.3,
             "precision_at_k": 0.4,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -1069,7 +1069,7 @@
             "query": "pod stuck in CrashLoopBackOff",
             "language": "en",
             "category": "kubernetes",
-            "latency_ms": 39.3,
+            "latency_ms": 91.4,
             "precision_at_k": 0.4,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -1093,8 +1093,8 @@
               {
                 "rank": 3,
                 "document_title": "ExampleCloud Kubernetes Troubleshooting (synthetic)",
-                "heading": "ExampleCloud Kubernetes Troubleshooting > Node NotReady",
-                "chunk_id": "4464a102-02e4-4a5b-a6ee-2b2316f8da05"
+                "heading": "ExampleCloud Kubernetes Troubleshooting > Service not reachable",
+                "chunk_id": "1cfc30f9-a71d-4787-b61d-415b5d7cc34d"
               }
             ]
           },
@@ -1103,7 +1103,7 @@
             "query": "Kubernetes node NotReady",
             "language": "en",
             "category": "kubernetes",
-            "latency_ms": 38.2,
+            "latency_ms": 112.6,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -1137,7 +1137,7 @@
             "query": "WAF blocks legitimate requests with 403",
             "language": "en",
             "category": "waf",
-            "latency_ms": 38.1,
+            "latency_ms": 121.4,
             "precision_at_k": 0.8,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -1171,7 +1171,7 @@
             "query": "How is a DDoS attack on my website mitigated?",
             "language": "en",
             "category": "ddos",
-            "latency_ms": 37.8,
+            "latency_ms": 81.8,
             "precision_at_k": 0.4,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -1205,7 +1205,7 @@
             "query": "S3 upload fails with AccessDenied 403",
             "language": "en",
             "category": "s3",
-            "latency_ms": 43.8,
+            "latency_ms": 95.1,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 0.5,
@@ -1228,9 +1228,9 @@
               },
               {
                 "rank": 3,
-                "document_title": "ExampleCloud S3 Object Storage FAQ (synthetic)",
-                "heading": "EXAMPLECLOUD S3 OBJECT STORAGE FAQ",
-                "chunk_id": "efb66638-0a27-493f-af3c-be5c32615e5e"
+                "document_title": "S3 Object Storage Quota Exceeded (synthetic)",
+                "heading": "S3 Object Storage Quota Exceeded (SYNTHETIC)",
+                "chunk_id": "670edb80-9d75-45f5-9ba5-aa30e8377b83"
               }
             ]
           },
@@ -1239,7 +1239,7 @@
             "query": "មិនអាចភ្ជាប់ទៅ VPS តាម SSH បានទេ",
             "language": "km",
             "category": "ssh",
-            "latency_ms": 42.4,
+            "latency_ms": 81.3,
             "precision_at_k": 0.4,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -1262,9 +1262,9 @@
               },
               {
                 "rank": 3,
-                "document_title": "ExampleCloud VPS Plans (synthetic)",
-                "heading": "Table: ExampleCloud VPS Plans (synthetic)",
-                "chunk_id": "d64dfa2d-2c33-435d-b5e3-705a2a2fcdd1"
+                "document_title": "មគ្គុទ្ទេសក៍ MySQL - Khmer MySQL guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា MySQL (ទិន្នន័យសំយោគ) > ១. MySQL បដិសេធការតភ្ជាប់",
+                "chunk_id": "4c989895-997e-48b1-a85d-eb8ab1e4cc2d"
               }
             ]
           },
@@ -1273,7 +1273,7 @@
             "query": "ទំហំថាសពេញ",
             "language": "km",
             "category": "disk",
-            "latency_ms": 32.8,
+            "latency_ms": 74.1,
             "precision_at_k": 0.2,
             "recall_at_k": 0.5,
             "reciprocal_rank": 1.0,
@@ -1295,7 +1295,7 @@
             "query": "ការប្រើប្រាស់ CPU ខ្ពស់",
             "language": "km",
             "category": "cpu",
-            "latency_ms": 35.1,
+            "latency_ms": 79.2,
             "precision_at_k": 0.4,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -1318,9 +1318,9 @@
               },
               {
                 "rank": 3,
-                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
-                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > មិនអាចភ្ជាប់ទៅ VPS តាមរយៈ SSH បាន",
-                "chunk_id": "f86a95fe-d5e4-43db-9789-ae5992dca261"
+                "document_title": "មគ្គុទ្ទេសក៍ MySQL - Khmer MySQL guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា MySQL (ទិន្នន័យសំយោគ) > ១. MySQL បដិសេធការតភ្ជាប់",
+                "chunk_id": "4c989895-997e-48b1-a85d-eb8ab1e4cc2d"
               }
             ]
           },
@@ -1329,11 +1329,11 @@
             "query": "VPS មិនអាចភ្ជាប់ internet បាន",
             "language": "mixed",
             "category": "vps-network",
-            "latency_ms": 37.6,
+            "latency_ms": 78.1,
             "precision_at_k": 0.4,
             "recall_at_k": 1.0,
             "reciprocal_rank": 0.5,
-            "ndcg_at_k": 0.5519,
+            "ndcg_at_k": 0.5174,
             "relevant_retrieved": 2,
             "relevant_targets": 2,
             "first_relevant_rank": 2,
@@ -1363,7 +1363,7 @@
             "query": "SSH timeout នៅលើ VPS",
             "language": "mixed",
             "category": "ssh",
-            "latency_ms": 35.3,
+            "latency_ms": 75.4,
             "precision_at_k": 0.4,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -1397,61 +1397,61 @@
             "query": "DNS មិនដំណើរការ",
             "language": "mixed",
             "category": "dns",
-            "latency_ms": 36.0,
+            "latency_ms": 74.9,
             "precision_at_k": 0.4,
             "recall_at_k": 1.0,
-            "reciprocal_rank": 1.0,
-            "ndcg_at_k": 0.9558,
+            "reciprocal_rank": 0.5,
+            "ndcg_at_k": 0.6419,
             "relevant_retrieved": 2,
             "relevant_targets": 2,
-            "first_relevant_rank": 1,
+            "first_relevant_rank": 2,
             "top_results": [
               {
                 "rank": 1,
+                "document_title": "មគ្គុទ្ទេសក៍ MySQL - Khmer MySQL guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា MySQL (ទិន្នន័យសំយោគ) > ១. MySQL បដិសេធការតភ្ជាប់",
+                "chunk_id": "4c989895-997e-48b1-a85d-eb8ab1e4cc2d"
+              },
+              {
+                "rank": 2,
                 "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
                 "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > បញ្ហាការដោះស្រាយឈ្មោះ DNS",
                 "chunk_id": "7caf4432-3130-48c5-8f3d-c89a6db3e1b0"
               },
               {
-                "rank": 2,
+                "rank": 3,
                 "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
                 "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > ការប្រើប្រាស់ CPU ខ្ពស់",
                 "chunk_id": "ef368ea4-4c4d-4af6-aa12-788d1df628d6"
-              },
-              {
-                "rank": 3,
-                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
-                "heading": "5. DNS Resolution Failure",
-                "chunk_id": "3293450d-b27c-4a7d-88e2-1d09d198fef5"
               }
             ]
           }
         ]
       },
       {
-        "id": "2a58de3b-ecce-4c2e-8e7b-232ceeb6473d",
+        "id": "3703c52d-58cc-43c4-802b-43bba8b79829",
         "dataset_id": "b7b94cfe-a94f-478c-816e-a3b9c3054011",
         "method": "hybrid",
         "k": 5,
         "status": "succeeded",
         "metrics": {
           "queries": 19,
-          "precision_at_k": 0.3579,
+          "precision_at_k": 0.3474,
           "recall_at_k": 0.9737,
           "mrr": 0.9737,
-          "ndcg_at_k": 0.9402,
-          "latency_ms_mean": 256.0,
-          "latency_ms_p95": 332.0,
+          "ndcg_at_k": 0.9348,
+          "latency_ms_mean": 1021.2,
+          "latency_ms_p95": 1289.4,
           "queries_without_judgments": 0,
           "by_language": {
             "en": {
               "queries": 13,
-              "precision_at_k": 0.3538,
+              "precision_at_k": 0.3385,
               "recall_at_k": 1.0,
               "mrr": 1.0,
               "ndcg_at_k": 0.972,
-              "latency_ms_mean": 253.0,
-              "latency_ms_p95": 273.7,
+              "latency_ms_mean": 1006.0,
+              "latency_ms_p95": 1289.4,
               "queries_without_judgments": 0
             },
             "km": {
@@ -1460,8 +1460,8 @@
               "recall_at_k": 0.8333,
               "mrr": 1.0,
               "ndcg_at_k": 0.9291,
-              "latency_ms_mean": 283.0,
-              "latency_ms_p95": 332.0,
+              "latency_ms_mean": 1057.6,
+              "latency_ms_p95": 1141.6,
               "queries_without_judgments": 0
             },
             "mixed": {
@@ -1469,19 +1469,19 @@
               "precision_at_k": 0.4,
               "recall_at_k": 1.0,
               "mrr": 0.8333,
-              "ndcg_at_k": 0.8135,
-              "latency_ms_mean": 241.7,
-              "latency_ms_p95": 245.1,
+              "ndcg_at_k": 0.7791,
+              "latency_ms_mean": 1050.3,
+              "latency_ms_p95": 1264.4,
               "queries_without_judgments": 0
             }
           }
         },
         "index_coverage": {
-          "documents": 11,
-          "indexed_documents": 11,
+          "documents": 15,
+          "indexed_documents": 15,
           "document_coverage_pct": 100.0,
-          "published_set_chunks": 46,
-          "searchable_chunks": 46,
+          "published_set_chunks": 63,
+          "searchable_chunks": 63,
           "chunk_coverage_pct": 100.0
         },
         "params": {
@@ -1492,15 +1492,15 @@
           "vector_candidates": 30,
           "keyword_candidates": 30
         },
-        "started_at": "2026-11-30T14:46:25.513150+00:00",
-        "finished_at": "2026-11-30T14:46:30.519499+00:00",
+        "started_at": "2026-12-13T14:37:58.195081+00:00",
+        "finished_at": "2026-12-13T14:38:17.768756+00:00",
         "per_query": [
           {
             "query_id": "89f3270b-85ba-4413-9c6c-7c55c6a58749",
             "query": "Customer cannot connect to VPS through SSH.",
             "language": "en",
             "category": "ssh",
-            "latency_ms": 266.0,
+            "latency_ms": 857.8,
             "precision_at_k": 0.4,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -1534,7 +1534,7 @@
             "query": "ssh connection refused on port 22",
             "language": "en",
             "category": "ssh",
-            "latency_ms": 244.9,
+            "latency_ms": 869.0,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -1568,7 +1568,7 @@
             "query": "VPS has no internet access, cannot reach the gateway",
             "language": "en",
             "category": "vps-network",
-            "latency_ms": 259.1,
+            "latency_ms": 1141.0,
             "precision_at_k": 0.4,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -1585,15 +1585,15 @@
               },
               {
                 "rank": 2,
-                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
-                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > មិនអាចភ្ជាប់ទៅ VPS តាមរយៈ SSH បាន",
-                "chunk_id": "f86a95fe-d5e4-43db-9789-ae5992dca261"
-              },
-              {
-                "rank": 3,
                 "document_title": "ExampleCloud Support Tickets (synthetic)",
                 "heading": "Ticket SYN-1001",
                 "chunk_id": "0bd38934-49e2-470b-8c75-a49f46d9063c"
+              },
+              {
+                "rank": 3,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > មិនអាចភ្ជាប់ទៅ VPS តាមរយៈ SSH បាន",
+                "chunk_id": "f86a95fe-d5e4-43db-9789-ae5992dca261"
               }
             ]
           },
@@ -1602,7 +1602,7 @@
             "query": "No space left on device",
             "language": "en",
             "category": "disk",
-            "latency_ms": 247.9,
+            "latency_ms": 1289.4,
             "precision_at_k": 0.4,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -1636,7 +1636,7 @@
             "query": "server CPU is at 100 percent and very slow",
             "language": "en",
             "category": "cpu",
-            "latency_ms": 246.3,
+            "latency_ms": 947.0,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -1659,9 +1659,9 @@
               },
               {
                 "rank": 3,
-                "document_title": "S3 Object Storage Quota Exceeded (synthetic)",
-                "heading": "S3 Object Storage Quota Exceeded (SYNTHETIC) > Symptoms",
-                "chunk_id": "f437a734-9e2c-478c-a907-44f714e5721b"
+                "document_title": "ExampleCloud Security Advisory Notes (synthetic context)",
+                "heading": "Security advisory notes for ExampleCloud services (synthetic context) > CVE-2023-44487 (HTTP/2 Rapid Reset)",
+                "chunk_id": "55944665-43f7-4b1f-be0d-cd7e9604537b"
               }
             ]
           },
@@ -1670,7 +1670,7 @@
             "query": "domain names do not resolve but ping to an IP works",
             "language": "en",
             "category": "dns",
-            "latency_ms": 251.9,
+            "latency_ms": 919.6,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -1704,7 +1704,7 @@
             "query": "How do I create a private subnet in my VPC?",
             "language": "en",
             "category": "vpc",
-            "latency_ms": 248.4,
+            "latency_ms": 1086.2,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -1738,7 +1738,7 @@
             "query": "ERR-VPC-1042",
             "language": "en",
             "category": "vpc",
-            "latency_ms": 246.3,
+            "latency_ms": 1035.0,
             "precision_at_k": 0.4,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -1772,7 +1772,7 @@
             "query": "pod stuck in CrashLoopBackOff",
             "language": "en",
             "category": "kubernetes",
-            "latency_ms": 247.3,
+            "latency_ms": 887.6,
             "precision_at_k": 0.4,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -1796,8 +1796,8 @@
               {
                 "rank": 3,
                 "document_title": "ExampleCloud Kubernetes Troubleshooting (synthetic)",
-                "heading": "ExampleCloud Kubernetes Troubleshooting > ImagePullBackOff",
-                "chunk_id": "fdcd2e5c-fe6a-466c-8a03-2a5f1dc35652"
+                "heading": "ExampleCloud Kubernetes Troubleshooting > Service not reachable",
+                "chunk_id": "1cfc30f9-a71d-4787-b61d-415b5d7cc34d"
               }
             ]
           },
@@ -1806,7 +1806,7 @@
             "query": "Kubernetes node NotReady",
             "language": "en",
             "category": "kubernetes",
-            "latency_ms": 245.7,
+            "latency_ms": 905.4,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -1840,7 +1840,7 @@
             "query": "WAF blocks legitimate requests with 403",
             "language": "en",
             "category": "waf",
-            "latency_ms": 260.6,
+            "latency_ms": 894.9,
             "precision_at_k": 0.8,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -1874,12 +1874,12 @@
             "query": "How is a DDoS attack on my website mitigated?",
             "language": "en",
             "category": "ddos",
-            "latency_ms": 251.5,
-            "precision_at_k": 0.6,
+            "latency_ms": 959.3,
+            "precision_at_k": 0.4,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
             "ndcg_at_k": 1.0,
-            "relevant_retrieved": 3,
+            "relevant_retrieved": 2,
             "relevant_targets": 1,
             "first_relevant_rank": 1,
             "top_results": [
@@ -1897,9 +1897,9 @@
               },
               {
                 "rank": 3,
-                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
-                "heading": "3. High CPU Utilization",
-                "chunk_id": "541b2791-6450-4699-8a7d-72c99159045a"
+                "document_title": "ExampleCloud Security Advisory Notes (synthetic context)",
+                "heading": "Security advisory notes for ExampleCloud services (synthetic context) > CVE-2023-44487 (HTTP/2 Rapid Reset)",
+                "chunk_id": "55944665-43f7-4b1f-be0d-cd7e9604537b"
               }
             ]
           },
@@ -1908,7 +1908,7 @@
             "query": "S3 upload fails with AccessDenied 403",
             "language": "en",
             "category": "s3",
-            "latency_ms": 273.7,
+            "latency_ms": 1286.2,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -1942,7 +1942,7 @@
             "query": "មិនអាចភ្ជាប់ទៅ VPS តាម SSH បានទេ",
             "language": "km",
             "category": "ssh",
-            "latency_ms": 274.1,
+            "latency_ms": 1141.6,
             "precision_at_k": 0.4,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -1976,7 +1976,7 @@
             "query": "ទំហំថាសពេញ",
             "language": "km",
             "category": "disk",
-            "latency_ms": 242.8,
+            "latency_ms": 951.1,
             "precision_at_k": 0.2,
             "recall_at_k": 0.5,
             "reciprocal_rank": 1.0,
@@ -2010,7 +2010,7 @@
             "query": "ការប្រើប្រាស់ CPU ខ្ពស់",
             "language": "km",
             "category": "cpu",
-            "latency_ms": 332.0,
+            "latency_ms": 1080.2,
             "precision_at_k": 0.4,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -2033,9 +2033,9 @@
               },
               {
                 "rank": 3,
-                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
-                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > ទំហំថាសពេញ",
-                "chunk_id": "964d2e81-4b24-4935-872e-a190db0ef2e0"
+                "document_title": "មគ្គុទ្ទេសក៍ MySQL - Khmer MySQL guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា MySQL (ទិន្នន័យសំយោគ) > ៣. ការតភ្ជាប់ច្រើនពេក",
+                "chunk_id": "644e2ca3-0561-45e5-bd7c-8a6d95a35494"
               }
             ]
           },
@@ -2044,7 +2044,7 @@
             "query": "VPS មិនអាចភ្ជាប់ internet បាន",
             "language": "mixed",
             "category": "vps-network",
-            "latency_ms": 245.1,
+            "latency_ms": 936.9,
             "precision_at_k": 0.4,
             "recall_at_k": 1.0,
             "reciprocal_rank": 0.5,
@@ -2078,7 +2078,7 @@
             "query": "SSH timeout នៅលើ VPS",
             "language": "mixed",
             "category": "ssh",
-            "latency_ms": 242.9,
+            "latency_ms": 1264.4,
             "precision_at_k": 0.4,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -2112,11 +2112,11 @@
             "query": "DNS មិនដំណើរការ",
             "language": "mixed",
             "category": "dns",
-            "latency_ms": 237.0,
+            "latency_ms": 949.6,
             "precision_at_k": 0.4,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
-            "ndcg_at_k": 0.834,
+            "ndcg_at_k": 0.7309,
             "relevant_retrieved": 2,
             "relevant_targets": 2,
             "first_relevant_rank": 1,
@@ -2129,15 +2129,15 @@
               },
               {
                 "rank": 2,
-                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
-                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > បញ្ហាការដោះស្រាយឈ្មោះ DNS",
-                "chunk_id": "7caf4432-3130-48c5-8f3d-c89a6db3e1b0"
+                "document_title": "មគ្គុទ្ទេសក៍ MySQL - Khmer MySQL guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា MySQL (ទិន្នន័យសំយោគ) > ១. MySQL បដិសេធការតភ្ជាប់",
+                "chunk_id": "4c989895-997e-48b1-a85d-eb8ab1e4cc2d"
               },
               {
                 "rank": 3,
                 "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
-                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > VPS មិនអាចភ្ជាប់អ៊ីនធឺណិតបាន",
-                "chunk_id": "b8c2be56-4a59-4e76-9700-82d6fe145982"
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > បញ្ហាការដោះស្រាយឈ្មោះ DNS",
+                "chunk_id": "7caf4432-3130-48c5-8f3d-c89a6db3e1b0"
               }
             ]
           }
@@ -2149,16 +2149,16 @@
   "10": {
     "dataset_id": "b7b94cfe-a94f-478c-816e-a3b9c3054011",
     "index_coverage": {
-      "documents": 11,
-      "indexed_documents": 11,
+      "documents": 15,
+      "indexed_documents": 15,
       "document_coverage_pct": 100.0,
-      "published_set_chunks": 46,
-      "searchable_chunks": 46,
+      "published_set_chunks": 63,
+      "searchable_chunks": 63,
       "chunk_coverage_pct": 100.0
     },
     "runs": [
       {
-        "id": "861671b0-9cfe-46af-b2a0-b31ff155f0aa",
+        "id": "b4956a52-f8a3-470b-b0cd-ddec5c8b0f01",
         "dataset_id": "b7b94cfe-a94f-478c-816e-a3b9c3054011",
         "method": "vector",
         "k": 10,
@@ -2169,8 +2169,8 @@
           "recall_at_k": 1.0,
           "mrr": 1.0,
           "ndcg_at_k": 0.9501,
-          "latency_ms_mean": 255.1,
-          "latency_ms_p95": 547.5,
+          "latency_ms_mean": 845.3,
+          "latency_ms_p95": 1360.7,
           "queries_without_judgments": 0,
           "by_language": {
             "en": {
@@ -2179,8 +2179,8 @@
               "recall_at_k": 1.0,
               "mrr": 1.0,
               "ndcg_at_k": 0.9617,
-              "latency_ms_mean": 282.1,
-              "latency_ms_p95": 547.5,
+              "latency_ms_mean": 845.8,
+              "latency_ms_p95": 1360.7,
               "queries_without_judgments": 0
             },
             "km": {
@@ -2189,8 +2189,8 @@
               "recall_at_k": 1.0,
               "mrr": 1.0,
               "ndcg_at_k": 0.9665,
-              "latency_ms_mean": 201.6,
-              "latency_ms_p95": 210.1,
+              "latency_ms_mean": 831.4,
+              "latency_ms_p95": 845.3,
               "queries_without_judgments": 0
             },
             "mixed": {
@@ -2199,18 +2199,18 @@
               "recall_at_k": 1.0,
               "mrr": 1.0,
               "ndcg_at_k": 0.8835,
-              "latency_ms_mean": 191.5,
-              "latency_ms_p95": 192.4,
+              "latency_ms_mean": 857.5,
+              "latency_ms_p95": 1070.8,
               "queries_without_judgments": 0
             }
           }
         },
         "index_coverage": {
-          "documents": 11,
-          "indexed_documents": 11,
+          "documents": 15,
+          "indexed_documents": 15,
           "document_coverage_pct": 100.0,
-          "published_set_chunks": 46,
-          "searchable_chunks": 46,
+          "published_set_chunks": 63,
+          "searchable_chunks": 63,
           "chunk_coverage_pct": 100.0
         },
         "params": {
@@ -2221,15 +2221,15 @@
           "vector_candidates": 30,
           "keyword_candidates": 30
         },
-        "started_at": "2026-11-30T14:46:30.568910+00:00",
-        "finished_at": "2026-11-30T14:46:35.687507+00:00",
+        "started_at": "2026-12-13T14:38:17.870176+00:00",
+        "finished_at": "2026-12-13T14:38:34.158779+00:00",
         "per_query": [
           {
             "query_id": "89f3270b-85ba-4413-9c6c-7c55c6a58749",
             "query": "Customer cannot connect to VPS through SSH.",
             "language": "en",
             "category": "ssh",
-            "latency_ms": 227.6,
+            "latency_ms": 774.1,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -2263,7 +2263,7 @@
             "query": "ssh connection refused on port 22",
             "language": "en",
             "category": "ssh",
-            "latency_ms": 205.5,
+            "latency_ms": 685.6,
             "precision_at_k": 0.1,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -2297,7 +2297,7 @@
             "query": "VPS has no internet access, cannot reach the gateway",
             "language": "en",
             "category": "vps-network",
-            "latency_ms": 230.4,
+            "latency_ms": 780.4,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -2331,7 +2331,7 @@
             "query": "No space left on device",
             "language": "en",
             "category": "disk",
-            "latency_ms": 262.8,
+            "latency_ms": 708.9,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -2365,7 +2365,7 @@
             "query": "server CPU is at 100 percent and very slow",
             "language": "en",
             "category": "cpu",
-            "latency_ms": 324.5,
+            "latency_ms": 1360.7,
             "precision_at_k": 0.1,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -2388,9 +2388,9 @@
               },
               {
                 "rank": 3,
-                "document_title": "S3 Object Storage Quota Exceeded (synthetic)",
-                "heading": "S3 Object Storage Quota Exceeded (SYNTHETIC) > Symptoms",
-                "chunk_id": "f437a734-9e2c-478c-a907-44f714e5721b"
+                "document_title": "ExampleCloud MySQL Troubleshooting Runbook (synthetic)",
+                "heading": "3. Too Many Connections",
+                "chunk_id": "fc6664b0-542f-436e-a606-7f4a9b8cdc9c"
               }
             ]
           },
@@ -2399,7 +2399,7 @@
             "query": "domain names do not resolve but ping to an IP works",
             "language": "en",
             "category": "dns",
-            "latency_ms": 547.5,
+            "latency_ms": 822.6,
             "precision_at_k": 0.1,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -2433,7 +2433,7 @@
             "query": "How do I create a private subnet in my VPC?",
             "language": "en",
             "category": "vpc",
-            "latency_ms": 366.4,
+            "latency_ms": 818.0,
             "precision_at_k": 0.1,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -2467,7 +2467,7 @@
             "query": "ERR-VPC-1042",
             "language": "en",
             "category": "vpc",
-            "latency_ms": 218.5,
+            "latency_ms": 729.4,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -2501,7 +2501,7 @@
             "query": "pod stuck in CrashLoopBackOff",
             "language": "en",
             "category": "kubernetes",
-            "latency_ms": 205.5,
+            "latency_ms": 842.9,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -2535,7 +2535,7 @@
             "query": "Kubernetes node NotReady",
             "language": "en",
             "category": "kubernetes",
-            "latency_ms": 237.3,
+            "latency_ms": 922.1,
             "precision_at_k": 0.1,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -2569,7 +2569,7 @@
             "query": "WAF blocks legitimate requests with 403",
             "language": "en",
             "category": "waf",
-            "latency_ms": 255.4,
+            "latency_ms": 891.1,
             "precision_at_k": 0.4,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -2603,7 +2603,7 @@
             "query": "How is a DDoS attack on my website mitigated?",
             "language": "en",
             "category": "ddos",
-            "latency_ms": 350.5,
+            "latency_ms": 980.6,
             "precision_at_k": 0.3,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -2637,7 +2637,7 @@
             "query": "S3 upload fails with AccessDenied 403",
             "language": "en",
             "category": "s3",
-            "latency_ms": 235.7,
+            "latency_ms": 678.4,
             "precision_at_k": 0.1,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -2671,7 +2671,7 @@
             "query": "មិនអាចភ្ជាប់ទៅ VPS តាម SSH បានទេ",
             "language": "km",
             "category": "ssh",
-            "latency_ms": 210.1,
+            "latency_ms": 845.3,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -2705,7 +2705,7 @@
             "query": "ទំហំថាសពេញ",
             "language": "km",
             "category": "disk",
-            "latency_ms": 202.8,
+            "latency_ms": 804.6,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -2739,7 +2739,7 @@
             "query": "ការប្រើប្រាស់ CPU ខ្ពស់",
             "language": "km",
             "category": "cpu",
-            "latency_ms": 192.0,
+            "latency_ms": 844.4,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -2773,7 +2773,7 @@
             "query": "VPS មិនអាចភ្ជាប់ internet បាន",
             "language": "mixed",
             "category": "vps-network",
-            "latency_ms": 191.9,
+            "latency_ms": 1070.8,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -2807,7 +2807,7 @@
             "query": "SSH timeout នៅលើ VPS",
             "language": "mixed",
             "category": "ssh",
-            "latency_ms": 192.4,
+            "latency_ms": 742.6,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -2841,7 +2841,7 @@
             "query": "DNS មិនដំណើរការ",
             "language": "mixed",
             "category": "dns",
-            "latency_ms": 190.1,
+            "latency_ms": 759.1,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -2873,7 +2873,7 @@
         ]
       },
       {
-        "id": "a7ebc7d8-7d1d-4a77-822c-de246d9421f8",
+        "id": "843413c1-c06b-41fe-8ff1-6efc7021482e",
         "dataset_id": "b7b94cfe-a94f-478c-816e-a3b9c3054011",
         "method": "keyword",
         "k": 10,
@@ -2882,10 +2882,10 @@
           "queries": 19,
           "precision_at_k": 0.1737,
           "recall_at_k": 0.9737,
-          "mrr": 0.9474,
-          "ndcg_at_k": 0.9279,
-          "latency_ms_mean": 38.7,
-          "latency_ms_p95": 45.7,
+          "mrr": 0.9211,
+          "ndcg_at_k": 0.9118,
+          "latency_ms_mean": 84.9,
+          "latency_ms_p95": 104.2,
           "queries_without_judgments": 0,
           "by_language": {
             "en": {
@@ -2893,9 +2893,9 @@
               "precision_at_k": 0.1692,
               "recall_at_k": 1.0,
               "mrr": 0.9615,
-              "ndcg_at_k": 0.9489,
-              "latency_ms_mean": 39.1,
-              "latency_ms_p95": 45.7,
+              "ndcg_at_k": 0.9521,
+              "latency_ms_mean": 87.7,
+              "latency_ms_p95": 104.2,
               "queries_without_judgments": 0
             },
             "km": {
@@ -2904,28 +2904,28 @@
               "recall_at_k": 0.8333,
               "mrr": 1.0,
               "ndcg_at_k": 0.9291,
-              "latency_ms_mean": 37.4,
-              "latency_ms_p95": 39.5,
+              "latency_ms_mean": 78.7,
+              "latency_ms_p95": 85.3,
               "queries_without_judgments": 0
             },
             "mixed": {
               "queries": 3,
               "precision_at_k": 0.2,
               "recall_at_k": 1.0,
-              "mrr": 0.8333,
-              "ndcg_at_k": 0.8359,
-              "latency_ms_mean": 38.3,
-              "latency_ms_p95": 40.4,
+              "mrr": 0.6667,
+              "ndcg_at_k": 0.7198,
+              "latency_ms_mean": 78.9,
+              "latency_ms_p95": 82.3,
               "queries_without_judgments": 0
             }
           }
         },
         "index_coverage": {
-          "documents": 11,
-          "indexed_documents": 11,
+          "documents": 15,
+          "indexed_documents": 15,
           "document_coverage_pct": 100.0,
-          "published_set_chunks": 46,
-          "searchable_chunks": 46,
+          "published_set_chunks": 63,
+          "searchable_chunks": 63,
           "chunk_coverage_pct": 100.0
         },
         "params": {
@@ -2936,15 +2936,15 @@
           "vector_candidates": 30,
           "keyword_candidates": 30
         },
-        "started_at": "2026-11-30T14:46:35.690160+00:00",
-        "finished_at": "2026-11-30T14:46:36.609228+00:00",
+        "started_at": "2026-12-13T14:38:34.166007+00:00",
+        "finished_at": "2026-12-13T14:38:35.970343+00:00",
         "per_query": [
           {
             "query_id": "89f3270b-85ba-4413-9c6c-7c55c6a58749",
             "query": "Customer cannot connect to VPS through SSH.",
             "language": "en",
             "category": "ssh",
-            "latency_ms": 45.7,
+            "latency_ms": 91.2,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -2978,7 +2978,7 @@
             "query": "ssh connection refused on port 22",
             "language": "en",
             "category": "ssh",
-            "latency_ms": 38.8,
+            "latency_ms": 98.2,
             "precision_at_k": 0.1,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -3001,9 +3001,9 @@
               },
               {
                 "rank": 3,
-                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
-                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > មិនអាចភ្ជាប់ទៅ VPS តាមរយៈ SSH បាន",
-                "chunk_id": "f86a95fe-d5e4-43db-9789-ae5992dca261"
+                "document_title": "ExampleCloud VPC Configuration Guide (synthetic)",
+                "heading": "Security groups",
+                "chunk_id": "135db77f-07e4-4e20-96dc-35795d7b8e26"
               }
             ]
           },
@@ -3012,11 +3012,11 @@
             "query": "VPS has no internet access, cannot reach the gateway",
             "language": "en",
             "category": "vps-network",
-            "latency_ms": 41.1,
+            "latency_ms": 86.0,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
-            "ndcg_at_k": 0.9587,
+            "ndcg_at_k": 0.9568,
             "relevant_retrieved": 2,
             "relevant_targets": 2,
             "first_relevant_rank": 1,
@@ -3046,11 +3046,11 @@
             "query": "No space left on device",
             "language": "en",
             "category": "disk",
-            "latency_ms": 36.5,
+            "latency_ms": 78.2,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
-            "ndcg_at_k": 0.9558,
+            "ndcg_at_k": 1.0,
             "relevant_retrieved": 2,
             "relevant_targets": 2,
             "first_relevant_rank": 1,
@@ -3063,15 +3063,15 @@
               },
               {
                 "rank": 2,
-                "document_title": "ExampleCloud Support Tickets (synthetic)",
-                "heading": "Ticket SYN-1004",
-                "chunk_id": "e2d1a9dc-d4f5-4f1c-9ee9-e6b20d9a25bd"
-              },
-              {
-                "rank": 3,
                 "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
                 "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > ទំហំថាសពេញ",
                 "chunk_id": "964d2e81-4b24-4935-872e-a190db0ef2e0"
+              },
+              {
+                "rank": 3,
+                "document_title": "ExampleCloud Support Tickets (synthetic)",
+                "heading": "Ticket SYN-1004",
+                "chunk_id": "e2d1a9dc-d4f5-4f1c-9ee9-e6b20d9a25bd"
               }
             ]
           },
@@ -3080,7 +3080,7 @@
             "query": "server CPU is at 100 percent and very slow",
             "language": "en",
             "category": "cpu",
-            "latency_ms": 40.0,
+            "latency_ms": 87.2,
             "precision_at_k": 0.1,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -3114,7 +3114,7 @@
             "query": "domain names do not resolve but ping to an IP works",
             "language": "en",
             "category": "dns",
-            "latency_ms": 42.4,
+            "latency_ms": 104.2,
             "precision_at_k": 0.1,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -3148,7 +3148,7 @@
             "query": "How do I create a private subnet in my VPC?",
             "language": "en",
             "category": "vpc",
-            "latency_ms": 39.5,
+            "latency_ms": 87.0,
             "precision_at_k": 0.1,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -3182,7 +3182,7 @@
             "query": "ERR-VPC-1042",
             "language": "en",
             "category": "vpc",
-            "latency_ms": 38.4,
+            "latency_ms": 95.8,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -3216,7 +3216,7 @@
             "query": "pod stuck in CrashLoopBackOff",
             "language": "en",
             "category": "kubernetes",
-            "latency_ms": 36.0,
+            "latency_ms": 80.7,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -3240,8 +3240,8 @@
               {
                 "rank": 3,
                 "document_title": "ExampleCloud Kubernetes Troubleshooting (synthetic)",
-                "heading": "ExampleCloud Kubernetes Troubleshooting > Node NotReady",
-                "chunk_id": "4464a102-02e4-4a5b-a6ee-2b2316f8da05"
+                "heading": "ExampleCloud Kubernetes Troubleshooting > Service not reachable",
+                "chunk_id": "1cfc30f9-a71d-4787-b61d-415b5d7cc34d"
               }
             ]
           },
@@ -3250,7 +3250,7 @@
             "query": "Kubernetes node NotReady",
             "language": "en",
             "category": "kubernetes",
-            "latency_ms": 36.3,
+            "latency_ms": 80.7,
             "precision_at_k": 0.1,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -3284,7 +3284,7 @@
             "query": "WAF blocks legitimate requests with 403",
             "language": "en",
             "category": "waf",
-            "latency_ms": 37.4,
+            "latency_ms": 82.1,
             "precision_at_k": 0.4,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -3318,7 +3318,7 @@
             "query": "How is a DDoS attack on my website mitigated?",
             "language": "en",
             "category": "ddos",
-            "latency_ms": 36.7,
+            "latency_ms": 84.4,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -3352,7 +3352,7 @@
             "query": "S3 upload fails with AccessDenied 403",
             "language": "en",
             "category": "s3",
-            "latency_ms": 39.8,
+            "latency_ms": 85.0,
             "precision_at_k": 0.1,
             "recall_at_k": 1.0,
             "reciprocal_rank": 0.5,
@@ -3386,7 +3386,7 @@
             "query": "មិនអាចភ្ជាប់ទៅ VPS តាម SSH បានទេ",
             "language": "km",
             "category": "ssh",
-            "latency_ms": 39.5,
+            "latency_ms": 85.3,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -3409,9 +3409,9 @@
               },
               {
                 "rank": 3,
-                "document_title": "ExampleCloud VPS Plans (synthetic)",
-                "heading": "Table: ExampleCloud VPS Plans (synthetic)",
-                "chunk_id": "d64dfa2d-2c33-435d-b5e3-705a2a2fcdd1"
+                "document_title": "មគ្គុទ្ទេសក៍ MySQL - Khmer MySQL guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា MySQL (ទិន្នន័យសំយោគ) > ១. MySQL បដិសេធការតភ្ជាប់",
+                "chunk_id": "4c989895-997e-48b1-a85d-eb8ab1e4cc2d"
               }
             ]
           },
@@ -3420,7 +3420,7 @@
             "query": "ទំហំថាសពេញ",
             "language": "km",
             "category": "disk",
-            "latency_ms": 36.1,
+            "latency_ms": 73.5,
             "precision_at_k": 0.1,
             "recall_at_k": 0.5,
             "reciprocal_rank": 1.0,
@@ -3442,7 +3442,7 @@
             "query": "ការប្រើប្រាស់ CPU ខ្ពស់",
             "language": "km",
             "category": "cpu",
-            "latency_ms": 36.7,
+            "latency_ms": 77.4,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -3465,9 +3465,9 @@
               },
               {
                 "rank": 3,
-                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
-                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > មិនអាចភ្ជាប់ទៅ VPS តាមរយៈ SSH បាន",
-                "chunk_id": "f86a95fe-d5e4-43db-9789-ae5992dca261"
+                "document_title": "មគ្គុទ្ទេសក៍ MySQL - Khmer MySQL guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា MySQL (ទិន្នន័យសំយោគ) > ១. MySQL បដិសេធការតភ្ជាប់",
+                "chunk_id": "4c989895-997e-48b1-a85d-eb8ab1e4cc2d"
               }
             ]
           },
@@ -3476,11 +3476,11 @@
             "query": "VPS មិនអាចភ្ជាប់ internet បាន",
             "language": "mixed",
             "category": "vps-network",
-            "latency_ms": 40.4,
+            "latency_ms": 82.3,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 0.5,
-            "ndcg_at_k": 0.5519,
+            "ndcg_at_k": 0.5174,
             "relevant_retrieved": 2,
             "relevant_targets": 2,
             "first_relevant_rank": 2,
@@ -3510,7 +3510,7 @@
             "query": "SSH timeout នៅលើ VPS",
             "language": "mixed",
             "category": "ssh",
-            "latency_ms": 36.2,
+            "latency_ms": 77.4,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -3544,39 +3544,39 @@
             "query": "DNS មិនដំណើរការ",
             "language": "mixed",
             "category": "dns",
-            "latency_ms": 38.4,
+            "latency_ms": 77.0,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
-            "reciprocal_rank": 1.0,
-            "ndcg_at_k": 0.9558,
+            "reciprocal_rank": 0.5,
+            "ndcg_at_k": 0.6419,
             "relevant_retrieved": 2,
             "relevant_targets": 2,
-            "first_relevant_rank": 1,
+            "first_relevant_rank": 2,
             "top_results": [
               {
                 "rank": 1,
+                "document_title": "មគ្គុទ្ទេសក៍ MySQL - Khmer MySQL guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា MySQL (ទិន្នន័យសំយោគ) > ១. MySQL បដិសេធការតភ្ជាប់",
+                "chunk_id": "4c989895-997e-48b1-a85d-eb8ab1e4cc2d"
+              },
+              {
+                "rank": 2,
                 "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
                 "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > បញ្ហាការដោះស្រាយឈ្មោះ DNS",
                 "chunk_id": "7caf4432-3130-48c5-8f3d-c89a6db3e1b0"
               },
               {
-                "rank": 2,
+                "rank": 3,
                 "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
                 "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > ការប្រើប្រាស់ CPU ខ្ពស់",
                 "chunk_id": "ef368ea4-4c4d-4af6-aa12-788d1df628d6"
-              },
-              {
-                "rank": 3,
-                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
-                "heading": "5. DNS Resolution Failure",
-                "chunk_id": "3293450d-b27c-4a7d-88e2-1d09d198fef5"
               }
             ]
           }
         ]
       },
       {
-        "id": "e929c9a1-f941-450e-a90d-d5eb62a7efae",
+        "id": "b2a0d915-c2fb-4033-83b3-111ea049b445",
         "dataset_id": "b7b94cfe-a94f-478c-816e-a3b9c3054011",
         "method": "hybrid",
         "k": 10,
@@ -3586,9 +3586,9 @@
           "precision_at_k": 0.1842,
           "recall_at_k": 1.0,
           "mrr": 0.9737,
-          "ndcg_at_k": 0.9461,
-          "latency_ms_mean": 267.4,
-          "latency_ms_p95": 366.0,
+          "ndcg_at_k": 0.9407,
+          "latency_ms_mean": 984.2,
+          "latency_ms_p95": 1330.0,
           "queries_without_judgments": 0,
           "by_language": {
             "en": {
@@ -3597,8 +3597,8 @@
               "recall_at_k": 1.0,
               "mrr": 1.0,
               "ndcg_at_k": 0.972,
-              "latency_ms_mean": 266.4,
-              "latency_ms_p95": 352.0,
+              "latency_ms_mean": 1021.3,
+              "latency_ms_p95": 1330.0,
               "queries_without_judgments": 0
             },
             "km": {
@@ -3607,8 +3607,8 @@
               "recall_at_k": 1.0,
               "mrr": 1.0,
               "ndcg_at_k": 0.9665,
-              "latency_ms_mean": 253.5,
-              "latency_ms_p95": 259.9,
+              "latency_ms_mean": 983.9,
+              "latency_ms_p95": 1068.7,
               "queries_without_judgments": 0
             },
             "mixed": {
@@ -3616,19 +3616,19 @@
               "precision_at_k": 0.2,
               "recall_at_k": 1.0,
               "mrr": 0.8333,
-              "ndcg_at_k": 0.8135,
-              "latency_ms_mean": 285.8,
-              "latency_ms_p95": 366.0,
+              "ndcg_at_k": 0.7791,
+              "latency_ms_mean": 823.2,
+              "latency_ms_p95": 863.2,
               "queries_without_judgments": 0
             }
           }
         },
         "index_coverage": {
-          "documents": 11,
-          "indexed_documents": 11,
+          "documents": 15,
+          "indexed_documents": 15,
           "document_coverage_pct": 100.0,
-          "published_set_chunks": 46,
-          "searchable_chunks": 46,
+          "published_set_chunks": 63,
+          "searchable_chunks": 63,
           "chunk_coverage_pct": 100.0
         },
         "params": {
@@ -3639,15 +3639,15 @@
           "vector_candidates": 30,
           "keyword_candidates": 30
         },
-        "started_at": "2026-11-30T14:46:36.611543+00:00",
-        "finished_at": "2026-11-30T14:46:41.956405+00:00",
+        "started_at": "2026-12-13T14:38:35.973258+00:00",
+        "finished_at": "2026-12-13T14:38:54.910516+00:00",
         "per_query": [
           {
             "query_id": "89f3270b-85ba-4413-9c6c-7c55c6a58749",
             "query": "Customer cannot connect to VPS through SSH.",
             "language": "en",
             "category": "ssh",
-            "latency_ms": 288.1,
+            "latency_ms": 998.5,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -3681,7 +3681,7 @@
             "query": "ssh connection refused on port 22",
             "language": "en",
             "category": "ssh",
-            "latency_ms": 247.3,
+            "latency_ms": 1111.1,
             "precision_at_k": 0.1,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -3715,7 +3715,7 @@
             "query": "VPS has no internet access, cannot reach the gateway",
             "language": "en",
             "category": "vps-network",
-            "latency_ms": 249.0,
+            "latency_ms": 894.9,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -3732,15 +3732,15 @@
               },
               {
                 "rank": 2,
-                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
-                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > មិនអាចភ្ជាប់ទៅ VPS តាមរយៈ SSH បាន",
-                "chunk_id": "f86a95fe-d5e4-43db-9789-ae5992dca261"
-              },
-              {
-                "rank": 3,
                 "document_title": "ExampleCloud Support Tickets (synthetic)",
                 "heading": "Ticket SYN-1001",
                 "chunk_id": "0bd38934-49e2-470b-8c75-a49f46d9063c"
+              },
+              {
+                "rank": 3,
+                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > មិនអាចភ្ជាប់ទៅ VPS តាមរយៈ SSH បាន",
+                "chunk_id": "f86a95fe-d5e4-43db-9789-ae5992dca261"
               }
             ]
           },
@@ -3749,7 +3749,7 @@
             "query": "No space left on device",
             "language": "en",
             "category": "disk",
-            "latency_ms": 238.7,
+            "latency_ms": 793.4,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -3783,7 +3783,7 @@
             "query": "server CPU is at 100 percent and very slow",
             "language": "en",
             "category": "cpu",
-            "latency_ms": 264.8,
+            "latency_ms": 805.3,
             "precision_at_k": 0.1,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -3806,9 +3806,9 @@
               },
               {
                 "rank": 3,
-                "document_title": "S3 Object Storage Quota Exceeded (synthetic)",
-                "heading": "S3 Object Storage Quota Exceeded (SYNTHETIC) > Symptoms",
-                "chunk_id": "f437a734-9e2c-478c-a907-44f714e5721b"
+                "document_title": "ExampleCloud Security Advisory Notes (synthetic context)",
+                "heading": "Security advisory notes for ExampleCloud services (synthetic context) > CVE-2023-44487 (HTTP/2 Rapid Reset)",
+                "chunk_id": "55944665-43f7-4b1f-be0d-cd7e9604537b"
               }
             ]
           },
@@ -3817,7 +3817,7 @@
             "query": "domain names do not resolve but ping to an IP works",
             "language": "en",
             "category": "dns",
-            "latency_ms": 260.7,
+            "latency_ms": 1083.1,
             "precision_at_k": 0.1,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -3851,7 +3851,7 @@
             "query": "How do I create a private subnet in my VPC?",
             "language": "en",
             "category": "vpc",
-            "latency_ms": 255.9,
+            "latency_ms": 1215.6,
             "precision_at_k": 0.1,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -3885,7 +3885,7 @@
             "query": "ERR-VPC-1042",
             "language": "en",
             "category": "vpc",
-            "latency_ms": 246.5,
+            "latency_ms": 929.4,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -3919,7 +3919,7 @@
             "query": "pod stuck in CrashLoopBackOff",
             "language": "en",
             "category": "kubernetes",
-            "latency_ms": 250.1,
+            "latency_ms": 799.7,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -3943,8 +3943,8 @@
               {
                 "rank": 3,
                 "document_title": "ExampleCloud Kubernetes Troubleshooting (synthetic)",
-                "heading": "ExampleCloud Kubernetes Troubleshooting > ImagePullBackOff",
-                "chunk_id": "fdcd2e5c-fe6a-466c-8a03-2a5f1dc35652"
+                "heading": "ExampleCloud Kubernetes Troubleshooting > Service not reachable",
+                "chunk_id": "1cfc30f9-a71d-4787-b61d-415b5d7cc34d"
               }
             ]
           },
@@ -3953,7 +3953,7 @@
             "query": "Kubernetes node NotReady",
             "language": "en",
             "category": "kubernetes",
-            "latency_ms": 291.1,
+            "latency_ms": 1217.9,
             "precision_at_k": 0.1,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -3987,7 +3987,7 @@
             "query": "WAF blocks legitimate requests with 403",
             "language": "en",
             "category": "waf",
-            "latency_ms": 258.1,
+            "latency_ms": 1330.0,
             "precision_at_k": 0.4,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -4021,7 +4021,7 @@
             "query": "How is a DDoS attack on my website mitigated?",
             "language": "en",
             "category": "ddos",
-            "latency_ms": 352.0,
+            "latency_ms": 1286.4,
             "precision_at_k": 0.3,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -4044,9 +4044,9 @@
               },
               {
                 "rank": 3,
-                "document_title": "ExampleCloud VPS Troubleshooting Guide (synthetic)",
-                "heading": "3. High CPU Utilization",
-                "chunk_id": "541b2791-6450-4699-8a7d-72c99159045a"
+                "document_title": "ExampleCloud Security Advisory Notes (synthetic context)",
+                "heading": "Security advisory notes for ExampleCloud services (synthetic context) > CVE-2023-44487 (HTTP/2 Rapid Reset)",
+                "chunk_id": "55944665-43f7-4b1f-be0d-cd7e9604537b"
               }
             ]
           },
@@ -4055,7 +4055,7 @@
             "query": "S3 upload fails with AccessDenied 403",
             "language": "en",
             "category": "s3",
-            "latency_ms": 260.3,
+            "latency_ms": 812.2,
             "precision_at_k": 0.1,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -4089,7 +4089,7 @@
             "query": "មិនអាចភ្ជាប់ទៅ VPS តាម SSH បានទេ",
             "language": "km",
             "category": "ssh",
-            "latency_ms": 251.9,
+            "latency_ms": 977.1,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -4123,7 +4123,7 @@
             "query": "ទំហំថាសពេញ",
             "language": "km",
             "category": "disk",
-            "latency_ms": 259.9,
+            "latency_ms": 906.0,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -4157,7 +4157,7 @@
             "query": "ការប្រើប្រាស់ CPU ខ្ពស់",
             "language": "km",
             "category": "cpu",
-            "latency_ms": 248.8,
+            "latency_ms": 1068.7,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -4180,9 +4180,9 @@
               },
               {
                 "rank": 3,
-                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
-                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > ទំហំថាសពេញ",
-                "chunk_id": "964d2e81-4b24-4935-872e-a190db0ef2e0"
+                "document_title": "មគ្គុទ្ទេសក៍ MySQL - Khmer MySQL guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា MySQL (ទិន្នន័យសំយោគ) > ៣. ការតភ្ជាប់ច្រើនពេក",
+                "chunk_id": "644e2ca3-0561-45e5-bd7c-8a6d95a35494"
               }
             ]
           },
@@ -4191,7 +4191,7 @@
             "query": "VPS មិនអាចភ្ជាប់ internet បាន",
             "language": "mixed",
             "category": "vps-network",
-            "latency_ms": 247.6,
+            "latency_ms": 838.3,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 0.5,
@@ -4225,7 +4225,7 @@
             "query": "SSH timeout នៅលើ VPS",
             "language": "mixed",
             "category": "ssh",
-            "latency_ms": 243.9,
+            "latency_ms": 863.2,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
@@ -4259,11 +4259,11 @@
             "query": "DNS មិនដំណើរការ",
             "language": "mixed",
             "category": "dns",
-            "latency_ms": 366.0,
+            "latency_ms": 768.2,
             "precision_at_k": 0.2,
             "recall_at_k": 1.0,
             "reciprocal_rank": 1.0,
-            "ndcg_at_k": 0.834,
+            "ndcg_at_k": 0.7309,
             "relevant_retrieved": 2,
             "relevant_targets": 2,
             "first_relevant_rank": 1,
@@ -4276,15 +4276,15 @@
               },
               {
                 "rank": 2,
-                "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
-                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > បញ្ហាការដោះស្រាយឈ្មោះ DNS",
-                "chunk_id": "7caf4432-3130-48c5-8f3d-c89a6db3e1b0"
+                "document_title": "មគ្គុទ្ទេសក៍ MySQL - Khmer MySQL guide (synthetic)",
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា MySQL (ទិន្នន័យសំយោគ) > ១. MySQL បដិសេធការតភ្ជាប់",
+                "chunk_id": "4c989895-997e-48b1-a85d-eb8ab1e4cc2d"
               },
               {
                 "rank": 3,
                 "document_title": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS - Khmer VPS guide (synthetic)",
-                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > VPS មិនអាចភ្ជាប់អ៊ីនធឺណិតបាន",
-                "chunk_id": "b8c2be56-4a59-4e76-9700-82d6fe145982"
+                "heading": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា VPS (ទិន្នន័យសាកល្បង) > បញ្ហាការដោះស្រាយឈ្មោះ DNS",
+                "chunk_id": "7caf4432-3130-48c5-8f3d-c89a6db3e1b0"
               }
             ]
           }

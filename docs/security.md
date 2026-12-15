@@ -1,8 +1,12 @@
 # Security
 
-Scope: Phase 1 processes internal AskBase knowledge entirely inside the deployment environment.
+Scope: by default AskBase processes knowledge entirely inside the deployment environment.
 No document content leaves the deployment: no external AI APIs, no hosted inference, no hosted
-tracing (LangSmith tracing is force-disabled), no telemetry with document content.
+tracing (LangSmith tracing is force-disabled), no telemetry with document content. The optional
+Phase 2 answer step is governed by the LLM security gateway
+([architecture/LLM_GATEWAY.md](architecture/LLM_GATEWAY.md)); external models are disabled unless
+an administrator enables them, and then only for `public` content. Threat model:
+[security/THREAT_MODEL.md](security/THREAT_MODEL.md). Supply chain: [../security/README.md](../security/README.md).
 
 ## Controls
 

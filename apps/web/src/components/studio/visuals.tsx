@@ -3,7 +3,7 @@
 import clsx from "clsx";
 import { StatTile } from "@/components/ui";
 import { overlaps } from "@/lib/chunking";
-import { fmtNumber, fmtPct } from "@/lib/format";
+import { fmtBytes, fmtNumber, fmtPct } from "@/lib/format";
 import { useT } from "@/lib/i18n";
 import type { ChunkSetCounts, ChunkStats } from "@/lib/types";
 import type { ViewChunk } from "./model";
@@ -91,6 +91,8 @@ export function StatsTiles({ stats, counts }: { stats: ChunkStats; counts?: Chun
     ["Avg tokens", fmtNumber(stats.avg_tokens, 1), `median ${fmtNumber(stats.median_tokens)}`],
     ["Min / max tokens", `${fmtNumber(stats.min_tokens)} / ${fmtNumber(stats.max_tokens)}`, stats.over_size_chunks ? `${stats.over_size_chunks} over size` : undefined],
     ["Overlap", fmtPct(stats.overlap_pct), `coverage ${fmtPct(stats.coverage_pct)}`],
+    ["Chunk tokens (with overlap)", fmtNumber(stats.total_chunk_tokens), stats.overlap_token_excess !== undefined ? `+${fmtNumber(stats.overlap_token_excess)} vs document` : undefined],
+    ["Vector storage (est.)", stats.vector_bytes_estimate !== undefined ? fmtBytes(stats.vector_bytes_estimate) : "—", stats.pgvector_bytes_estimate !== undefined ? `${fmtBytes(stats.pgvector_bytes_estimate)} as pgvector values` : undefined],
     ["Duplicates", fmtNumber(stats.duplicate_chunks), `${stats.exact_duplicates ?? 0} exact · ${stats.near_duplicates ?? 0} near`],
     [t("Approved chunks"), counts ? fmtNumber(counts.approved) : "—", counts ? `${counts.excluded} excluded` : "preview"],
     [t("Embedded chunks"), counts ? fmtNumber(counts.embedded) : "—", counts ? `${counts.searchable} searchable` : "preview"],

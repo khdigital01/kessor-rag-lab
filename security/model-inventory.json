@@ -1,0 +1,42 @@
+{
+  "generated_by": "scripts/security/model_inventory.py",
+  "models": [
+    {
+      "name": "BAAI/bge-m3",
+      "type": "dense text embedding (XLM-RoBERTa encoder, CLS pooling, L2-normalized)",
+      "role": "retrieval: document and query embeddings",
+      "source": "https://huggingface.co/BAAI/bge-m3 (downloaded once by rag-model-init)",
+      "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "license": "MIT",
+      "dimension": 1024,
+      "max_tokens": 8192,
+      "weights": {
+        "file": "model.safetensors",
+        "format": "safetensors (converted from the pinned pytorch_model.bin)",
+        "sha256": "338a446754ea029da269ea934caefe6514bcd03ad2dc57562bd4670e2e4e6fd3",
+        "source_file_sha256": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38",
+        "verified": "at every service start against .prepared.json"
+      },
+      "tokenizer": {
+        "file": "tokenizer.json",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "sha256": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+        "manifest_sha256": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+        "matches_manifest": true
+      },
+      "download_date": "2026-11-28T08:49:00Z",
+      "remote_code": "not executed (trust_remote_code is never enabled)",
+      "runtime": {
+        "torch": "2.15.0+cpu",
+        "sentence-transformers": "6.3.0",
+        "transformers": "5.24.1",
+        "tokenizers": "0.23.3",
+        "safetensors": "0.8.0",
+        "numpy": "2.5.5",
+        "fastapi": "0.165.0"
+      },
+      "network": "inference container has no network egress (ai_network is internal)"
+    }
+  ],
+  "generative_models": "none deployed by default (LLM_ENABLED=false). A local model pulled with `make llm-pull` must be added here with its name, digest and license before use."
+}

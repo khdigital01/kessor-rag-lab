@@ -1,17 +1,17 @@
-# Retrieval evaluation (20261130T144641Z)
+# Retrieval evaluation (20261213T143854Z)
 
 Dataset: AskBase synthetic retrieval set v1 (SYNTHETIC, 19 queries)
 
-Index coverage: {'documents': 11, 'indexed_documents': 11, 'document_coverage_pct': 100.0, 'published_set_chunks': 46, 'searchable_chunks': 46, 'chunk_coverage_pct': 100.0}
+Index coverage: {'documents': 15, 'indexed_documents': 15, 'document_coverage_pct': 100.0, 'published_set_chunks': 63, 'searchable_chunks': 63, 'chunk_coverage_pct': 100.0}
 
 | k | method | P@k | R@k | MRR | nDCG@k | mean latency ms | p95 ms |
 |---|---|---|---|---|---|---|---|
-| 5 | vector | 0.3474 | 0.9737 | 1.0 | 0.9442 | 249.8 | 408.9 |
-| 5 | keyword | 0.3368 | 0.9474 | 0.9474 | 0.9257 | 38.6 | 43.8 |
-| 5 | hybrid | 0.3579 | 0.9737 | 0.9737 | 0.9402 | 256.0 | 332.0 |
-| 10 | vector | 0.1842 | 1.0 | 1.0 | 0.9501 | 255.1 | 547.5 |
-| 10 | keyword | 0.1737 | 0.9737 | 0.9474 | 0.9279 | 38.7 | 45.7 |
-| 10 | hybrid | 0.1842 | 1.0 | 0.9737 | 0.9461 | 267.4 | 366.0 |
+| 5 | vector | 0.3474 | 0.9737 | 1.0 | 0.9442 | 886.5 | 1198.5 |
+| 5 | keyword | 0.3368 | 0.9474 | 0.9211 | 0.9097 | 88.5 | 121.4 |
+| 5 | hybrid | 0.3474 | 0.9737 | 0.9737 | 0.9348 | 1021.2 | 1289.4 |
+| 10 | vector | 0.1842 | 1.0 | 1.0 | 0.9501 | 845.3 | 1360.7 |
+| 10 | keyword | 0.1737 | 0.9737 | 0.9211 | 0.9118 | 84.9 | 104.2 |
+| 10 | hybrid | 0.1842 | 1.0 | 0.9737 | 0.9407 | 984.2 | 1330.0 |
 
 ## By language (k=10)
 
@@ -20,12 +20,12 @@ Index coverage: {'documents': 11, 'indexed_documents': 11, 'document_coverage_pc
 | vector | en | 13 | 1.0 | 1.0 | 0.9617 |
 | vector | km | 3 | 1.0 | 1.0 | 0.9665 |
 | vector | mixed | 3 | 1.0 | 1.0 | 0.8835 |
-| keyword | en | 13 | 0.9615 | 1.0 | 0.9489 |
+| keyword | en | 13 | 0.9615 | 1.0 | 0.9521 |
 | keyword | km | 3 | 1.0 | 0.8333 | 0.9291 |
-| keyword | mixed | 3 | 0.8333 | 1.0 | 0.8359 |
+| keyword | mixed | 3 | 0.6667 | 1.0 | 0.7198 |
 | hybrid | en | 13 | 1.0 | 1.0 | 0.972 |
 | hybrid | km | 3 | 1.0 | 1.0 | 0.9665 |
-| hybrid | mixed | 3 | 0.8333 | 1.0 | 0.8135 |
+| hybrid | mixed | 3 | 0.8333 | 1.0 | 0.7791 |
 
 ## Per query (hybrid, k=10)
 

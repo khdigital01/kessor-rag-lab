@@ -32,6 +32,69 @@ def clean_cids(text: str) -> tuple[str, int]:
     return CID.sub(repl, text), unmapped
 
 
+_DIGITS = re.compile(r"\d+")
+EDGE_LINES = 2           # lines at the top and at the bottom of a page that can be a header/footer
+REPEAT_MIN_PAGES = 3
+REPEAT_MIN_SHARE = 0.6
+
+
+SHORT_LINE_WORDS = 8     # only short lines (page numbers, dates, running titles) are compared with numbers masked
+
+
+def _edge_key(text: str) -> str:
+    """Comparison key: case and spacing ignored; numbers masked only in short lines, so
+    'Page 3 of 9' matches 'Page 4 of 9' but numbered body sentences stay distinct."""
+    norm = " ".join(text.lower().split())
+    return _DIGITS.sub("#", norm) if len(norm.split()) <= SHORT_LINE_WORDS else norm
+
+
+def _edges(lines: list[dict]) -> tuple[list[dict], list[dict]]:
+    texts = [ln for ln in lines if (ln.get("text") or "").strip()]
+    top = texts[:EDGE_LINES]
+    bottom = [ln for ln in texts[-EDGE_LINES:] if all(ln is not t for t in top)]
+    return top, bottom
+
+
+def strip_repeated_lines(pages: list[list[dict]]) -> list[dict]:
+    """Remove page headers and footers in place.
+
+    A line is removed only when it is among the first (header) or last (footer) EDGE_LINES
+    lines of a page and the same key occurs in that same position on at least REPEAT_MIN_PAGES
+    pages and REPEAT_MIN_SHARE of all pages. A page is never emptied: if removal would leave no
+    text, that page is kept as it is. Returns what was removed (example text and page count).
+    """
+    n = len(pages)
+    if n < REPEAT_MIN_PAGES:
+        return []
+    seen: dict[tuple[str, str], set[int]] = {}
+    for i, lines in enumerate(pages):
+        top, bottom = _edges(lines)
+        for where, group in (("top", top), ("bottom", bottom)):
+            for ln in group:
+                seen.setdefault((where, _edge_key(ln["text"])), set()).add(i)
+    threshold = max(REPEAT_MIN_PAGES, int(REPEAT_MIN_SHARE * n + 0.999))
+    repeated = {wk for wk, idx in seen.items() if len(idx) >= threshold}
+    if not repeated:
+        return []
+    removed: dict[tuple[str, str], dict] = {}
+    for lines in pages:
+        top, bottom = _edges(lines)
+        drop = {id(ln) for where, group in (("top", top), ("bottom", bottom)) for ln in group
+                if (where, _edge_key(ln["text"])) in repeated}
+        keep = [ln for ln in lines if id(ln) not in drop]
+        if drop and not any((ln.get("text") or "").strip() for ln in keep):
+            continue  # header/footer-only page: keep it rather than create an empty page
+        for where, group in (("top", top), ("bottom", bottom)):
+            for ln in group:
+                if id(ln) in drop:
+                    r = removed.setdefault((where, _edge_key(ln["text"])),
+                                           {"position": "header" if where == "top" else "footer",
+                                            "example": ln["text"][:120], "pages": 0})
+                    r["pages"] += 1
+        lines[:] = keep
+    return list(removed.values())
+
+
 def _line_style(line: dict) -> tuple[float, bool]:
     chars = line.get("chars") or []
     if not chars:
@@ -77,6 +140,7 @@ class PdfParser:
             body_size = size_hist.most_common(1)[0][0] if size_hist else 10.0
             heading_sizes = sorted({s for s in size_hist if s >= body_size * 1.15}, reverse=True)[:4]
 
+            removed = strip_repeated_lines(pages) if options.strip_repeated_lines else []
             meta = pdf.metadata or {}
             b = DocumentBuilder(title=options.title_hint or (meta.get("Title") or None))
             b.metadata.update({"page_count": n_pages, "pdf_producer": str(meta.get("Producer", ""))[:120]})
@@ -119,7 +183,10 @@ class PdfParser:
             doc = b.build()
 
         doc.metadata.update({"ocr_pages": ocr_pages, "scanned_pages": scanned_pages, "body_font_size": body_size,
-                             "unmapped_glyphs": unmapped_total})
+                             "unmapped_glyphs": unmapped_total, "removed_headers_footers": removed})
+        if removed:
+            doc.warnings.append(f"Removed {sum(r['pages'] for r in removed)} repeated header/footer lines "
+                                f"({len(removed)} distinct); set PDF_STRIP_REPEATED_LINES=false to keep them")
         if unmapped_total:
             doc.warnings.append(f"{unmapped_total} glyphs had no Unicode mapping and were removed")
         if scanned_pages and not ocr_pages:

@@ -45,6 +45,13 @@ x-python-env: &python-env
   DOCUMENT_PURGE_AFTER_DAYS: ${RAG_DOCUMENT_PURGE_AFTER_DAYS:-30}
   CONNECTOR_ALLOWED_HOSTS: ${RAG_CONNECTOR_ALLOWED_HOSTS:-}
   OTEL_EXPORTER_OTLP_ENDPOINT: ${RAG_OTEL_ENDPOINT:-}
+  # Retrieval (defaults: 30 semantic + 30 keyword candidates, RRF k=60, 20 hybrid results)
+  SEMANTIC_TOP_K: ${RAG_SEMANTIC_TOP_K:-30}
+  KEYWORD_TOP_K: ${RAG_KEYWORD_TOP_K:-30}
+  HYBRID_TOP_K: ${RAG_HYBRID_TOP_K:-20}
+  RRF_K: ${RAG_RRF_K:-60}
+  KEYWORD_EXACT_BOOST: ${RAG_KEYWORD_EXACT_BOOST:-1.0}
+  PDF_STRIP_REPEATED_LINES: ${RAG_PDF_STRIP_REPEATED_LINES:-true}
   LANGCHAIN_TRACING_V2: "false"
   LANGSMITH_TRACING: "false"
 
@@ -245,6 +252,51 @@ services:
     mem_limit: 4g
     restart: unless-stopped
 
+  # ------------------------------------------------------------------ optional local LLM (profile "llm")
+  # `docker compose --profile llm up -d rag-llm` then `make llm-pull MODEL=<name>`. Not started by default.
+  # rag-llm sits only on the internal ai_network: it cannot reach the internet. rag-llm-pull is the one
+  # container allowed to download model files, and only when run explicitly.
+  rag-llm:
+    image: ollama/ollama:0.40.22
+    profiles: ["llm"]
+    <<: [*logging, *hardening]
+    environment:
+      OLLAMA_MODELS: /models
+      OLLAMA_HOST: 0.0.0.0:11434
+      OLLAMA_NOPRUNE: "1"
+      HOME: /tmp
+    volumes: [llm_models:/models]
+    tmpfs: [/tmp:size=64m]
+    networks: [ai_network]
+    mem_limit: ${RAG_LLM_MEM_LIMIT:-4g}
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+
+  rag-llm-pull:
+    image: ollama/ollama:0.40.22
+    profiles: ["llm-pull"]
+    <<: [*logging, *hardening]
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        test -n "$$PULL_MODEL" || { echo "Set MODEL=<name>, e.g. make llm-pull MODEL=<model:tag>"; exit 2; }
+        ollama serve >/tmp/serve.log 2>&1 &
+        sleep 3
+        ollama pull "$$PULL_MODEL" && ollama list
+    environment:
+      OLLAMA_MODELS: /models
+      HOME: /tmp
+      PULL_MODEL: ${MODEL:-}
+    volumes: [llm_models:/models]
+    tmpfs: [/tmp:size=64m]
+    networks: [model_download]
+    restart: "no"
+
   # ------------------------------------------------------------------ application tier
   rag-api:
     build: { context: ., dockerfile: apps/api/Dockerfile, target: runtime }
@@ -255,6 +307,25 @@ services:
       SERVICE_NAME: rag-api
       DB_USER: rag_app
       DB_PASSWORD: ${RAG_APP_DB_PASSWORD}
+      # Answer generation (Phase 2). Off by default: the platform works as retrieval-only.
+      # Only rag-api receives these; workers never see a model endpoint or key.
+      LLM_ENABLED: ${RAG_LLM_ENABLED:-false}
+      LLM_MODE: ${RAG_LLM_MODE:-retrieval_only}
+      ALLOW_EXTERNAL_LLM: ${RAG_ALLOW_EXTERNAL_LLM:-false}
+      FINAL_TOP_K: ${RAG_FINAL_TOP_K:-5}
+      LLM_MAX_CONTEXT_TOKENS: ${RAG_LLM_MAX_CONTEXT_TOKENS:-8192}
+      LLM_RESERVED_OUTPUT_TOKENS: ${RAG_LLM_RESERVED_OUTPUT_TOKENS:-1024}
+      LLM_MIN_EVIDENCE_SIMILARITY: ${RAG_LLM_MIN_EVIDENCE_SIMILARITY:-0.5}
+      LLM_INJECTION_ACTION: ${RAG_LLM_INJECTION_ACTION:-flag}
+      LLM_DIAGNOSTIC_LOGGING: ${RAG_LLM_DIAGNOSTIC_LOGGING:-false}
+      LOCAL_LLM_PROVIDER: ${RAG_LOCAL_LLM_PROVIDER:-openai_compatible}
+      LOCAL_LLM_BASE_URL: ${RAG_LOCAL_LLM_BASE_URL:-}
+      LOCAL_LLM_MODEL: ${RAG_LOCAL_LLM_MODEL:-}
+      LOCAL_LLM_CONTEXT_TOKENS: ${RAG_LOCAL_LLM_CONTEXT_TOKENS:-8192}
+      EXTERNAL_LLM_MODEL: ${RAG_EXTERNAL_LLM_MODEL:-}
+      EXTERNAL_LLM_CONTEXT_TOKENS: ${RAG_EXTERNAL_LLM_CONTEXT_TOKENS:-8192}
+      # External key: development reads it from .env; production uses EXTERNAL_LLM_API_KEY_FILE (Docker secret).
+      EXTERNAL_LLM_API_KEY: ${RAG_EXTERNAL_LLM_API_KEY:-}
     volumes: [model_cache:/models:ro]
     read_only: true
     tmpfs: [/tmp:size=512m]
@@ -375,6 +446,7 @@ networks:
     ipam: { config: [{ subnet: "${RAG_SUBNET_PREFIX:-10.231}.8.0/24" }] }
 
 volumes:
+  llm_models: {}
   postgres_data: {}
   redis_data: {}
   storage_data: {}
