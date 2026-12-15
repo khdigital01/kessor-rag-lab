@@ -22,7 +22,7 @@ help: ## Show targets
 init: env up seed health ## First run: secrets, images, model download, migrations, seed data, health check
 
 env: ## Create .env with random development secrets (inside a container)
-	docker run --rm -v "$(CURDIR)":/w -w /w $(PY_IMAGE) python scripts/init/make_env.py .env.example .env
+	docker run --rm --user "$$(id -u):$$(id -g)" -v "$(CURDIR)":/w -w /w $(PY_IMAGE) python scripts/init/make_env.py .env.example .env
 
 secrets: ## Create ./secrets/* Docker secret files for compose.prod.yml (inside a container)
 	docker run --rm --user "$$(id -u):$$(id -g)" -v "$(CURDIR)":/w -w /w $(PY_IMAGE) python scripts/init/make_secrets.py secrets

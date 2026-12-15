@@ -1,0 +1,21 @@
+# Optional: keep documents in an external S3-compatible service (for example DP CLOUD S3)
+# instead of the bundled SeaweedFS container.
+#
+# Add this file after compose.prod.yml in .env:
+#   COMPOSE_FILE=compose.yml:compose.prod.yml:compose.external-s3.yml
+# and set RAG_S3_ENDPOINT_URL, RAG_S3_REGION and RAG_S3_BUCKET in .env. Put the provider's access
+# key and secret key in secrets/s3_access_key and secrets/s3_secret_key (production reads them
+# from those files). The service must support path-style requests and signature version 4.
+# See docs/install/UBUNTU.md.
+services:
+  rag-storage:
+    # The bundled object store is not started. Enable the profile only to copy old objects over.
+    profiles: ["bundled-storage"]
+
+  rag-storage-init:
+    # Creates the bucket if it is missing; `make backup` and `make restore` also run in this
+    # container. data_network is internal (no route out), so add application_network, the
+    # network the API and worker already use to reach outside services.
+    networks: [data_network, application_network]
+    depends_on: !override
+      rag-certs-init: { condition: service_completed_successfully }

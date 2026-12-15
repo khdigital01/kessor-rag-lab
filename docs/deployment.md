@@ -76,6 +76,9 @@ that range is used on your host or VPN.
 
 ## Production
 
+Step-by-step guide for an Ubuntu server (we recommend DP CLOUD, the local cloud in Cambodia):
+[install/UBUNTU.md](install/UBUNTU.md). The summary:
+
 1. Prepare the host: Docker, a DNS name, a TLS certificate.
 2. `make secrets` creates `./secrets/*` (Docker secrets). Put the certificate chain and key in
    `./secrets/tls/tls.crt` and `./secrets/tls/tls.key`.
@@ -131,9 +134,21 @@ are an integration contract still to be provided.
 
 ### Object storage
 
-Production uses external S3 (`S3_ENDPOINT_URL`, path-style, checksums only when required). The
-bucket must be private; enable server-side encryption and versioning on the storage provider's side.
-`rag-storage` can then be removed from the production stack.
+Production can keep documents in an external S3-compatible service such as DP CLOUD S3
+(`S3_ENDPOINT_URL`, path-style, Signature Version 4, checksums only when required). The bucket
+must be private; enable server-side encryption and versioning on the storage provider's side.
+
+Add [compose.external-s3.yml](../compose.external-s3.yml) after `compose.prod.yml` in
+`COMPOSE_FILE`, and put the provider's keys in `secrets/s3_access_key` and
+`secrets/s3_secret_key`. The file does two things:
+- **Stops the bundled storage:** the `rag-storage` container is not started.
+- **Lets `rag-storage-init` reach the provider:** that container creates the bucket and runs
+  `make backup` and `make restore`. It normally sits only on the internal `data_network`, which
+  has no route out, so the file adds `application_network`.
+
+Tested on 2026-12-15 against an S3-compatible test server outside the stack:
+- **Without the file:** the endpoint was unreachable.
+- **With the file:** bucket creation, upload, read-back and delete all worked.
 
 ## Initialization commands
 

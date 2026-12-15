@@ -37,7 +37,7 @@ services:
       test: ["CMD-SHELL", "REDISCLI_AUTH=\"$$(cat /run/secrets/redis_password)\" redis-cli ping | grep -q PONG"]
     secrets: [redis_password]
 
-  # Production normally points S3_ENDPOINT_URL at external S3; this local service can be removed then.
+  # For external S3 (for example DP CLOUD S3) add compose.external-s3.yml, which stops this service.
   rag-storage:
     environment:
       S3_ACCESS_KEY: ""

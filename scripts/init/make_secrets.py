@@ -20,8 +20,13 @@ for n in names:
         print(f"kept    {f}")
         continue
     f.write_text(secrets.token_urlsafe(32))
-    f.chmod(0o600)
     print(f"created {f}")
+# Compose (without Swarm) bind-mounts secret files with their host permissions, and the services
+# read them as non-root users (app uid 10001, postgres, keycloak). The files are therefore 0644;
+# the 0700 directory is what keeps other host users out.
+root.chmod(0o700)
+for n in names:
+    (root / n).chmod(0o644)
 print(f"First administrator: username 'admin' (RAG_BOOTSTRAP_ADMIN_USERNAME), password in {root}/bootstrap_admin_password; "
       "it must be changed at first sign-in.")
 if not (root / "tls" / "tls.crt").exists():

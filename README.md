@@ -53,9 +53,10 @@ All 13 labs have Khmer explanations. Measured results are in
 
 * **Docker-based and self-hosted.** Every component runs in containers on your own machine or
   server. Nothing else is installed on the host.
-* **Infrastructure-neutral.** It runs on a laptop, an on-premises server or a cloud virtual
-  machine from any provider. DP CLOUD is one optional place to host it; the lab does not depend
-  on any provider.
+* **Your data, in your country.** We recommend deploying on **DP CLOUD**, the local cloud in
+  Cambodia: with a DP CLOUD server, DP CLOUD S3 and external AI left off, your documents, chunks
+  and vectors stay in Cambodia. The lab has no dependency on any provider, so it also runs on a
+  laptop (for testing), an on-premises server or any other Ubuntu server.
 * **CPU-compatible.** All core exercises run on a CPU. No GPU is needed.
 * **No mandatory external AI service.** Embeddings and search run locally and offline after the
   model is downloaded once. External language models stay off unless an administrator enables
@@ -63,10 +64,11 @@ All 13 labs have Khmer explanations. Measured results are in
 * **For education and research.** All documents, users and questions in this repository are
   synthetic.
 
-## Quick start
+## Quick start (your computer, for testing)
 
 Requirements: Docker Engine or Docker Desktop with Compose v2 (about 6 GB of memory for
-Docker), Git. Nothing else on the host.
+Docker), Git. Nothing else on the host. To run the lab for a class, a team or real documents,
+deploy it on a server instead: see [Deploy on DP CLOUD](#deploy-on-dp-cloud-recommended).
 
 ```bash
 git clone <repository-url> kessor-rag-lab && cd kessor-rag-lab
@@ -91,11 +93,25 @@ set `RAG_AUTH_SSO_ENABLED=true` in `.env` and run `docker compose up -d` to add 
 Without Make:
 
 ```bash
-docker run --rm -v "$PWD":/w -w /w python:3.12.16-slim-bookworm python scripts/init/make_env.py .env.example .env
+docker run --rm --user "$(id -u):$(id -g)" -v "$PWD":/w -w /w python:3.12.16-slim-bookworm python scripts/init/make_env.py .env.example .env
 docker compose up -d --build
-docker compose exec -e RAG_DEV_USER_PASSWORD="$(grep ^RAG_DEV_USER_PASSWORD .env | cut -d= -f2)" rag-api python /app/scripts/init/seed_dev.py
+RAG_DEV_USER_PASSWORD="$(grep ^RAG_DEV_USER_PASSWORD .env | cut -d= -f2-)" docker compose exec -e RAG_DEV_USER_PASSWORD rag-api python /app/scripts/init/seed_dev.py
 docker compose exec rag-api python /app/scripts/healthcheck.py
 ```
+
+## Deploy on DP CLOUD (recommended)
+
+For a class, a team or real documents, run the lab on a server. We recommend **DP CLOUD**, the
+local cloud in Cambodia:
+
+| Where | Use it for |
+|---|---|
+| **DP CLOUD server** (Ubuntu) | The full lab over HTTPS on your own domain. Your documents stay inside Cambodia. |
+| **DP CLOUD S3** | Many documents: the original files go to a private DP CLOUD S3 bucket ([compose.external-s3.yml](compose.external-s3.yml)). |
+| Your computer | Testing only ([Quick start](#quick-start-your-computer-for-testing)). |
+
+Step by step: **[Install on an Ubuntu server (DP CLOUD)](docs/install/UBUNTU.md)**. It covers
+server size, Docker, HTTPS, production settings, DP CLOUD S3, first sign-in and backups.
 
 ## Commands
 
@@ -164,6 +180,7 @@ Python unit tests live in `tests/unit` (shared by the API and worker images) rat
 * [API](docs/api.md) — authentication, conventions, endpoint list
 * [Chunking](docs/chunking.md) — strategies, configuration, lifecycle, Khmer handling
 * [Security](docs/security.md) — controls, tests, egress policy, limitations
+* [Install on an Ubuntu server (DP CLOUD)](docs/install/UBUNTU.md) — step by step, with HTTPS and DP CLOUD S3
 * [Deployment](docs/deployment.md) — development, production, company SSO, backup, monitoring
 * [Development status](DEVELOPMENT_STATUS.md) — Phase 1 milestones and limitations
 * [Branding](docs/BRANDING.md) — names, logo, colors and legacy internal identifiers
