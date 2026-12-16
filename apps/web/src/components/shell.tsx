@@ -15,6 +15,7 @@ import {
   Menu,
   MessageSquareText,
   Moon,
+  PackageCheck,
   Plug,
   ScrollText,
   Scissors,
@@ -67,6 +68,7 @@ const ADMIN: NavItem[] = [
   { href: "/admin/users", label: "Users", icon: <Users className="size-4" />, anyOf: ["system.configure", "audit.read"] },
   { href: "/admin/roles", label: "Roles", icon: <KeyRound className="size-4" />, perm: "knowledge.read" },
   { href: "/admin/security", label: "Security", icon: <Shield className="size-4" />, anyOf: ["system.configure", "audit.read"] },
+  { href: "/admin/sbom", label: "SBOM", icon: <PackageCheck className="size-4" />, anyOf: ["system.configure", "audit.read"] },
   { href: "/admin/audit", label: "Audit log", icon: <ScrollText className="size-4" />, perm: "audit.read" },
   { href: "/admin/system", label: "System", icon: <Server className="size-4" />, perm: "system.configure" },
 ];

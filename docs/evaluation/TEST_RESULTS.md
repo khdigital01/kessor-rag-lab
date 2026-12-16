@@ -92,3 +92,21 @@ The visible branding was changed from AskBase to KESSOR RAG Lab
 | Data | same documents, chunks and embeddings (Docker project and volumes unchanged) |
 
 New screenshots: `tests/e2e/screenshots/welcome.png`; the others were regenerated.
+
+## SBOM page and stored-name rename (2026-12-16)
+
+Same host (MacBook, Docker Desktop VM shared with other projects), stack restarted after a reboot.
+
+| Check | Result |
+|---|---|
+| Ruff lint, TypeScript `tsc --noEmit` | pass |
+| Python unit tests (`make test-unit`) | 118 + 5 passed |
+| Web unit tests (`make test-web`) | 18 passed |
+| Integration (`make test-integration`) | 23 passed |
+| Security (`make test-security`) + offline embedding check | 53 passed, 2 skipped; offline |
+| Retrieval evaluation (`make test-evaluation`, renamed dataset looked up by name) | 2 passed |
+| Browser end to end (`make test-e2e`) | 4 passed, including the new "stored names use the KESSOR RAG Lab brand" (/settings, /evaluation: no "AskBase") and "SBOM page …" (admin.dev, CycloneDX download) |
+| `GET /api/v1/admin/supply-chain` | 200 for admin.dev, 403 for support.dev |
+| SBOM download | CycloneDX (`bomFormat` CycloneDX) and SPDX (`SPDX-2.3`) 200; unknown or path-like names 404; unknown format 422 |
+| Health (`make health`) | healthy |
+| Database text columns containing "askbase" (all tables) | before: chunking configuration names 2, evaluation dataset names 2, user emails 15, SBOM fixture text 1 version; after: only version 1 of the SBOM fixture (1 version, 1 chunk, 1 revision), kept as document history; search uses only the active version 2 (`d.active_version_id = c.document_version_id`) |

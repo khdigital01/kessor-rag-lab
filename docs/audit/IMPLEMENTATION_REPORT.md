@@ -103,6 +103,7 @@ Status legend: **Tested** = implemented and tested · **Not tested** = implement
 | Security dashboard (policies, blocked requests, redactions, model inventory) | partial | LLM gateway section | API checked (admin 200, manager 403) | Not tested (no automated assertion) |
 | Retrieval evaluation (Recall, Precision, MRR, nDCG, latency, CPU, RAM, storage) | partial | `make benchmark` | executed, see benchmarks | Tested |
 | SBOM CycloneDX + SPDX | missing | `make sbom` (Syft) | executed on source + 4 release images | Tested |
+| SBOM page in the app (2026-12-16) | missing | `/admin/sbom`: gate, scans, SBOM downloads, vulnerabilities, model inventory | e2e `SBOM page lists the SBOMs…` (admin.dev, CycloneDX download); API 200 admin, 403 support.dev; unknown name 404 | Tested |
 | Vulnerability scan | missing | `make vuln-scan` (Grype) | executed | Tested |
 | Secret scan | missing | `make secrets-scan` (Gitleaks) | executed + positive control | Tested |
 | Static analysis | missing | `make sast` (Semgrep) | executed, 3 ERRORs reviewed as false positives | Tested |

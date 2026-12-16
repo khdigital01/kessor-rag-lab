@@ -151,7 +151,7 @@ SBOM = {
     "metadata": {
         "timestamp": "2026-12-01T00:00:00Z",
         "component": {"type": "application", "name": "webshop", "version": "2.3.1",
-                      "description": "SYNTHETIC application used by the AskBase lab. Not a real product.",
+                      "description": "SYNTHETIC application used by KESSOR RAG Lab. Not a real product.",
                       "hashes": [{"alg": "SHA-256", "content": ARTIFACT_SHA256}]},
     },
     "components": [

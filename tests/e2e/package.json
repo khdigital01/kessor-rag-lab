@@ -1,7 +1,7 @@
 {
   "name": "askbase-e2e",
   "private": true,
-  "description": "End-to-end acceptance tests (Playwright) for AskBase. Run with: docker compose --profile e2e run --rm rag-e2e",
+  "description": "End-to-end acceptance tests (Playwright) for KESSOR RAG Lab. Run with: docker compose --profile e2e run --rm rag-e2e",
   "scripts": {
     "test": "playwright test"
   },

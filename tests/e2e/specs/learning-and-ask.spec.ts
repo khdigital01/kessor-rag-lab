@@ -9,10 +9,10 @@ const USER = process.env.E2E_USER ?? "manager.dev";
 const PASSWORD = process.env.E2E_PASSWORD ?? "";
 const SHOTS = "screenshots";
 
-async function signIn(page: Page) {
+async function signIn(page: Page, user = USER) {
   await page.goto("/dashboard");
   await page.waitForURL(/\/login/);
-  await page.getByTestId("login-username").fill(USER);
+  await page.getByTestId("login-username").fill(user);
   await page.getByTestId("login-password").fill(PASSWORD);
   await page.getByTestId("login-submit").click();
   await page.waitForURL(/\/dashboard/);
@@ -102,4 +102,34 @@ test("learning lab, search explanations and ask (retrieval only + preview)", asy
   });
 
   expect(consoleErrors.filter((e) => !/favicon|Download the React DevTools/i.test(e))).toEqual([]);
+});
+
+test("stored names use the KESSOR RAG Lab brand", async ({ page }) => {
+  test.skip(!PASSWORD, "E2E_PASSWORD is not set");
+  await signIn(page);
+  for (const [path, expected] of [
+    ["/settings", "KESSOR RAG Lab default"],
+    ["/evaluation", "KESSOR RAG Lab synthetic retrieval set v1"],
+  ] as const) {
+    await page.goto(path);
+    await expect(page.locator("main")).toContainText(expected);
+    await expect(page.locator("body")).not.toContainText(/askbase/i);
+  }
+});
+
+test("SBOM page lists the SBOMs, scan results and downloads (administrator)", async ({ page }) => {
+  test.skip(!PASSWORD, "E2E_PASSWORD is not set");
+  await signIn(page, "admin.dev");
+  await page.getByRole("link", { name: "SBOM" }).click();
+  await page.waitForURL(/\/admin\/sbom/);
+  await expect(page.getByTestId("sbom-page")).toBeVisible();
+  await expect(page.getByTestId("sbom-list")).toContainText("source");
+  await expect(page.getByTestId("sbom-gate")).toContainText(/PASS|FAIL/);
+  await expect(page.getByTestId("sbom-vulnerabilities")).toContainText("Critical");
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByTestId("sbom-list").getByRole("link", { name: "CycloneDX" }).first().click(),
+  ]);
+  expect(download.suggestedFilename()).toMatch(/^kessor-rag-lab-.+\.cdx\.json$/);
+  await page.screenshot({ path: `${SHOTS}/sbom.png`, fullPage: true });
 });

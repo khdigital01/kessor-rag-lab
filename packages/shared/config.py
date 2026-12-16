@@ -30,6 +30,8 @@ class Settings(BaseSettings):
     service_name: str = Field(default="rag-api", alias="SERVICE_NAME")
     log_level: str = Field(default="INFO", alias="LOG_LEVEL")
     public_base_url: str = Field(default="http://localhost:18080", alias="PUBLIC_BASE_URL")
+    # SBOMs, scan reports and the model inventory (`make sbom vuln-scan secrets-scan sast security-report`).
+    security_dir: str = Field(default="/app/security", alias="SECURITY_DIR")
 
     # PostgreSQL: each process connects with its own role (rag_app, rag_worker, rag_migrator).
     db_host: str = Field(default="rag-postgres", alias="DB_HOST")

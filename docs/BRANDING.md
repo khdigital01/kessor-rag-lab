@@ -65,6 +65,20 @@ page background.
 Routes, API endpoints, ports (`127.0.0.1:18080` and `127.0.0.1:18443`), sign-in, environment
 variable names and data are unchanged.
 
+### Stored names renamed on 2026-12-16
+
+These were visible in the app and are now renamed in the database and in the code that creates or
+looks them up (nothing was deleted):
+
+* the default chunking configuration: `KESSOR RAG Lab default (heading-aware recursive 500/80)`;
+* the evaluation datasets: `KESSOR RAG Lab synthetic retrieval set v1` and
+  `KESSOR RAG Lab hybrid search benchmark v1`;
+* the synthetic user emails: `*@kessor-rag-lab.test`;
+* the synthetic SBOM fixture text (uploaded as version 2 of the same document).
+
+`tests/evaluation/results/benchmark-latest.json` keeps the old dataset names because it records a
+run made before the rename.
+
 ## Legacy identifiers that keep the name AskBase
 
 | Identifier | Where | Why it stays | What a rename would take |
@@ -73,12 +87,8 @@ variable names and data are unchanged.
 | Image names `askbase/*` | `compose.yml`, `compose.dev.yml`, Makefile (`SBOM_IMAGES`), CI workflow | No data depends on them, but SBOM and scan file names and the CI gate use them. | Rebuild every image under the new name and update the Makefile and CI. Low risk; deferred. |
 | Sign-in realm `askbase` and issuer `…/auth/realms/askbase` | `OIDC_ISSUER` defaults, realm files `infra/keycloak/askbase-realm*.json`, tests, seed script | The realm name is stored in Keycloak's database and in every issued token. | Import a renamed realm, change the issuer settings, sign everyone in again. |
 | Storage bucket `askbase-documents` | `.env` (`RAG_S3_BUCKET`), `packages/shared/config.py` | Every uploaded original is stored in this bucket. | Copy all objects to a new bucket and switch the setting. |
-| Synthetic user emails `*@askbase.test` | `scripts/init/bootstrap.py`, the Keycloak realm file | Stored in the users table and in Keycloak. `.test` is a reserved, never-real domain. | Update the users in both places. |
-| Evaluation dataset names `AskBase synthetic retrieval set v1` and `AskBase hybrid search benchmark v1` | database, `scripts/init/seed_dev.py`, benchmark script, evaluation test | They are stored data. The benchmark and the tests look them up by name. | Rename in the database, the seed script and the tests together. |
-| Default chunking configuration `AskBase default (heading-aware recursive 500/80)` | database, `scripts/init/bootstrap.py` | Stored data, referenced by existing chunk sets. | Rename in the database and the bootstrap script together. |
-| Text of the synthetic SBOM fixture ("used by the AskBase lab") | `tests/fixtures/documents/sbom-webshop.cdx.json`, its generator | It is already ingested. Changing it creates a new document version and changes the benchmark corpus. | Regenerate the fixtures, re-seed and re-run the benchmark. |
+| npm package names `askbase-web`, `askbase-e2e` | `apps/web/package.json`, `tests/e2e/package.json` and their lock files | Private packages, never published. Renaming changes the lock files and forces a reinstall inside the images. (Their descriptions now say KESSOR RAG Lab.) | Rename with the next dependency update. |
 | Celery application name `askbase` | `packages/shared/celery_client.py` | Internal task namespace, never shown. | None needed. |
-| npm package names and descriptions (`askbase-web`, `askbase-e2e`) | `apps/web/package.json`, `tests/e2e/package.json` and their lock files | Private packages, never published. Renaming changes the lock files and forces a reinstall inside the images. | Rename with the next dependency update. |
 | Grafana dashboard UID `askbase-overview`, provider `askbase` | `infra/monitoring/grafana/` | Bookmarks and links use the UID. The visible title was changed. | Change the UID and update the bookmarks. |
 | Migration `0001` header comment, PostgreSQL init log line | `infra/migrations/sql/0001_schema.sql`, `infra/postgres/init/` | Historical files that run once. | None needed. |
 | `askbase12345` in the weak-password list | `packages/security/passwords.py` | Still a guessable password, so it stays blocked. `kessor123456`, `kessorraglab` and `kessorrag1234` were added. | — |

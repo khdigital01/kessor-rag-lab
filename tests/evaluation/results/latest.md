@@ -1,17 +1,17 @@
-# Retrieval evaluation (20261213T143854Z)
+# Retrieval evaluation (20261216T010401Z)
 
-Dataset: AskBase synthetic retrieval set v1 (SYNTHETIC, 19 queries)
+Dataset: KESSOR RAG Lab synthetic retrieval set v1 (SYNTHETIC, 19 queries)
 
 Index coverage: {'documents': 15, 'indexed_documents': 15, 'document_coverage_pct': 100.0, 'published_set_chunks': 63, 'searchable_chunks': 63, 'chunk_coverage_pct': 100.0}
 
 | k | method | P@k | R@k | MRR | nDCG@k | mean latency ms | p95 ms |
 |---|---|---|---|---|---|---|---|
-| 5 | vector | 0.3474 | 0.9737 | 1.0 | 0.9442 | 886.5 | 1198.5 |
-| 5 | keyword | 0.3368 | 0.9474 | 0.9211 | 0.9097 | 88.5 | 121.4 |
-| 5 | hybrid | 0.3474 | 0.9737 | 0.9737 | 0.9348 | 1021.2 | 1289.4 |
-| 10 | vector | 0.1842 | 1.0 | 1.0 | 0.9501 | 845.3 | 1360.7 |
-| 10 | keyword | 0.1737 | 0.9737 | 0.9211 | 0.9118 | 84.9 | 104.2 |
-| 10 | hybrid | 0.1842 | 1.0 | 0.9737 | 0.9407 | 984.2 | 1330.0 |
+| 5 | vector | 0.3474 | 0.9737 | 1.0 | 0.9442 | 318.9 | 580.5 |
+| 5 | keyword | 0.3368 | 0.9474 | 0.9211 | 0.9097 | 90.0 | 131.2 |
+| 5 | hybrid | 0.3474 | 0.9737 | 0.9737 | 0.9348 | 367.0 | 414.9 |
+| 10 | vector | 0.1842 | 1.0 | 1.0 | 0.9501 | 282.2 | 445.6 |
+| 10 | keyword | 0.1737 | 0.9737 | 0.9211 | 0.9118 | 80.9 | 93.6 |
+| 10 | hybrid | 0.1842 | 1.0 | 0.9737 | 0.9407 | 400.8 | 573.6 |
 
 ## By language (k=10)
 

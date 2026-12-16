@@ -31,6 +31,8 @@ export const KM: Record<string, string> = {
   "Users": "អ្នកប្រើប្រាស់",
   "Roles": "តួនាទី",
   "Security": "សុវត្ថិភាព",
+  "SBOM": "SBOM (បញ្ជីសមាសភាគកម្មវិធី)",
+  "SBOM and supply chain": "SBOM និងខ្សែសង្វាក់ផ្គត់ផ្គង់កម្មវិធី",
   "Audit log": "កំណត់ហេតុសវនកម្ម",
   "System": "ប្រព័ន្ធ",
   "Upload": "ផ្ទុកឡើង",

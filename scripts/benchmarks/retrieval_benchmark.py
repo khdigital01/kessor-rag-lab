@@ -29,7 +29,7 @@ from typing import Any
 
 sys.path.insert(0, "/app/repo-tests")
 
-DATASETS = ["AskBase synthetic retrieval set v1", "AskBase hybrid search benchmark v1"]
+DATASETS = ["KESSOR RAG Lab synthetic retrieval set v1", "KESSOR RAG Lab hybrid search benchmark v1"]
 KS = (5, 10, 20)
 METHODS = ("vector", "keyword", "hybrid")
 LABEL = {"vector": "semantic", "keyword": "keyword", "hybrid": "hybrid"}

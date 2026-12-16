@@ -21,14 +21,14 @@ from shared.db import plain_session
 MANIFEST = Path(os.getenv("EMBED_MANIFEST", "/app/scripts/models/bge-m3.manifest.json"))
 # Synthetic development accounts (mirror the Keycloak development realm). Development only.
 DEV_USERS = [
-    ("admin.dev", "Dana Admin", "admin@askbase.test", "main", ["platform_admin"], "internal"),
-    ("manager.dev", "Mony Manager", "manager@askbase.test", "main", ["knowledge_manager", "knowledge_reviewer"], "confidential"),
-    ("reviewer.dev", "Rith Reviewer", "reviewer@askbase.test", "main", ["knowledge_reviewer"], "internal"),
-    ("support.dev", "Sokha Support", "support@askbase.test", "main", ["support_engineer"], "internal"),
-    ("noc.dev", "Nimol NOC", "noc@askbase.test", "main", ["noc_engineer"], "internal"),
-    ("security.dev", "Seyha Security", "security@askbase.test", "main", ["security_engineer"], "restricted"),
-    ("auditor.dev", "Ary Auditor", "auditor@askbase.test", "main", ["auditor"], "internal"),
-    ("readonly.dev", "Rotha Reader", "readonly@askbase.test", "main", ["read_only_user"], "public"),
+    ("admin.dev", "Dana Admin", "admin@kessor-rag-lab.test", "main", ["platform_admin"], "internal"),
+    ("manager.dev", "Mony Manager", "manager@kessor-rag-lab.test", "main", ["knowledge_manager", "knowledge_reviewer"], "confidential"),
+    ("reviewer.dev", "Rith Reviewer", "reviewer@kessor-rag-lab.test", "main", ["knowledge_reviewer"], "internal"),
+    ("support.dev", "Sokha Support", "support@kessor-rag-lab.test", "main", ["support_engineer"], "internal"),
+    ("noc.dev", "Nimol NOC", "noc@kessor-rag-lab.test", "main", ["noc_engineer"], "internal"),
+    ("security.dev", "Seyha Security", "security@kessor-rag-lab.test", "main", ["security_engineer"], "restricted"),
+    ("auditor.dev", "Ary Auditor", "auditor@kessor-rag-lab.test", "main", ["auditor"], "internal"),
+    ("readonly.dev", "Rotha Reader", "readonly@kessor-rag-lab.test", "main", ["read_only_user"], "public"),
     ("outsider.dev", "Oscar Outsider", "outsider@acme.test", "acme-test", ["knowledge_manager", "knowledge_reviewer"], "restricted"),
 ]
 
@@ -85,7 +85,7 @@ def main() -> int:
                                 {"o": org_id}).scalar()
             if not exists:
                 db.execute(text("""INSERT INTO chunking_configurations (org_id, name, description, strategy, params, is_default)
-                                   VALUES (:o, 'AskBase default (heading-aware recursive 500/80)',
+                                   VALUES (:o, 'KESSOR RAG Lab default (heading-aware recursive 500/80)',
                                            'Phase 1 default: heading-aware recursive splitting, 500 tokens, 80 overlap, BGE-M3 tokenizer',
                                            'heading_recursive', CAST(:p AS jsonb), true)"""),
                            {"o": org_id, "p": json.dumps(DEFAULT_PARAMS)})

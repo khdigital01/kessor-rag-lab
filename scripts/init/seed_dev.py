@@ -8,7 +8,7 @@ Creates:
   * knowledge base "Sample Support Knowledge (synthetic)" with auto-publish enabled,
   * every fixture in tests/fixtures/documents,
   * a fixture connector over tests/fixtures/connectors/kb-articles (full sync),
-  * the synthetic evaluation dataset "AskBase synthetic retrieval set v1".
+  * the synthetic evaluation dataset "KESSOR RAG Lab synthetic retrieval set v1".
 Idempotent: existing documents (same checksum) and datasets are reused.
 """
 from __future__ import annotations
@@ -56,7 +56,7 @@ SBOM = "Webshop SBOM, CycloneDX (synthetic)"
 
 # Hybrid-search benchmark: exact identifiers, synonyms, Khmer and cross-language queries.
 # Section None = the whole document is relevant (used for the SBOM, which has no headings).
-EVAL2_NAME = "AskBase hybrid search benchmark v1"
+EVAL2_NAME = "KESSOR RAG Lab hybrid search benchmark v1"
 EVAL2 = [
     # exact identifiers (keyword search should excel)
     ("CVE-2021-44228", "en", "exact-cve", [(ADV, "CVE-2021-44228", 3), (SBOM, None, 2)]),
@@ -249,7 +249,7 @@ def main() -> int:
     print(f"connector sync: {job.status_code}")
 
     # Evaluation dataset with section-level judgments (stable across re-chunking).
-    name = "AskBase synthetic retrieval set v1"
+    name = "KESSOR RAG Lab synthetic retrieval set v1"
     existing = [d for d in c.get("/api/v1/evaluations").json() if d["name"] == name]
     if not existing:
         queries = [{"query_text": q, "language": lang, "category": cat, "judgments": judgments(targets, ids),

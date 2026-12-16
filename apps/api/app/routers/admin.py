@@ -1,10 +1,13 @@
 """Administration: users, roles, clearance, security posture and system information."""
 from __future__ import annotations
 
+import json
 import uuid
-from typing import Literal
+from pathlib import Path
+from typing import Any, Literal
 
 from fastapi import APIRouter, Depends
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 from sqlalchemy import delete, func, select, text
 
@@ -244,6 +247,48 @@ def security(ctx: RequestCtx = Depends(require_any("system.configure", "audit.re
         "retention": {"document_purge_after_days": s.document_purge_after_days, "search_log_days": s.search_log_retention_days,
                       "audit_days": s.audit_retention_days},
     }
+
+
+SBOM_FORMATS = {"cyclonedx": "cdx.json", "spdx": "spdx.json", "syft": "syft.json"}
+SUPPLY_CHAIN_REFRESH = "make sbom vuln-scan secrets-scan sast security-report"
+
+
+def _read_json(path: Path) -> Any:
+    try:
+        return json.loads(path.read_text())
+    except (OSError, ValueError):
+        return None
+
+
+@router.get("/supply-chain", summary="Software supply chain: SBOMs, vulnerability, secret and SAST scans, model inventory")
+def supply_chain(ctx: RequestCtx = Depends(require_any("system.configure", "audit.read"))) -> dict:
+    """Read-only view of the files written by the release tooling. Nothing is scanned here: the numbers are those of the
+    last `make security-report` run, and its date is returned so the page can show how fresh they are."""
+    root = Path(get_settings().security_dir)
+    summary = _read_json(root / "vulnerability-reports" / "summary.json")
+    inventory = _read_json(root / "model-inventory.json") or {}
+    generative = inventory.get("generative_models")
+    return {
+        "available": summary is not None,
+        "refresh_command": SUPPLY_CHAIN_REFRESH,
+        "summary": summary,
+        "model_inventory": [m for m in [*inventory.get("models", []), *(generative if isinstance(generative, list) else [])]
+                            if isinstance(m, dict)],
+        "generative_models_note": generative if isinstance(generative, str) else None,
+    }
+
+
+@router.get("/supply-chain/sbom/{name}/{fmt}", summary="Download an SBOM (CycloneDX, SPDX or Syft JSON)")
+def download_sbom(name: str, fmt: Literal["cyclonedx", "spdx", "syft"],
+                  ctx: RequestCtx = Depends(require_any("system.configure", "audit.read"))) -> FileResponse:
+    sbom_dir = Path(get_settings().security_dir) / "sbom"
+    known = {p.name.removesuffix(".syft.json") for p in sbom_dir.glob("*.syft.json")}
+    if name not in known:  # only names produced by `make sbom`; never a caller-supplied path
+        raise not_found("SBOM")
+    path = sbom_dir / f"{name}.{SBOM_FORMATS[fmt]}"
+    if not path.is_file():
+        raise not_found("SBOM format")
+    return FileResponse(path, media_type="application/json", filename=f"kessor-rag-lab-{name}.{SBOM_FORMATS[fmt]}")
 
 
 @router.get("/system", summary="System information")

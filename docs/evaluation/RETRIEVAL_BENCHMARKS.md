@@ -47,7 +47,9 @@ in all three modes, at k = 5, 10 and 20. It also measures:
 | **nDCG@k** | Rewards relevant results that appear near the top. 1.0 is the ideal order. |
 | **latency** | Wall-clock time of one API search call, including query embedding (semantic and hybrid). |
 
-## Dataset 1: AskBase synthetic retrieval set v1 (19 queries)
+## Dataset 1: KESSOR RAG Lab synthetic retrieval set v1 (19 queries)
+
+Called `AskBase synthetic retrieval set v1` when this benchmark ran; renamed on 2026-12-16.
 
 These are cloud and VPS support questions: 13 in English, 3 in Khmer and 3 mixing Khmer with
 English terms.
@@ -96,7 +98,9 @@ search now ranks it first. The search code did not cause this. A larger corpus m
 accidental Khmer word overlaps, which is the Khmer keyword limitation described below. Semantic
 and hybrid search still rank the DNS section first.
 
-## Dataset 2: AskBase hybrid search benchmark v1 (24 queries)
+## Dataset 2: KESSOR RAG Lab hybrid search benchmark v1 (24 queries)
+
+Called `AskBase hybrid search benchmark v1` when this benchmark ran; renamed on 2026-12-16.
 
 This set was written to test the cases the brief asks for:
 

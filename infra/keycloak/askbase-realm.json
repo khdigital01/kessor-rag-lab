@@ -216,7 +216,7 @@
   "users": [
     {
       "username": "admin.dev",
-      "email": "admin@askbase.test",
+      "email": "admin@kessor-rag-lab.test",
       "emailVerified": true,
       "firstName": "Dana",
       "lastName": "Admin",
@@ -238,7 +238,7 @@
     },
     {
       "username": "manager.dev",
-      "email": "manager@askbase.test",
+      "email": "manager@kessor-rag-lab.test",
       "emailVerified": true,
       "firstName": "Mony",
       "lastName": "Manager",
@@ -261,7 +261,7 @@
     },
     {
       "username": "reviewer.dev",
-      "email": "reviewer@askbase.test",
+      "email": "reviewer@kessor-rag-lab.test",
       "emailVerified": true,
       "firstName": "Rith",
       "lastName": "Reviewer",
@@ -283,7 +283,7 @@
     },
     {
       "username": "support.dev",
-      "email": "support@askbase.test",
+      "email": "support@kessor-rag-lab.test",
       "emailVerified": true,
       "firstName": "Sokha",
       "lastName": "Support",
@@ -305,7 +305,7 @@
     },
     {
       "username": "noc.dev",
-      "email": "noc@askbase.test",
+      "email": "noc@kessor-rag-lab.test",
       "emailVerified": true,
       "firstName": "Nimol",
       "lastName": "NOC",
@@ -327,7 +327,7 @@
     },
     {
       "username": "security.dev",
-      "email": "security@askbase.test",
+      "email": "security@kessor-rag-lab.test",
       "emailVerified": true,
       "firstName": "Seyha",
       "lastName": "Security",
@@ -349,7 +349,7 @@
     },
     {
       "username": "auditor.dev",
-      "email": "auditor@askbase.test",
+      "email": "auditor@kessor-rag-lab.test",
       "emailVerified": true,
       "firstName": "Ary",
       "lastName": "Auditor",
@@ -371,7 +371,7 @@
     },
     {
       "username": "readonly.dev",
-      "email": "readonly@askbase.test",
+      "email": "readonly@kessor-rag-lab.test",
       "emailVerified": true,
       "firstName": "Rotha",
       "lastName": "Reader",

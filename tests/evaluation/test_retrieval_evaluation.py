@@ -16,7 +16,7 @@ from support.live import Api
 
 pytestmark = pytest.mark.evaluation
 
-DATASET = "AskBase synthetic retrieval set v1"
+DATASET = "KESSOR RAG Lab synthetic retrieval set v1"
 REPORT_DIR = Path(os.getenv("EVAL_REPORT_DIR", "/app/reports"))
 ACCEPTANCE = ["Customer cannot connect to VPS through SSH.", "មិនអាចភ្ជាប់ទៅ VPS តាម SSH បានទេ", "SSH timeout នៅលើ VPS"]
 

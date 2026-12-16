@@ -327,7 +327,8 @@ services:
       EXTERNAL_LLM_CONTEXT_TOKENS: ${RAG_EXTERNAL_LLM_CONTEXT_TOKENS:-8192}
       # External key: development reads it from .env; production uses EXTERNAL_LLM_API_KEY_FILE (Docker secret).
       EXTERNAL_LLM_API_KEY: ${RAG_EXTERNAL_LLM_API_KEY:-}
-    volumes: [model_cache:/models:ro]
+    # ./security (SBOMs, scan reports, model inventory, policies; no secrets) feeds the SBOM page.
+    volumes: [model_cache:/models:ro, ./security:/app/security:ro]
     read_only: true
     tmpfs: [/tmp:size=512m]
     depends_on:

@@ -138,6 +138,8 @@ Generated from the running service's OpenAPI schema (97 operations, 2026-12-13).
 |---|---|---|---|
 | administration | GET | `/api/v1/admin/roles` | Roles and their permissions |
 | administration | GET | `/api/v1/admin/security` | Security posture |
+| administration | GET | `/api/v1/admin/supply-chain` | SBOMs, vulnerability, secret and SAST results, model inventory (from the last `make security-report`) |
+| administration | GET | `/api/v1/admin/supply-chain/sbom/{name}/{cyclonedx\|spdx\|syft}` | Download one SBOM file |
 | administration | GET | `/api/v1/admin/settings` | Organization settings |
 | administration | GET | `/api/v1/admin/system` | System information |
 | administration | GET | `/api/v1/admin/users` | Organization members |
